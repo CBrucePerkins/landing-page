@@ -5,6 +5,9 @@ const config: Config = {
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    // Blog post styling lives at the root, and posts can use classes too.
+    "./mdx-components.tsx",
+    "./content/**/*.mdx",
   ],
   theme: {
     extend: {

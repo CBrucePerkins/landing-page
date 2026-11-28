@@ -1,4 +1,4 @@
-import { MdAttachFile, MdCalendarMonth, MdFamilyRestroom, MdQueueMusic, MdPayments, MdHandshake, MdForum, MdCheck } from "react-icons/md";
+import { MdAttachFile, MdCalendarMonth, MdEventAvailable, MdFamilyRestroom, MdQueueMusic, MdPayments, MdHandshake, MdForum, MdCheck } from "react-icons/md";
 import { LandscapePhoneFrame, PhoneFrame } from "./Frames";
 import Reveal from "./Reveal";
 import Screen from "./Screen";
@@ -26,10 +26,29 @@ const FEATURES = [
     icon: MdCalendarMonth,
     label: "Schedule & students",
     title: "See your week at a glance",
-    body: "Every lesson and class on one calendar, with weekly lessons that repeat on their own. Add a student in seconds and invite them by email, text or QR code.",
-    points: ["My Week: all seven days on one timeline, wider when you turn your phone", "Drag a student into a class", "Syncs to your phone's calendar"],
-    shot: { name: "schedule", label: "Teacher · Calendar day", alt: "A day of lessons and classes in the MusiOS calendar" },
-    wide: { name: "week", label: "Teacher · My Week, landscape", alt: "My Week on a phone held sideways, with every lesson from Monday to Sunday" },
+    body: "Every lesson and class on one calendar, with weekly lessons that repeat on their own. Set the hours you teach and your free time shows up between lessons. Cancel or move one lesson and let the family know in the same step, without touching the other weeks.",
+    points: [
+      "My Week: all seven days on one timeline, wider when you turn your phone",
+      "Change a lesson time from a date on, and earlier weeks stay as they were",
+      "Syncs to your phone's calendar",
+    ],
+    shot: { name: "schedule", label: "Teacher · Calendar day", alt: "A day in the MusiOS calendar with lessons, free time, a cancelled lesson and a requested lesson" },
+    wide: { name: "week", label: "Teacher · My Week, landscape", alt: "My Week on a phone held sideways, with lessons and free time from Monday to Friday" },
+  },
+  {
+    icon: MdEventAvailable,
+    label: "Lesson requests & make-ups",
+    title: "Students ask, you approve",
+    body: "Students, or their parents, pick a free time for an extra lesson, a new weekly time or a make-up, at a length you allow. Nothing is booked until you approve, and they get a message either way.",
+    points: [
+      "Only your free times are offered, and nobody sees anyone else's lessons",
+      "Make-ups follow your rules: notice needed, how many per term, used within the term",
+      "Approve in one tap: the lesson goes straight into your calendar",
+    ],
+    pair: [
+      { caption: "They ask", name: "request-student", label: "Student · Ask for a lesson", alt: "A student choosing a 60-minute lesson in one of the teacher's free times" },
+      { caption: "You approve", name: "request-teacher", label: "Teacher · Lesson requests", alt: "The teacher's list of lesson requests, an extra lesson and a make-up, with Approve and Decline" },
+    ],
   },
   {
     icon: MdFamilyRestroom,

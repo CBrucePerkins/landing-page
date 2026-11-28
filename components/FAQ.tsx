@@ -33,6 +33,11 @@ const faqs = [
       "You connect your own Stripe account once. After that you send a payment request, your student pays by card from the app or an emailed link, and Stripe pays out to your bank. You can also mark a payment as paid when someone pays in cash or by bank transfer.",
   },
   {
+    question: "Can students book lessons themselves?",
+    answer:
+      "They can ask, and you decide. Set the hours you teach, and students or their parents can ask for an extra lesson, a new weekly time or a make-up in any of your free times, at a length you allow. They only see free times, never anyone else's lessons, and nothing is booked until you approve. Make-ups follow your rules: how much notice a cancellation needs, how many per term, and that they're used within the term.",
+  },
+  {
     question: "Can students agree to my studio policy?",
     answer:
       "Yes, on the Standard plan. Write your policy in MusiOS, starting from a template that covers lessons, payment, cancellations and make-ups, and publish it. Students, or their parents, read and accept it before they carry on in the app, or from an emailed link without signing in. You see who has accepted which version and when, can export that record, and both of you get a copy by email. When you change something important, you can ask everyone to accept again.",

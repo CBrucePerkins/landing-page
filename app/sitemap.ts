@@ -1,7 +1,21 @@
 import type { MetadataRoute } from "next";
+import { getPosts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://musios.io";
+  const posts = getPosts().filter((p) => !p.draft);
+
+  const blog: MetadataRoute.Sitemap = posts.length
+    ? [
+        { url: `${base}/blog`, lastModified: new Date(posts[0].date), changeFrequency: "weekly", priority: 0.7 },
+        ...posts.map((p) => ({
+          url: `${base}/blog/${p.slug}`,
+          lastModified: new Date(p.updated ?? p.date),
+          changeFrequency: "monthly" as const,
+          priority: 0.6,
+        })),
+      ]
+    : [];
 
   return [
     {
@@ -40,5 +54,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    ...blog,
   ];
 }
