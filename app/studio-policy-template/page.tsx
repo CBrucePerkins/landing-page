@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import { PhoneFrame } from "@/components/Frames";
 import Header from "@/components/Header";
 import PolicyBuilder from "@/components/PolicyBuilder";
+import ResourceTrail from "@/components/ResourceTrail";
 import Reveal from "@/components/Reveal";
 import Screen from "@/components/Screen";
 import SectionHeading from "@/components/SectionHeading";
@@ -69,12 +70,13 @@ const ADVICE = [
 export default function StudioPolicyTemplate() {
   return (
     <>
-      <Header onHome={false} current="/studio-policy-template" />
+      <Header onHome={false} current="/free-resources" />
       <main>
         <section className="relative overflow-hidden bg-gradient-to-b from-brand-soft via-white to-white print:hidden">
           <div aria-hidden className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-indigo-300/30 blur-3xl" />
-          <div className="relative mx-auto max-w-3xl px-5 pb-12 pt-14 text-center md:pt-20">
-            <p className="inline-flex rounded-full border border-brand/15 bg-white px-3 py-1 text-sm font-medium text-brand shadow-sm">
+          <div className="relative mx-auto max-w-3xl px-5 pb-12 pt-10 text-center md:pt-14">
+            <ResourceTrail title="Studio policy template" />
+            <p className="mt-6 inline-flex rounded-full border border-brand/15 bg-white px-3 py-1 text-sm font-medium text-brand shadow-sm">
               Free for music teachers · No sign-up
             </p>
             <h1 className="mt-5 text-4xl font-black tracking-tight text-ink [text-wrap:balance] sm:text-5xl lg:text-6xl">

@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-highs.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-highs.mjs",
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "next lint"
@@ -15,6 +17,7 @@
     "@next/mdx": "^16.4.6",
     "framer-motion": "^11.3.8",
     "gray-matter": "^4.0.3",
+    "highs": "1.15.4",
     "next": "^16.2.12",
     "react": "^18",
     "react-dom": "^18",

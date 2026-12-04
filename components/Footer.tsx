@@ -15,6 +15,12 @@ const Footer = () => {
             Blog
           </Link>
         )}
+        <Link href="/free-resources" className="hover:text-white">
+          Free resources
+        </Link>
+        <Link href="/lesson-schedule-planner" className="hover:text-white">
+          Lesson schedule planner
+        </Link>
         <Link href="/studio-policy-template" className="hover:text-white">
           Studio policy template
         </Link>

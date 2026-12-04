@@ -46,10 +46,10 @@ export default function BlogIndex() {
                 <p className="text-lg font-semibold text-ink">The first posts are on their way.</p>
                 <p className="mt-2 text-slate-600">
                   In the meantime, the{" "}
-                  <Link href="/studio-policy-template" className="font-medium text-brand underline underline-offset-4">
-                    free studio policy template
+                  <Link href="/free-resources" className="font-medium text-brand underline underline-offset-4">
+                    free lesson schedule planner and studio policy template
                   </Link>{" "}
-                  is ready to use.
+                  are ready to use.
                 </p>
               </div>
             ) : (

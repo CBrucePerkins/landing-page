@@ -12,10 +12,11 @@ const LINKS = [
 
 // Pages of their own, linked the same way from every page. `short` is shown
 // on tablet widths, where the full label would crowd the bar. The blog link
-// appears once there's a post to read.
+// appears once there's a post to read. Each free tool's page passes
+// current="/free-resources", so this link stays highlighted there too.
 const pages = () => [
   ...(hasPosts() ? [{ href: "/blog", label: "Blog", short: "Blog" }] : []),
-  { href: "/studio-policy-template", label: "Free policy template", short: "Policy template" },
+  { href: "/free-resources", label: "Free resources", short: "Resources" },
 ];
 
 // On phones the links drop away and the sign-up button stays, so there's

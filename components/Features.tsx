@@ -33,6 +33,7 @@ const FEATURES = [
       "Syncs to your phone's calendar",
     ],
     shot: { name: "schedule", label: "Teacher · Calendar day", alt: "A day in the MusiOS calendar with lessons, free time, a cancelled lesson and a requested lesson" },
+    link: { href: "/lesson-schedule-planner", label: "Plan your term with the free schedule planner" },
     wide: { name: "week", label: "Teacher · My Week, landscape", alt: "My Week on a phone held sideways, with lessons and free time from Monday to Friday" },
   },
   {
