@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Logo from "@/public/assets/logo.png";
+import MobileMenu from "./MobileMenu";
 import WaitlistButton from "./WaitlistButton";
 import { hasPosts } from "@/lib/blog";
 
@@ -19,8 +20,8 @@ const pages = () => [
   { href: "/free-resources", label: "Free resources", short: "Resources" },
 ];
 
-// On phones the links drop away and the sign-up button stays, so there's
-// always one obvious action. (The old hamburger icon had no menu behind it.)
+// On phones the links move into a menu behind a button next to the sign-up
+// button, which stays in the bar so there's always one obvious action.
 // On other pages (`onHome={false}`) the links point back to the home page's
 // sections instead of anchors on the current page.
 const Header = ({ onHome = true, current }: { onHome?: boolean; current?: string }) => {
@@ -57,7 +58,18 @@ const Header = ({ onHome = true, current }: { onHome?: boolean; current?: string
           </a>
         ))}
       </nav>
-      <WaitlistButton size="sm" className="whitespace-nowrap" />
+      <div className="flex items-center gap-1.5">
+        <WaitlistButton size="sm" className="whitespace-nowrap">
+          <span className="min-[400px]:hidden">Join the beta</span>
+          <span className="hidden min-[400px]:inline">Join the closed beta</span>
+        </WaitlistButton>
+        <MobileMenu
+          links={[
+            ...LINKS.map((l) => ({ href: onHome ? l.href : `/${l.href}`, label: l.label })),
+            ...extra.map((l) => ({ href: l.href, label: l.label, current: current === l.href })),
+          ]}
+        />
+      </div>
     </div>
   </header>
   );
