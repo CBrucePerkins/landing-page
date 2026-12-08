@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import DayTimes, { mergeRanges } from "./DayTimes";
+import SignupNudge from "./SignupNudge";
+import { track } from "@/lib/track";
 import { FaCheck, FaPrint, FaRegCopy } from "react-icons/fa";
 import { MdAdd, MdAutoAwesome, MdClose, MdGroups, MdPerson, MdSchedule } from "react-icons/md";
 import {
@@ -424,6 +426,15 @@ export default function SchedulePlanner() {
     try {
       const r = await planSchedule(plan);
       setResult({ r, for: planKey });
+      // Sizes only, never names or times: enough to see how big the studios
+      // using it are, and how often everyone fits.
+      track("planner-make", {
+        students: students.length,
+        classes: plan.groups.length,
+        placed: r.got,
+        wanted: r.wanted,
+        everyone: r.got === r.wanted,
+      });
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
     } finally {
       setWorking(false);
@@ -436,6 +447,7 @@ export default function SchedulePlanner() {
   };
   const copy = async () => {
     if (!result) return;
+    track("planner-copy");
     try {
       await navigator.clipboard.writeText(resultToText(plan, result.r));
       flash("Copied. Paste it into a document, an email or your notes.");
@@ -448,6 +460,7 @@ export default function SchedulePlanner() {
   const loadExample = () => {
     if (hasData && !window.confirm("Replace your plan with the example studio?")) return;
     update(() => examplePlan());
+    track("planner-example");
     setResult(null);
     setVersion((v) => v + 1);
   };
@@ -1008,7 +1021,14 @@ export default function SchedulePlanner() {
                 <button type="button" onClick={copy} className={`${btn} bg-brand text-white hover:bg-brand-dark`}>
                   {status.startsWith("Copied") ? <FaCheck aria-hidden /> : <FaRegCopy aria-hidden />} Copy schedule
                 </button>
-                <button type="button" onClick={() => window.print()} className={btnQuiet}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    track("planner-print");
+                    window.print();
+                  }}
+                  className={btnQuiet}
+                >
                   <FaPrint aria-hidden /> Print or save as PDF
                 </button>
               </div>
@@ -1058,6 +1078,14 @@ export default function SchedulePlanner() {
               ) : (
                 <p className="mt-2 text-[15px] text-slate-600">Nobody. Everyone has a lesson at a time they said works.</p>
               )}
+            </div>
+
+            <div className="mt-10">
+              <SignupNudge title="Want this week to run itself?" from="planner-result">
+                In MusiOS, these lessons sync to your phone&apos;s calendar and appear in each student&apos;s own app.
+                Students can ask for a make-up or a new time in your free slots, within your rules, and nothing is booked
+                until you approve it.
+              </SignupNudge>
             </div>
           </div>
         </div>

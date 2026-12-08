@@ -162,7 +162,7 @@ export default function FreeResources() {
                 MusiOS keeps your schedule, practice materials, payments, studio policy and messages together, for you and your
                 students. Closed beta starts {BETA_START}.
               </p>
-              <WaitlistButton size="lg" variant="light" className="relative mt-8" />
+              <WaitlistButton size="lg" variant="light" className="relative mt-8" from="closing-cta" />
             </div>
           </Reveal>
         </section>

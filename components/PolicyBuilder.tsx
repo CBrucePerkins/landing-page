@@ -10,6 +10,8 @@ import {
   policyToText,
   type PolicyOptions,
 } from "@/lib/studioPolicy";
+import { track } from "@/lib/track";
+import SignupNudge from "./SignupNudge";
 
 // Remembers what a teacher typed so the template is still filled in when
 // they come back. Purely a convenience: if storage is blocked, the page
@@ -63,6 +65,13 @@ function WithBlanks({ text }: { text: string }) {
 export default function PolicyBuilder() {
   const [o, setO] = useState<PolicyOptions>(DEFAULT_OPTIONS);
   const [status, setStatus] = useState("");
+  // Once they've copied, downloaded or printed it, the policy has done its
+  // job, and the beta invitation appears under the buttons.
+  const [took, setTook] = useState(false);
+  const take = (how: "copy" | "download" | "print") => {
+    track(`policy-${how}`, { blanks });
+    setTook(true);
+  };
 
   useEffect(() => {
     try {
@@ -90,6 +99,7 @@ export default function PolicyBuilder() {
   };
 
   const copy = async () => {
+    take("copy");
     try {
       if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
         await navigator.clipboard.write([
@@ -108,6 +118,7 @@ export default function PolicyBuilder() {
   };
 
   const download = () => {
+    take("download");
     const slug = o.studioName.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
     const a = document.createElement("a");
@@ -220,7 +231,14 @@ export default function PolicyBuilder() {
           <button type="button" onClick={download} className={`${btn} border border-slate-300 bg-white text-ink hover:border-brand hover:text-brand`}>
             <FaDownload aria-hidden /> Download
           </button>
-          <button type="button" onClick={() => window.print()} className={`${btn} border border-slate-300 bg-white text-ink hover:border-brand hover:text-brand`}>
+          <button
+            type="button"
+            onClick={() => {
+              take("print");
+              window.print();
+            }}
+            className={`${btn} border border-slate-300 bg-white text-ink hover:border-brand hover:text-brand`}
+          >
             <FaPrint aria-hidden /> Print or save as PDF
           </button>
           <p className="basis-full text-sm text-slate-500" aria-live="polite">
@@ -230,6 +248,15 @@ export default function PolicyBuilder() {
                 : "Every blank is filled in.")}
           </p>
         </div>
+
+        {took && (
+          <div className="mb-6">
+            <SignupNudge title="Skip the printing and the signatures" from="policy-taken">
+              In MusiOS, every student gets your policy when they join and accepts it in the app. You see who has accepted
+              the latest version, and a copy is emailed to you both.
+            </SignupNudge>
+          </div>
+        )}
 
         <article
           id="policy"

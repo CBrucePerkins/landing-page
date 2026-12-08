@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <LegalLayout title="Privacy Policy" lastUpdated="November 25, 2026">
+    <LegalLayout title="Privacy Policy" lastUpdated="December 8, 2026">
       <>
         <p>
           MusiOS is operated by{" "}<strong>Perkins Consult ApS</strong>, a company registered in Denmark (&ldquo;MusiOS,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;). This policy explains what personal data we handle through musios.io and the MusiOS app, why, how long we keep it, and what rights you have.
@@ -177,7 +177,7 @@ export default function PrivacyPolicy() {
         <h2>9. Cookies and analytics</h2>
 
         <p>
-          We don&rsquo;t use advertising or analytics cookies. The app stores what it needs to keep you signed in and remember your settings on your device. For musios.io we use Umami, an open-source analytics tool that we run on our own servers. It shows overall traffic, such as page views and referrers, without cookies, and no third party receives the data.
+          We don&rsquo;t use advertising or analytics cookies. The app stores what it needs to keep you signed in and remember your settings on your device. For musios.io we use Umami, an open-source analytics tool that we run on our own servers. It shows overall traffic, such as page views, referrers and which buttons and free tools are used, without cookies. It never records what you type into the free tools, and no third party receives the data.
         </p>
 
         <h2>10. Changes</h2>

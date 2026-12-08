@@ -89,7 +89,7 @@ const Pricing = () => (
                       Planned after launch
                     </button>
                   ) : (
-                    <WaitlistButton className="w-full" variant={featured ? "light" : "primary"} />
+                    <WaitlistButton from="pricing" className="w-full" variant={featured ? "light" : "primary"} />
                   )}
                 </div>
               </div>

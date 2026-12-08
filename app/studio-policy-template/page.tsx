@@ -136,7 +136,7 @@ export default function StudioPolicyTemplate() {
                 accept again after a change.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <WaitlistButton size="lg" variant="light" />
+                <WaitlistButton size="lg" variant="light" from="closing-cta" />
                 <span className="text-sm text-indigo-100/70">Closed beta starts {BETA_START}.</span>
               </div>
             </Reveal>

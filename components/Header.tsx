@@ -59,7 +59,7 @@ const Header = ({ onHome = true, current }: { onHome?: boolean; current?: string
         ))}
       </nav>
       <div className="flex items-center gap-1.5">
-        <WaitlistButton size="sm" className="whitespace-nowrap">
+        <WaitlistButton size="sm" className="whitespace-nowrap" from="header">
           <span className="min-[400px]:hidden">Join the beta</span>
           <span className="hidden min-[400px]:inline">Join the closed beta</span>
         </WaitlistButton>

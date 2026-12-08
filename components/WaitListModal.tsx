@@ -4,9 +4,12 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { BETA_START } from "@/lib/beta";
+import { track } from "@/lib/track";
+import type { SignupSource } from "./WaitlistContext";
 
 interface Props {
   isOpen: boolean;
+  source: SignupSource;
   onClose: () => void;
 }
 
@@ -14,7 +17,7 @@ interface Props {
 // has the 10 or more students the beta is looking for.
 const STUDENT_RANGES = ["Fewer than 5", "5 to 9", "10 to 19", "20 to 39", "40 or more"];
 
-export default function WaitlistModal({ isOpen, onClose }: Props) {
+export default function WaitlistModal({ isOpen, source, onClose }: Props) {
   const [email, setEmail] = useState("");
   const [students, setStudents] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -34,6 +37,9 @@ const handleSubmit = async (e: React.FormEvent) => {
         email,
         students,
         source: "landing-page",
+        // Which page and button the sign-up started from. The sheet only
+        // keeps it if its script has a column for it.
+        from: `${source.page} ${source.button}`,
       }),
     });
 
@@ -44,6 +50,7 @@ const handleSubmit = async (e: React.FormEvent) => {
       throw new Error(result?.message || "Failed to submit");
     }
 
+    track("beta-signup", { ...source, students });
     setSubmitted(true);
     setEmail("");
     setStudents("");

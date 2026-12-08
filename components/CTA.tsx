@@ -13,7 +13,7 @@ const CTA = () => (
         <p className="relative mx-auto mt-4 max-w-xl text-lg text-indigo-100/85">
           Closed beta testing begins in {BETA_START}. Sign up now and we&apos;ll email you before it starts.
         </p>
-        <WaitlistButton size="lg" variant="light" className="relative mt-8" />
+        <WaitlistButton size="lg" variant="light" className="relative mt-8" from="closing-cta" />
         <p className="relative mt-4 text-sm text-indigo-100/70">Free trial with up to 5 students. No time limit.</p>
       </div>
     </Reveal>

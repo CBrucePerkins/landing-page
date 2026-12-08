@@ -21,17 +21,20 @@ export default function WaitlistButton({
   size = "md",
   variant = "primary",
   className,
+  from,
 }: {
   children?: React.ReactNode;
   size?: keyof typeof SIZES;
   variant?: keyof typeof VARIANTS;
   className?: string;
+  /** Which button this is, so the analytics show where sign-ups start. */
+  from?: string;
 }) {
   const { openWaitlist } = useWaitlist();
   return (
     <button
       type="button"
-      onClick={openWaitlist}
+      onClick={() => openWaitlist(from)}
       className={twMerge(
         "inline-flex items-center justify-center rounded-xl font-semibold shadow-sm transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
         SIZES[size],

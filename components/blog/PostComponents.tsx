@@ -67,7 +67,7 @@ export function SignupBox({ title, children }: { title?: string; children?: Reac
           </p>
         )}
       </div>
-      <WaitlistButton variant="light" className="mt-5" />
+      <WaitlistButton variant="light" className="mt-5" from="post-box" />
     </aside>
   );
 }

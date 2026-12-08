@@ -21,7 +21,7 @@ const Hero = () => (
           your students, all from one app on your phone. Your students get the app too.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <WaitlistButton size="lg" />
+          <WaitlistButton size="lg" from="hero" />
           <a href="#features" className="inline-flex items-center gap-2 font-semibold text-ink hover:text-brand">
             See how it works <FaArrowRight className="h-3 w-3" aria-hidden />
           </a>
