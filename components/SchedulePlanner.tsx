@@ -471,6 +471,9 @@ export default function SchedulePlanner() {
     setVersion((v) => v + 1);
   };
 
+  // Students counted twice in the result: private lessons and a class.
+  const twoEach = students.filter((s) => s.lessons === "both" && plan.groups.some((g) => g.members.includes(s.id))).length;
+
   // Who didn't get a time they're free: lessons that couldn't be placed, and
   // class members who can't make the time their class got.
   const names = new Map(students.map((s) => [s.id, s.name || "Unnamed student"]));
@@ -1007,9 +1010,12 @@ export default function SchedulePlanner() {
                     {result.r.got} of {result.r.wanted}
                   </strong>{" "}
                   {/* One string: the compiler dropped the space when this was JSX text after the expression. */}
-                  {`${result.r.wanted === 1 ? "student has" : "students have"} a lesson at a time they're free.`}
+                  {/* It counts places, not people: a student who takes private
+                      lessons and a class has two, so "students" would add up wrong. */}
+                  {`${result.r.wanted === 1 ? "lesson is" : "lessons are"} at a time the student is free.`}
                 </p>
                 <p className="mt-1 max-w-2xl text-[15px] text-slate-600 [text-wrap:pretty]">
+                  {twoEach > 0 && "A student who takes private lessons and a class counts once for each. "}
                   {result.r.got === result.r.wanted
                     ? "Everyone fits, and your days have as few gaps as possible."
                     : result.r.proven

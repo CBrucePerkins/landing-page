@@ -186,7 +186,8 @@ export type Placement = { item: Item; day: number; start: number; end: number; p
 export type Result = {
   placements: Placement[];
   unplaced: { item: Item; reason: string }[];
-  /** Students who wanted a lesson, counting each class member separately. */
+  /** Lessons wanted: one per private lesson, plus one per class member. A
+   *  student with private lessons and a class counts twice. */
   wanted: number;
   /** Of those, how many got a time they're free. */
   got: number;
