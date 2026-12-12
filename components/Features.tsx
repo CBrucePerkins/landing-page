@@ -1,4 +1,4 @@
-import { MdAttachFile, MdCalendarMonth, MdEventAvailable, MdFamilyRestroom, MdQueueMusic, MdPayments, MdHandshake, MdForum, MdCheck } from "react-icons/md";
+import { MdAttachFile, MdCalendarMonth, MdToday, MdEventAvailable, MdFamilyRestroom, MdQueueMusic, MdPayments, MdHandshake, MdForum, MdCheck } from "react-icons/md";
 import { LandscapePhoneFrame, PhoneFrame } from "./Frames";
 import Reveal from "./Reveal";
 import Screen from "./Screen";
@@ -7,6 +7,18 @@ import SectionHeading from "./SectionHeading";
 // Each claim here matches something the app does today. Keep it that way:
 // a feature that's only planned belongs in the FAQ as "coming", not here.
 const FEATURES = [
+  {
+    icon: MdToday,
+    label: "Today",
+    title: "Open the app, see what needs you",
+    body: "Home starts with today: who you're teaching now, who's next, and a short list of what's waiting on you. Lesson requests to answer, payments over two weeks late, students falling behind on practice, emails that bounced. Each one is a tap away from sorting it out.",
+    points: [
+      "Every lesson and class today, marked Now and Next",
+      "Only what needs doing shows, and it tells you when you're all caught up",
+      "On your computer, today sits beside your calendar and your students",
+    ],
+    shot: { name: "today", label: "Teacher · Home, Today", alt: "The Today screen in MusiOS: three lessons, then lesson requests, late payments and students behind on practice" },
+  },
   {
     icon: MdAttachFile,
     label: "Videos, music & sheet music",
@@ -18,8 +30,8 @@ const FEATURES = [
       "Share with one student or a whole class in a couple of taps",
     ],
     pair: [
-      { caption: "You attach it", name: "files-attach", label: "Teacher · Practice item with files", alt: "A teacher adding a demo video, a play-along and sheet music to a practice item in MusiOS" },
-      { caption: "They open it", name: "files-open", label: "Student · Practice item, Files", alt: "A student opening the video, play-along and sheet music from that practice item" },
+      { caption: "You attach it", name: "files-attach-v2", label: "Teacher · Practice item with files", alt: "A teacher adding a demo video, a play-along and sheet music to a practice item in MusiOS" },
+      { caption: "They open it", name: "files-open-v2", label: "Student · Practice item, Files", alt: "A student opening the video, play-along and sheet music from that practice item" },
     ],
   },
   {
@@ -32,7 +44,7 @@ const FEATURES = [
       "Change a lesson time from a date on, and earlier weeks stay as they were",
       "Syncs to your phone's calendar",
     ],
-    shot: { name: "schedule", label: "Teacher · Calendar day", alt: "A day in the MusiOS calendar with lessons, free time, a cancelled lesson and a requested lesson" },
+    shot: { name: "schedule-day", label: "Teacher · Calendar day", alt: "A day in the MusiOS calendar with lessons, free time, a cancelled lesson and a requested lesson" },
     link: { href: "/lesson-schedule-planner", label: "Plan your term with the free schedule planner" },
     wide: { name: "week", label: "Teacher · My Week, landscape", alt: "My Week on a phone held sideways, with lessons and free time from Monday to Friday" },
   },
@@ -44,7 +56,7 @@ const FEATURES = [
     points: [
       "Only your free times are offered, and nobody sees anyone else's lessons",
       "Make-ups follow your rules: notice needed, how many per term, used within the term",
-      "Approve in one tap: the lesson goes straight into your calendar",
+      "Requests wait on your Today screen, and approving puts the lesson straight into your calendar",
     ],
     pair: [
       { caption: "They ask", name: "request-student", label: "Student · Ask for a lesson", alt: "A student choosing a 60-minute lesson in one of the teacher's free times" },
@@ -67,9 +79,16 @@ const FEATURES = [
     icon: MdQueueMusic,
     label: "Practice",
     title: "Practice that actually happens",
-    body: "Assign this week's pieces and scales with a daily goal. Students log their reps on their phone, and you can see who's on track before the lesson, not during it.",
-    points: ["On track or behind, for every student and class", "Set work for one student or a whole class", "Spot who has nothing assigned yet"],
-    shot: { name: "practice", label: "Teacher · Practice roster", alt: "The practice overview showing which students are on track this week" },
+    body: "Assign this week's pieces and scales with a daily goal: a number of repetitions, some minutes, or simply done. Students log today's practice with one tap on their phone, and you can see who's on track before the lesson, not during it.",
+    points: [
+      "Goals in repetitions, minutes, or a tick when it's done",
+      "Set work for one student or a whole class",
+      "Anyone falling behind shows up on your Today screen",
+    ],
+    pair: [
+      { caption: "You set the goal", name: "practice-goal", label: "Teacher · Add practice item, Minutes", alt: "Adding a practice item with a daily goal of 15 minutes in MusiOS" },
+      { caption: "You see their week", name: "practice-week", label: "Teacher · One student's practice this week", alt: "A student's practice this week, item by item, with each day's reps and whether they're on track" },
+    ],
   },
   {
     icon: MdPayments,

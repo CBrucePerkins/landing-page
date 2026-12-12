@@ -29,7 +29,7 @@ const Devices = () => (
 
       <Reveal className="mx-auto mt-14 max-w-5xl">
         <BrowserFrame>
-          <Screen name="desktop-home" label="Web · Teacher Home" alt="The MusiOS web app on a computer" sizes="(min-width: 1024px) 1024px, 100vw" />
+          <Screen name="desktop-today" label="Web · Teacher Home" alt="The MusiOS web app on a computer: today's lessons and what needs attention, the week's calendar and the student list side by side" sizes="(min-width: 1024px) 1024px, 100vw" />
         </BrowserFrame>
       </Reveal>
     </div>

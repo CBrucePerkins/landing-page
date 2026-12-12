@@ -6,23 +6,23 @@ import SectionHeading from "./SectionHeading";
 const SCREENS = [
   {
     title: "This week's practice",
-    body: "What to practice, the daily goal, and a quick way to log the minutes.",
-    shot: { name: "student-practice", label: "Student · Practice", alt: "A student's practice list with minutes logged each day" },
+    body: "What to practice and the daily goal. One tap logs another rep, five more minutes, or done for today.",
+    shot: { name: "student-practice-tap", label: "Student · Practice", alt: "A student's practice cards, with buttons to add five minutes or mark today's listening as done" },
   },
   {
     title: "Videos, music & sheet music",
     body: "Everything you've shared, in one place, opened right on their phone.",
-    shot: { name: "student-files", label: "Student · Files", alt: "Videos, recordings and sheet music shared with a student" },
+    shot: { name: "student-files-list", label: "Student · Files", alt: "Videos, recordings and sheet music shared with a student" },
   },
   {
     title: "Pay in a tap",
     body: "What's due, and a button to pay it by card. Receipts included.",
-    shot: { name: "student-pay", label: "Student · Payments, To pay", alt: "A student's payment due, with a Pay button" },
+    shot: { name: "student-pay-due", label: "Student · Payments, To pay", alt: "A student's payment due, with a Pay button" },
   },
   {
     title: "Your studio policy, agreed",
     body: "Read once and accepted with their name, as the student or a parent. A copy lands in their inbox.",
-    shot: { name: "student-policy", label: "Student · Studio policy, Accept", alt: "A teacher's studio policy with the form to accept it" },
+    shot: { name: "student-policy-accept", label: "Student · Studio policy, Accept", alt: "A teacher's studio policy with the form to accept it" },
   },
 ];
 
@@ -31,8 +31,8 @@ const StudentApp = () => (
     <div className="mx-auto max-w-6xl px-5">
       <Reveal>
         <SectionHeading eyebrow="For your students" title="Your students get the app too" dark>
-          No more lost practice notebooks or chasing payments by email. Students, or their parents, always know what&apos;s
-          next, and can act on it.
+          No more lost practice notebooks or chasing payments by email. Students, or their parents, open it to their
+          next lesson, anything to pay and this week&apos;s practice, and can act on it.
         </SectionHeading>
       </Reveal>
 

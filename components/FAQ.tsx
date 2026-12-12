@@ -18,6 +18,11 @@ const faqs = [
       `Closed beta testing begins in ${BETA_START}. Sign up for the closed beta and we'll email you with the next steps before it starts.`,
   },
   {
+    question: "How do I get my students into MusiOS?",
+    answer:
+      "Paste them in. Copy each student's name with an email or phone number, and their instrument if you like, straight from a spreadsheet, or use a CSV file. MusiOS checks every line, adds them all at once and emails each student an invitation to the app. For anyone without an email, you get their invite link to send by text, or a QR code to scan in person. After that, a checklist on your Home screen walks you through teaching hours, lesson times, practice and the rest.",
+  },
+  {
     question: "How much does it cost?",
     answer:
       "You can try MusiOS for free with up to 5 students, with no time limit and no card needed. When you're ready for more, a single Standard plan includes everything. We'll announce its price at launch.",
