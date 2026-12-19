@@ -1,4 +1,5 @@
 import createMDX from "@next/mdx";
+import createNextIntlPlugin from "next-intl/plugin";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -27,4 +28,7 @@ const withMDX = createMDX({
   },
 });
 
-export default withMDX(nextConfig);
+// Translations: i18n/request.ts picks messages/<locale>.json per request.
+const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
+
+export default withNextIntl(withMDX(nextConfig));

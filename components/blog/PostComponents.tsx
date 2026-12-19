@@ -8,7 +8,7 @@ import { twMerge } from "tailwind-merge";
 import { PhoneFrame } from "../Frames";
 import Screen from "../Screen";
 import WaitlistButton from "../WaitlistButton";
-import { BETA_START } from "@/lib/beta";
+import { betaStartIn } from "@/lib/beta";
 
 const CALLOUTS = {
   tip: { icon: FaLightbulb, cls: "border-emerald-200 bg-emerald-50", iconCls: "text-emerald-600" },
@@ -63,7 +63,7 @@ export function SignupBox({ title, children }: { title?: string; children?: Reac
         {children ?? (
           <p>
             Practice, scheduling, payments and your studio policy in one app for you and your students. Closed beta
-            starts {BETA_START}.
+            starts {betaStartIn("en")}.
           </p>
         )}
       </div>

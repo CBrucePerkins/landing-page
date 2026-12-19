@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalLayout from "@/components/LegalLayout";
+import { englishOnly } from "@/lib/englishOnly";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — MusiOS",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PrivacyPolicy() {
+export default async function PrivacyPolicy({ params }: { params: Promise<{ locale: string }> }) {
+  englishOnly((await params).locale);
   return (
     <LegalLayout title="Privacy Policy" lastUpdated="December 8, 2026">
       <>

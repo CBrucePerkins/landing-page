@@ -1,6 +1,7 @@
 "use client";
 
 import { twMerge } from "tailwind-merge";
+import { useTranslations } from "next-intl";
 import { useWaitlist } from "./WaitlistContext";
 
 const SIZES = {
@@ -17,7 +18,7 @@ const VARIANTS = {
 
 // Every sign-up button on the site opens the same closed beta dialog.
 export default function WaitlistButton({
-  children = "Join the closed beta",
+  children,
   size = "md",
   variant = "primary",
   className,
@@ -30,6 +31,7 @@ export default function WaitlistButton({
   /** Which button this is, so the analytics show where sign-ups start. */
   from?: string;
 }) {
+  const t = useTranslations("WaitlistButton");
   const { openWaitlist } = useWaitlist();
   return (
     <button
@@ -42,7 +44,7 @@ export default function WaitlistButton({
         className
       )}
     >
-      {children}
+      {children ?? t("join")}
     </button>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import LegalLayout from "@/components/LegalLayout";
+import { englishOnly } from "@/lib/englishOnly";
 
 export const metadata: Metadata = {
   title: "Data Processing Agreement — MusiOS",
@@ -10,7 +11,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DataProcessingAgreement() {
+export default async function DataProcessingAgreement({ params }: { params: Promise<{ locale: string }> }) {
+  englishOnly((await params).locale);
   return (
     <LegalLayout title="Data Processing Agreement" lastUpdated="November 25, 2026">
       <>

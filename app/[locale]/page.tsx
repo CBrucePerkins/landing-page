@@ -1,3 +1,4 @@
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import CTA from "@/components/CTA";
 import Devices from "@/components/Devices";
 import FAQ from "@/components/FAQ";
@@ -14,7 +15,10 @@ import StudentApp from "@/components/StudentApp";
 // One promise, then each part of it once: what teachers get, what students
 // get, how to move in, where it runs, what it costs, and the questions
 // people ask.
-export default function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("Home");
   return (
     <>
       <Header />
@@ -27,7 +31,7 @@ export default function Home() {
         <Pricing />
         <section id="faq" className="bg-white px-5 pb-24 sm:pb-28">
           <Reveal>
-            <SectionHeading eyebrow="FAQ" title="Questions teachers ask" className="mb-12" />
+            <SectionHeading eyebrow={t("faqEyebrow")} title={t("faqTitle")} className="mb-12" />
           </Reveal>
           <FAQ />
         </section>

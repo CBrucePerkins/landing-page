@@ -1,0 +1,922 @@
+{
+  "Header": {
+    "mainNav": "Hauptmenü",
+    "sections": {
+      "features": "Funktionen",
+      "students": "Für Schüler",
+      "pricing": "Preise",
+      "faq": "Fragen"
+    },
+    "pages": {
+      "blog": {
+        "label": "Blog",
+        "short": "Blog"
+      },
+      "resources": {
+        "label": "Kostenlose Vorlagen",
+        "short": "Vorlagen"
+      }
+    },
+    "joinShort": "Zur Beta",
+    "join": "Zur geschlossenen Beta"
+  },
+  "MobileMenu": {
+    "open": "Menü öffnen",
+    "close": "Menü schließen",
+    "nav": "Menü"
+  },
+  "Footer": {
+    "blog": "Blog",
+    "resources": "Kostenlose Vorlagen",
+    "planner": "Stundenplaner",
+    "policy": "Vorlage für die Studioordnung",
+    "support": "Support",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "dpa": "Auftragsverarbeitung",
+    "copyright": "© {year} Perkins Consult ApS. Alle Rechte vorbehalten.",
+    "language": "Sprache",
+    "englishOnly": "Der Blog, die Datenschutzerklärung, die AGB und der Auftragsverarbeitungsvertrag sind nur auf Englisch verfügbar. Maßgeblich sind die englischen Fassungen der rechtlichen Dokumente."
+  },
+  "Hero": {
+    "eyebrow": "Für Musiklehrkräfte · Geschlossene Beta ab {start, date, monthYear}",
+    "title": "Musik unterrichten, nicht verwalten.",
+    "lead": "Beim Öffnen sehen Sie die heutigen Stunden und alles, was Sie braucht. Geben Sie jeder Übeaufgabe eigene Videos, Play-alongs und Noten, und planen Sie Stunden, erhalten Sie Zahlungen und schreiben Sie Ihren Schülern, alles vom Handy aus. Ihre Schüler bekommen die App auch.",
+    "seeHow": "So funktioniert es",
+    "trial": "Kostenlos testen mit bis zu 5 Schülern. Ohne Zeitlimit.",
+    "student": "Schüler",
+    "teacher": "Lehrkraft",
+    "studentShot": {
+      "label": "Schüler · Übungen dieser Woche",
+      "alt": "MusiOS als Schüler angemeldet: die nächste Stunde, was fällig ist, und die Übungen der Woche, mit einem Tipp eingetragen"
+    },
+    "teacherShot": {
+      "label": "Lehrkraft · Start, Heute",
+      "alt": "MusiOS als Lehrkraft angemeldet: die heutigen Stunden, dann Anfragen, Zahlungen und Übungen, die Aufmerksamkeit brauchen"
+    }
+  },
+  "CTA": {
+    "title": "Verbringen Sie Ihre Zeit mit Musik.",
+    "body": "Die geschlossene Beta beginnt im {start, date, monthYear}. Melden Sie sich jetzt an, und wir schreiben Ihnen, bevor es losgeht.",
+    "trial": "Kostenlos testen mit bis zu 5 Schülern. Ohne Zeitlimit."
+  },
+  "SignupNudge": {
+    "starts": "Die geschlossene Beta beginnt im {start, date, monthYear}.",
+    "join": "Zur geschlossenen Beta anmelden"
+  },
+  "WaitlistButton": {
+    "join": "Zur geschlossenen Beta anmelden"
+  },
+  "ResourceTrail": {
+    "label": "Brotkrümelnavigation",
+    "resources": "Kostenlose Vorlagen"
+  },
+  "Features": {
+    "eyebrow": "Funktionen",
+    "title": "Ihr ganzes Studio in der Hosentasche",
+    "lead": "Die Verwaltung rund um Ihren Unterricht, erledigt mit wenigen Tipps.",
+    "items": {
+      "today": {
+        "label": "Heute",
+        "title": "App öffnen, sehen, was ansteht",
+        "body": "Der Startbildschirm beginnt mit heute: wen Sie gerade unterrichten, wer als Nächstes kommt, und eine kurze Liste dessen, was auf Sie wartet. Stundenanfragen zum Beantworten, Zahlungen, die über zwei Wochen überfällig sind, Schüler, die beim Üben hinterherhinken, E-Mails, die nicht angekommen sind. Alles ist nur einen Tipp von der Erledigung entfernt.",
+        "points": {
+          "one": "Alle heutigen Stunden und Gruppen, markiert mit Jetzt und Als Nächstes",
+          "two": "Es erscheint nur, was zu tun ist, und Sie sehen, wenn alles erledigt ist",
+          "three": "Am Computer steht der Tag neben Ihrem Kalender und Ihren Schülern"
+        },
+        "shot": {
+          "label": "Lehrkraft · Start, Heute",
+          "alt": "Der Bildschirm Heute in MusiOS: drei Stunden, dann Stundenanfragen, überfällige Zahlungen und Schüler, die beim Üben hinterherhinken"
+        }
+      },
+      "files": {
+        "label": "Videos, Musik und Noten",
+        "title": "Alles, was sie brauchen, genau dort, wo sie üben",
+        "body": "Laden Sie Ihre Demovideos, Play-along-Tracks und Noten hoch und hängen Sie sie genau an das Stück oder die Tonleiter, die Sie aufgegeben haben. Die Schüler öffnen sie direkt in der Übeaufgabe, ohne in E-Mails oder Chats suchen zu müssen.",
+        "points": {
+          "one": "Videos, Aufnahmen, PDFs und Bilder, direkt vom Handy oder Computer",
+          "two": "Beim Aufgeben hochladen oder Dateien aus Ihrer eigenen Bibliothek wiederverwenden",
+          "three": "Mit einem Schüler oder einer ganzen Gruppe teilen, mit ein paar Tipps"
+        },
+        "attach": {
+          "caption": "Sie hängen es an",
+          "label": "Lehrkraft · Übeaufgabe mit Dateien",
+          "alt": "Eine Lehrkraft fügt einer Übeaufgabe in MusiOS ein Demovideo, ein Play-along und Noten hinzu"
+        },
+        "open": {
+          "caption": "Sie öffnen es",
+          "label": "Schüler · Übeaufgabe, Dateien",
+          "alt": "Ein Schüler öffnet Video, Play-along und Noten aus der Übeaufgabe"
+        }
+      },
+      "schedule": {
+        "label": "Stundenplan und Schüler",
+        "title": "Ihre Woche auf einen Blick",
+        "body": "Alle Stunden und Gruppen in einem Kalender, mit wöchentlichen Stunden, die sich von selbst wiederholen. Legen Sie Ihre Unterrichtszeiten fest, und Ihre freie Zeit erscheint zwischen den Stunden. Sagen Sie eine einzelne Stunde ab oder verschieben Sie sie und benachrichtigen Sie die Familie im selben Schritt, ohne die anderen Wochen zu berühren.",
+        "points": {
+          "one": "Meine Woche: alle sieben Tage auf einer Zeitleiste, breiter, wenn Sie das Handy drehen",
+          "two": "Ändern Sie eine Stundenzeit ab einem Datum, und frühere Wochen bleiben, wie sie waren",
+          "three": "Synchronisiert mit dem Kalender Ihres Handys"
+        },
+        "shot": {
+          "label": "Lehrkraft · Kalender, Tag",
+          "alt": "Ein Tag im MusiOS-Kalender mit Stunden, freier Zeit, einer abgesagten und einer angefragten Stunde"
+        },
+        "link": "Planen Sie Ihr Trimester mit dem kostenlosen Stundenplaner",
+        "wide": {
+          "label": "Lehrkraft · Meine Woche, quer",
+          "alt": "Meine Woche auf einem quer gehaltenen Handy, mit Stunden und freier Zeit von Montag bis Freitag"
+        }
+      },
+      "requests": {
+        "label": "Stundenanfragen und Nachholstunden",
+        "title": "Schüler fragen, Sie sagen zu",
+        "body": "Schüler oder ihre Eltern wählen eine freie Zeit für eine zusätzliche Stunde, einen neuen festen Termin oder eine Nachholstunde, in einer Länge, die Sie erlauben. Gebucht wird erst, wenn Sie zusagen, und sie erhalten in jedem Fall eine Nachricht.",
+        "points": {
+          "one": "Angeboten werden nur Ihre freien Zeiten, und niemand sieht die Stunden anderer",
+          "two": "Nachholstunden folgen Ihren Regeln: nötige Vorlaufzeit, wie viele pro Trimester, einzulösen im Trimester",
+          "three": "Anfragen warten auf Ihrem Bildschirm Heute, und eine Zusage trägt die Stunde direkt in Ihren Kalender ein"
+        },
+        "ask": {
+          "caption": "Sie fragen an",
+          "label": "Schüler · Stunde anfragen",
+          "alt": "Ein Schüler wählt eine 60-minütige Stunde in einer der freien Zeiten der Lehrkraft"
+        },
+        "approve": {
+          "caption": "Sie sagen zu",
+          "label": "Lehrkraft · Stundenanfragen",
+          "alt": "Die Liste der Stundenanfragen der Lehrkraft, eine zusätzliche Stunde und eine Nachholstunde, mit Zusagen und Absagen"
+        }
+      },
+      "family": {
+        "label": "Schüler und Eltern",
+        "title": "Für Erwachsene, Jugendliche und die Kleinen",
+        "body": "Erwachsene und Jugendliche verwalten ihren Unterricht selbst. Bei jüngeren Schülern machen Sie einen Elternteil oder eine Betreuungsperson zum Hauptkontakt: Sie erhalten die Einladung, melden sich mit der eigenen E-Mail an und kümmern sich um Zahlungen und Ihre Studioordnung.",
+        "points": {
+          "one": "Die Angaben des Schülers und der Eltern getrennt halten",
+          "two": "Weitere Kontakte hinzufügen und für jeden festlegen, was per E-Mail kommt",
+          "three": "Kinder können sich auch anmelden, für Übungen, Dateien und Nachrichten"
+        },
+        "shot": {
+          "label": "Lehrkraft · Schülerprofil mit Hauptkontakt",
+          "alt": "Das Profil eines Schülers in MusiOS, mit dem Vater als Hauptkontakt"
+        }
+      },
+      "practice": {
+        "label": "Üben",
+        "title": "Üben, das wirklich stattfindet",
+        "body": "Geben Sie die Stücke und Tonleitern der Woche mit einem Tagesziel auf: eine Anzahl Wiederholungen, einige Minuten oder einfach erledigt. Schüler tragen ihr heutiges Üben mit einem Tipp auf dem Handy ein, und Sie sehen vor der Stunde, wer im Plan ist, nicht erst währenddessen.",
+        "points": {
+          "one": "Ziele in Wiederholungen, Minuten oder ein Haken, wenn es erledigt ist",
+          "two": "Aufgaben für einen Schüler oder eine ganze Gruppe",
+          "three": "Wer hinterherhinkt, erscheint auf Ihrem Bildschirm Heute"
+        },
+        "goal": {
+          "caption": "Sie setzen das Ziel",
+          "label": "Lehrkraft · Übeaufgabe hinzufügen, Minuten",
+          "alt": "Eine Übeaufgabe mit einem Tagesziel von 15 Minuten wird in MusiOS hinzugefügt"
+        },
+        "week": {
+          "caption": "Sie sehen ihre Woche",
+          "label": "Lehrkraft · Übungen eines Schülers diese Woche",
+          "alt": "Die Übungen eines Schülers in dieser Woche, Aufgabe für Aufgabe, mit den Wiederholungen jedes Tages und ob er im Plan ist"
+        }
+      },
+      "payments": {
+        "label": "Zahlungen",
+        "title": "Bezahlt werden, ohne hinterherzulaufen",
+        "body": "Fordern Sie eine Zahlung von einem Schüler oder einer ganzen Gruppe an. Sie zahlen mit einem Tipp per Karte, Sie sehen, wer noch offen ist, und eine Erinnerung ist nur einen Knopf entfernt.",
+        "points": {
+          "one": "Kartenzahlungen über Stripe, ausgezahlt auf Ihr Bankkonto",
+          "two": "Erinnerungen, dazu ein Zahlungslink, den Sie auf jedem Weg verschicken können",
+          "three": "Auch Barzahlungen und Überweisungen erfassen"
+        },
+        "shot": {
+          "label": "Lehrkraft · Zahlungen, Offen",
+          "alt": "Offene Zahlungen und wer noch zahlen muss, in MusiOS"
+        }
+      },
+      "policy": {
+        "label": "Studioordnung",
+        "title": "Ihre Studioregeln, schriftlich vereinbart",
+        "body": "Halten Sie fest, wie Unterricht, Bezahlung, Absagen und Nachholstunden funktionieren, ausgehend von einer Vorlage. Schüler oder ihre Eltern lesen und akzeptieren sie, bevor sie weitermachen, und Sie haben einen datierten Nachweis, wer welcher Fassung zugestimmt hat.",
+        "points": {
+          "one": "Akzeptiert in der App oder über einen Link per E-Mail, ohne Anmeldung",
+          "two": "Jederzeit änderbar, und Sie entscheiden, ob alle erneut zustimmen",
+          "three": "Jede Zustimmung dokumentiert, mit einer Kopie per E-Mail an beide Seiten"
+        },
+        "shot": {
+          "label": "Lehrkraft · Studioordnung, Zustimmung",
+          "alt": "Wer der Studioordnung zugestimmt hat und wer noch nicht, in MusiOS"
+        },
+        "link": "Kostenlose Vorlage für die Studioordnung holen"
+      },
+      "messages": {
+        "label": "Nachrichten",
+        "title": "Alle in Sekunden erreichen",
+        "body": "Schreiben Sie einem Schüler, seinen Eltern, einer Gruppe oder Ihrem ganzen Studio, in der App und per E-Mail. Lieber eine SMS? Senden Sie sie von Ihrem eigenen Handy, einem Schüler nach dem anderen, ohne Nummern zu kopieren.",
+        "points": {
+          "one": "Sehen, wer sie erhalten hat, und fehlgeschlagene E-Mails erneut senden",
+          "two": "SMS kommen von Ihrer Nummer und werden einzeln gesendet",
+          "three": "Alles, was Sie gesendet haben, Person für Person"
+        },
+        "shot": {
+          "label": "Lehrkraft · Nachrichten, ein Schüler",
+          "alt": "Nachrichten an einen Schüler und einen Elternteil in MusiOS, jeweils mit den Empfängern"
+        }
+      }
+    }
+  },
+  "StudentApp": {
+    "eyebrow": "Für Ihre Schüler",
+    "title": "Ihre Schüler bekommen die App auch",
+    "lead": "Keine verlorenen Übehefte mehr und kein Nachlaufen hinter Zahlungen per E-Mail. Schüler oder ihre Eltern sehen beim Öffnen die nächste Stunde, was zu zahlen ist, und die Übungen der Woche, und können gleich handeln.",
+    "screens": {
+      "practice": {
+        "title": "Übungen dieser Woche",
+        "body": "Was zu üben ist, und das Tagesziel. Ein Tipp trägt eine weitere Wiederholung, fünf Minuten mehr oder erledigt für heute ein.",
+        "label": "Schüler · Üben",
+        "alt": "Die Übekarten eines Schülers, mit Knöpfen für fünf Minuten mehr oder um das heutige Hören als erledigt zu markieren"
+      },
+      "files": {
+        "title": "Videos, Musik und Noten",
+        "body": "Alles, was Sie geteilt haben, an einem Ort, direkt auf dem Handy geöffnet.",
+        "label": "Schüler · Dateien",
+        "alt": "Videos, Aufnahmen und Noten, die mit einem Schüler geteilt wurden"
+      },
+      "pay": {
+        "title": "Mit einem Tipp bezahlen",
+        "body": "Was fällig ist, und ein Knopf, um per Karte zu zahlen. Mit Quittung.",
+        "label": "Schüler · Zahlungen, Zu zahlen",
+        "alt": "Eine fällige Zahlung eines Schülers mit einem Knopf Bezahlen"
+      },
+      "policy": {
+        "title": "Ihre Studioordnung, akzeptiert",
+        "body": "Einmal gelesen und mit Namen akzeptiert, als Schüler oder als Elternteil. Eine Kopie landet im Posteingang.",
+        "label": "Schüler · Studioordnung, Akzeptieren",
+        "alt": "Die Studioordnung einer Lehrkraft mit dem Formular zum Akzeptieren"
+      }
+    }
+  },
+  "GetStarted": {
+    "eyebrow": "Loslegen",
+    "title": "Ihr Studio in wenigen Minuten umziehen",
+    "lead": "Kein Abtippen jedes einzelnen Schülers und kein Rätseln, was als Nächstes einzurichten ist.",
+    "steps": {
+      "paste": {
+        "title": "Schülerliste einfügen",
+        "body": "Kopieren Sie Namen mit E-Mail oder Telefonnummer, gern auch Instrumente, direkt aus einer Tabelle. MusiOS prüft jede Zeile, bevor etwas hinzugefügt wird."
+      },
+      "invite": {
+        "title": "Ihre Schüler erhalten eine Einladung",
+        "body": "Jeder erhält eine E-Mail, um der App beizutreten, und die Anmeldeseite zeigt, dass die Einladung von Ihnen kommt. Wer keine E-Mail hat, bekommt den Einladungslink per SMS, oder Sie zeigen einen QR-Code."
+      },
+      "checklist": {
+        "title": "Der Checkliste folgen",
+        "body": "Ihr Startbildschirm zeigt den nächsten Schritt, von Unterrichtszeiten und Stundenzeiten bis zu Übungen und Ihrer Studioordnung, jeweils mit einem Knopf dafür."
+      }
+    },
+    "shots": {
+      "paste": {
+        "caption": "Liste einfügen",
+        "label": "Lehrkraft · Mehrere Schüler hinzufügen",
+        "alt": "Fünf Schüler, aus einer Tabelle in MusiOS eingefügt, jeder geprüft und bereit zum Hinzufügen"
+      },
+      "next": {
+        "caption": "Sehen, was als Nächstes kommt",
+        "label": "Lehrkraft · Start, Checkliste",
+        "alt": "Die Checkliste auf dem Startbildschirm einer neuen Lehrkraft mit allen sieben Schritten"
+      }
+    }
+  },
+  "Devices": {
+    "eyebrow": "Überall, wo Sie arbeiten",
+    "title": "Auf dem Handy und am Computer",
+    "lead": "Planen Sie die Woche am Schreibtisch, und unterrichten Sie vom Handy aus. Überall dasselbe Studio, immer auf dem neuesten Stand.",
+    "platforms": {
+      "iphone": "iPhone",
+      "android": "Android",
+      "web": "Jeder Webbrowser"
+    },
+    "shot": {
+      "label": "Web · Lehrkraft, Start",
+      "alt": "Die MusiOS-Web-App am Computer: die heutigen Stunden und was ansteht, der Wochenkalender und die Schülerliste nebeneinander"
+    }
+  },
+  "Pricing": {
+    "eyebrow": "Preise",
+    "title": "Kostenlos testen. Upgraden, wenn Sie so weit sind.",
+    "lead": "Starten Sie mit bis zu 5 Schülern, so lange Sie möchten. Wenn Ihr ganzes Studio einzieht, deckt ein Tarif alles ab.",
+    "planned": "Nach dem Start geplant",
+    "plans": {
+      "trial": {
+        "name": "Kostenloser Test",
+        "price": "Kostenlos",
+        "note": "Ohne Zeitlimit, ohne Karte",
+        "points": {
+          "students": "Bis zu 5 Schüler",
+          "features": "Stundenplan, Üben und Dateien",
+          "storage": "100 MB Speicher für Dateien",
+          "logins": "Zugänge für Schüler inklusive"
+        }
+      },
+      "standard": {
+        "name": "Standard",
+        "price": "Bald verfügbar",
+        "note": "Ein Tarif mit allem",
+        "badge": "Alles inklusive",
+        "points": {
+          "students": "Bis zu 30 Schüler, dazu Gruppen",
+          "scheduling": "Stundenplan mit Kalendersynchronisierung",
+          "practice": "Übeverfolgung und 1 GB Speicher für Dateien",
+          "payments": "Kartenzahlungen mit Erinnerungen",
+          "policy": "Eine Studioordnung, die Ihre Schüler akzeptieren",
+          "messages": "Nachrichten in der App und per E-Mail, dazu SMS von Ihrem Handy",
+          "devices": "Für Sie und Ihre Schüler, auf iPhone, Android und im Web"
+        }
+      },
+      "school": {
+        "name": "Musikschule",
+        "price": "Nach dem Start",
+        "note": "Für Schulen mit mehreren Lehrkräften",
+        "points": {
+          "teachers": "Mehrere Lehrkräfte in einer Schule",
+          "billing": "Zentrale Abrechnung und Verwaltung",
+          "overview": "Ein Überblick über die ganze Schule"
+        }
+      }
+    }
+  },
+  "FAQ": {
+    "items": {
+      "what": {
+        "question": "Was ist MusiOS?",
+        "answer": "MusiOS ist eine App für Musiklehrkräfte, die Stundenplan, Übeverfolgung, Nachrichten und Zahlungen an einem Ort vereint, auf dem Handy und im Web. Ihre Schüler melden sich in derselben App an, um zu sehen, was sie üben sollen, die Dateien zu öffnen, die Sie teilen, und Sie zu bezahlen."
+      },
+      "when": {
+        "question": "Wann kann ich loslegen?",
+        "answer": "Die geschlossene Beta beginnt im {start, date, monthYear}. Melden Sie sich für die geschlossene Beta an, und wir schreiben Ihnen mit den nächsten Schritten, bevor es losgeht."
+      },
+      "import": {
+        "question": "Wie kommen meine Schüler in MusiOS?",
+        "answer": "Fügen Sie sie ein. Kopieren Sie den Namen jedes Schülers mit E-Mail oder Telefonnummer, gern auch das Instrument, direkt aus einer Tabelle, oder verwenden Sie eine CSV-Datei. MusiOS prüft jede Zeile, fügt alle auf einmal hinzu und schickt jedem Schüler eine Einladung zur App per E-Mail. Für alle ohne E-Mail erhalten Sie den Einladungslink zum Versenden per SMS oder einen QR-Code zum Scannen vor Ort. Danach führt Sie eine Checkliste auf Ihrem Startbildschirm durch Unterrichtszeiten, Stundenzeiten, Üben und den Rest."
+      },
+      "cost": {
+        "question": "Was kostet es?",
+        "answer": "Sie können MusiOS mit bis zu 5 Schülern kostenlos testen, ohne Zeitlimit und ohne Karte. Wenn Sie mehr brauchen, enthält ein einziger Standard-Tarif alles. Den Preis geben wir zum Start bekannt."
+      },
+      "mobile": {
+        "question": "Gibt es eine App fürs Handy?",
+        "answer": "Ja. MusiOS läuft auf iPhone, Android und in jedem Webbrowser, für Lehrkräfte wie für Schüler. Zum Start erscheint es im App Store und bei Google Play."
+      },
+      "payments": {
+        "question": "Wie bezahlen mich meine Schüler?",
+        "answer": "Sie verbinden einmal Ihr eigenes Stripe-Konto. Danach senden Sie eine Zahlungsanforderung, Ihr Schüler zahlt per Karte in der App oder über einen Link per E-Mail, und Stripe zahlt auf Ihr Bankkonto aus. Sie können eine Zahlung auch als bezahlt markieren, wenn jemand bar oder per Überweisung zahlt."
+      },
+      "booking": {
+        "question": "Können Schüler selbst Stunden buchen?",
+        "answer": "Sie können anfragen, und Sie entscheiden. Legen Sie Ihre Unterrichtszeiten fest, dann können Schüler oder ihre Eltern in jeder Ihrer freien Zeiten eine zusätzliche Stunde, einen neuen festen Termin oder eine Nachholstunde anfragen, in einer Länge, die Sie erlauben. Sie sehen nur freie Zeiten, nie die Stunden anderer, und gebucht wird erst, wenn Sie zusagen. Nachholstunden folgen Ihren Regeln: wie früh eine Absage kommen muss, wie viele pro Trimester, und dass sie im Trimester eingelöst werden."
+      },
+      "policy": {
+        "question": "Können Schüler meiner Studioordnung zustimmen?",
+        "answer": "Ja, im Standard-Tarif. Schreiben Sie Ihre Studioordnung in MusiOS, ausgehend von einer Vorlage zu Unterricht, Bezahlung, Absagen und Nachholstunden, und veröffentlichen Sie sie. Schüler oder ihre Eltern lesen und akzeptieren sie, bevor sie in der App weitermachen, oder über einen Link per E-Mail ohne Anmeldung. Sie sehen, wer welche Fassung wann akzeptiert hat, können diesen Nachweis exportieren, und beide Seiten erhalten eine Kopie per E-Mail. Wenn Sie etwas Wichtiges ändern, können Sie alle um eine erneute Zustimmung bitten."
+      },
+      "texts": {
+        "question": "Kann ich meinen Schülern SMS schreiben?",
+        "answer": "Ja. Nachrichten gehen in der App und per E-Mail raus, und in der Handy-App können Sie Schülern auch SMS von Ihrer eigenen Nummer schicken. MusiOS öffnet Ihre Nachrichten-App für einen Schüler nach dem anderen mit fertigem Text, sodass niemand die Nummern der anderen sieht."
+      },
+      "data": {
+        "question": "Sind die Daten meiner Schüler sicher?",
+        "answer": "MusiOS wird von einem europäischen Unternehmen mit der DSGVO als Grundlage entwickelt. Sie behalten die Kontrolle über die Schülerdaten, die Sie eingeben, wie in unserer Datenschutzerklärung beschrieben."
+      }
+    }
+  },
+  "WaitlistModal": {
+    "close": "Schließen",
+    "title": "Zur geschlossenen Beta anmelden",
+    "intro": "Der Test beginnt im <b>{start, date, monthYear}</b>. Gehören Sie zu den ersten Musiklehrkräften, die Schüler, Stunden, Übungen und Zahlungen mit MusiOS verwalten.",
+    "next": "Melden Sie sich an, und wir schreiben Ihnen mit den nächsten Schritten, bevor es losgeht.",
+    "emailPlaceholder": "Ihre E-Mail-Adresse",
+    "emailLabel": "Ihre E-Mail",
+    "students": "Wie viele Schüler unterrichten Sie?",
+    "choose": "Bitte wählen",
+    "ranges": {
+      "under5": "Weniger als 5",
+      "5to9": "5 bis 9",
+      "10to19": "10 bis 19",
+      "20to39": "20 bis 39",
+      "40plus": "40 oder mehr"
+    },
+    "submitting": "Wird angemeldet…",
+    "submit": "Zur geschlossenen Beta anmelden",
+    "privacy": "Mit der Anmeldung stimmen Sie unserer <link>Datenschutzerklärung</link> (auf Englisch) zu.",
+    "failed": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "doneTitle": "Sie sind angemeldet 🎉",
+    "done": "Die geschlossene Beta beginnt im {start, date, monthYear}. Wir schreiben Ihnen mit den nächsten Schritten, bevor es losgeht."
+  },
+  "Home": {
+    "faqEyebrow": "Fragen",
+    "faqTitle": "Was Lehrkräfte fragen"
+  },
+  "Metadata": {
+    "searchTitle": "MusiOS: Die App für Musiklehrkräfte und ihre Schüler",
+    "shareTitle": "MusiOS: Musik unterrichten, nicht verwalten",
+    "description": "Geben Sie jeder Übeaufgabe eigene Videos, Play-alongs und Noten. Planen Sie Stunden, erhalten Sie Zahlungen und schreiben Sie Schülern aus einer App. Die Schüler bekommen die App auch.",
+    "shareDescription": "Videos, Play-alongs und Noten für jede Übeaufgabe, dazu Stundenplan, Zahlungen und Nachrichten. Geschlossene Beta für Musiklehrkräfte ab {start, date, monthYear}."
+  },
+  "LanguageSuggestion": {
+    "text": "Diese Seite gibt es auch auf Deutsch.",
+    "go": "Auf Deutsch lesen",
+    "dismiss": "Nein danke"
+  },
+  "FreeResources": {
+    "metadata": {
+      "title": "Kostenlose Vorlagen für Musiklehrkräfte | MusiOS",
+      "description": "Kostenlose Werkzeuge für Ihr Musikstudio: ein Stundenplaner, der Ihre Schüler in Ihre Woche einplant, und eine anpassbare Vorlage für die Studioordnung. Ohne Anmeldung.",
+      "shareTitle": "Kostenlose Vorlagen für Musiklehrkräfte",
+      "shareDescription": "Ein Stundenplaner und eine Vorlage für die Studioordnung, kostenlos und ohne Anmeldung."
+    },
+    "eyebrow": "Kostenlos · Ohne Anmeldung",
+    "title": "Kostenlose Vorlagen für Musiklehrkräfte",
+    "lead": "Werkzeuge für die Teile des Studioalltags, die abseits des Instruments stattfinden. Nutzen Sie sie direkt hier im Browser, ob Sie MusiOS verwenden oder nicht.",
+    "toolsLabel": "Werkzeuge",
+    "tools": {
+      "planner": {
+        "title": "Stundenplaner",
+        "body": "Tragen Sie ein, wann Sie unterrichten und wann jeder Schüler kann. Der Planer bringt so viele Schüler wie möglich in Ihrer Woche unter, Einzelunterricht und Gruppen, mit so wenigen Lücken wie möglich.",
+        "cta": "Woche planen"
+      },
+      "policy": {
+        "title": "Vorlage für die Studioordnung",
+        "body": "Eine fertige Studioordnung zu Gebühren, Absagen, Nachholstunden, Ferien und Kündigung. Tragen Sie Ihre Angaben ein, dann kopieren, herunterladen oder drucken.",
+        "cta": "Studioordnung schreiben"
+      }
+    },
+    "blog": "Aus dem Blog (auf Englisch)",
+    "closingTitle": "Der Rest Ihres Studios in einer App",
+    "closingBody": "MusiOS hält Stundenplan, Übematerial, Zahlungen, Studioordnung und Nachrichten zusammen, für Sie und Ihre Schüler. Die geschlossene Beta beginnt im {start, date, monthYear}."
+  },
+  "Support": {
+    "metadata": {
+      "title": "Support — MusiOS",
+      "description": "Hilfe zu MusiOS: Lesen Sie die häufigen Fragen oder wenden Sie sich direkt an den Support."
+    },
+    "back": "← Zur Startseite",
+    "title": "MusiOS-Support",
+    "lead": "Lesen Sie unten die häufigen Fragen, oder schreiben Sie uns direkt, und wir melden uns so bald wie möglich.",
+    "email": "E-Mail an {email}",
+    "faq": "Häufige Fragen"
+  },
+  "PlannerPage": {
+    "metadata": {
+      "title": "Stundenplaner für Musikunterricht: Kostenlos | MusiOS",
+      "description": "Ein kostenloses Werkzeug für Musiklehrkräfte: Tragen Sie Ihre Unterrichtszeiten ein und wann jeder Schüler kann, und erhalten Sie einen Wochenplan mit Einzel- und Gruppenunterricht, der so viele Schüler wie möglich unterbringt.",
+      "shareTitle": "Kostenloser Stundenplaner für Musikunterricht",
+      "shareDescription": "Tragen Sie ein, wann Sie unterrichten und wann jeder Schüler kann. Erhalten Sie einen Wochenplan mit Einzel- und Gruppenunterricht, der so viele Schüler wie möglich unterbringt. Ohne Anmeldung.",
+      "twitterDescription": "Tragen Sie ein, wann Sie unterrichten und wann jeder Schüler kann. Erhalten Sie einen Wochenplan, der so viele Schüler wie möglich unterbringt. Ohne Anmeldung."
+    },
+    "trail": "Stundenplaner",
+    "eyebrow": "Kostenlos für Musiklehrkräfte · Ohne Anmeldung",
+    "title": "Stundenplaner für Musikunterricht",
+    "lead": "Steht ein neues Trimester an? Tragen Sie ein, wann Sie unterrichten und wann jeder Schüler kann. Der Planer bringt so viele Schüler wie möglich in Ihrer Woche unter, Einzelunterricht und Gruppen, jeden zu einer Zeit, die er angegeben hat.",
+    "privacy": "Ihr Plan wird nur in diesem Browser gespeichert. Nichts, was Sie eingeben, wird an MusiOS oder sonst jemanden gesendet.",
+    "how": {
+      "eyebrow": "So funktioniert es",
+      "title": "In drei Schritten zur vollen Woche",
+      "lead": "Der Planer bucht nie einen Schüler zu einer Zeit, die er nicht angegeben hat, und sagt Ihnen, wer nicht untergekommen ist und warum.",
+      "steps": {
+        "hours": {
+          "title": "Unterrichtszeiten wählen",
+          "body": "Ziehen Sie für jeden Tag über eine Zeitleiste, um zu wählen, wann Sie unterrichten können, so oft Sie möchten. Fügen Sie Pausen für Essen oder Erholung hinzu, dann landet dort keine Stunde."
+        },
+        "students": {
+          "title": "Schüler eintragen",
+          "body": "Eine Zeile pro Schüler. Wählen Sie Einzelunterricht, Gruppe oder beides, dann jede Zeit, zu der er an jedem Tag kommen kann. Kopieren Sie Zeiten mit einem Klick auf andere Tage, oder fügen Sie eine ganze Namensliste ein."
+        },
+        "make": {
+          "title": "Plan erstellen",
+          "body": "Jede Stunde und jede Gruppe bekommt einen festen Wochentermin. Der Kalender zeigt, wer wann kommt, mit so vielen Schülern wie möglich, und eine Liste aller, die nicht untergekommen sind."
+        }
+      }
+    },
+    "tips": {
+      "eyebrow": "Ein Trimester planen",
+      "title": "Tipps für einen Plan, der funktioniert",
+      "lead": "Der Planer löst das Puzzle. Diese Tipps machen es leichter lösbar.",
+      "items": {
+        "every": {
+          "title": "Nach allen passenden Zeiten fragen",
+          "body": "Ein Schüler, der nur eine Zeit nennt, ist schwer unterzubringen. Fragen Sie Familien nach allen Zeiten, zu denen sie kommen könnten, nicht nur nach der liebsten. Der Planer braucht nur eine."
+        },
+        "free": {
+          "title": "Bewusst Zeit freihalten",
+          "body": "Ein paar freie Termine in Ihrer Woche schaffen Platz für Nachholstunden und neue Schüler. Tragen Sie sie nur als Unterrichtszeit ein, wenn sie auch gefüllt werden dürfen."
+        },
+        "group": {
+          "title": "Gruppen nach Niveau und Alter bilden",
+          "body": "Setzen Sie Schüler mit ähnlichem Niveau und Alter in eine Gruppe und prüfen Sie dann, wann sie sich treffen könnten. Wenn ein Schüler fast nie kann, passt vielleicht eine andere Gruppe besser."
+        },
+        "siblings": {
+          "title": "Geschwister direkt nacheinander",
+          "body": "Eltern mit zwei Kindern im Unterricht danken Ihnen für eine Fahrt statt zwei. Geben Sie Geschwistern dieselben freien Zeiten, dann legt der Planer sie meist zusammen."
+        },
+        "again": {
+          "title": "Neu planen, wenn sich etwas ändert",
+          "body": "Ein Schüler wechselt das Sporttraining, oder Sie beginnen eine neue Gruppe. Ändern Sie seine Zeiten und erstellen Sie den Plan neu. Ihr Plan bleibt in diesem Browser."
+        },
+        "policy": {
+          "title": "Zusammen mit der Studioordnung verschicken",
+          "body": "Wenn Familien ihre Stundenzeit erhalten, schicken Sie Ihre Studioordnung mit, damit sie von der ersten Woche an wissen, wie Absagen und Nachholstunden funktionieren. Beginnen Sie mit der <link>kostenlosen Vorlage für die Studioordnung</link>."
+        }
+      }
+    },
+    "after": {
+      "eyebrow": "Nach der ersten Woche",
+      "title": "Dann beginnen die Absagen und Nachholstunden",
+      "body1": "MusiOS hält das Trimester am Laufen. Ihre wöchentlichen Stunden wiederholen sich von selbst, und Ihre freie Zeit erscheint dazwischen. Sagen Sie eine Stunde ab oder verschieben Sie sie und benachrichtigen Sie die Familie im selben Schritt.",
+      "body2": "Schüler oder ihre Eltern fragen eine zusätzliche Stunde oder eine Nachholstunde in einer Ihrer freien Zeiten an, ohne die Stunden anderer zu sehen. Gebucht wird erst, wenn Sie zusagen.",
+      "starts": "Die geschlossene Beta beginnt im {start, date, monthYear}.",
+      "shots": {
+        "calendar": {
+          "label": "Lehrkraft · Kalender, Tag",
+          "alt": "Ein Tag im MusiOS-Kalender mit Stunden, freier Zeit und einer angefragten Stunde"
+        },
+        "request": {
+          "label": "Schüler · Stunde anfragen",
+          "alt": "Ein Schüler wählt eine der freien Zeiten der Lehrkraft für eine zusätzliche Stunde"
+        }
+      }
+    }
+  },
+  "PolicyPage": {
+    "metadata": {
+      "title": "Vorlage für die Studioordnung im Musikunterricht: Kostenlos und anpassbar | MusiOS",
+      "description": "Eine kostenlose Vorlage für die Studioordnung von Musiklehrkräften, zu Gebühren, Absagen, Nachholstunden, Ferien und Kündigung. Tragen Sie Ihre Angaben ein, dann kopieren oder drucken.",
+      "shareTitle": "Kostenlose Vorlage für die Studioordnung im Musikunterricht",
+      "shareDescription": "Eine fertige Studioordnung für privaten Musikunterricht: Gebühren, Absagen, Nachholstunden, Ferien und Kündigung. Tragen Sie Ihre Angaben ein, dann kopieren, herunterladen oder drucken. Ohne Anmeldung.",
+      "twitterDescription": "Eine fertige Studioordnung für privaten Musikunterricht. Tragen Sie Ihre Angaben ein, dann kopieren, herunterladen oder drucken. Ohne Anmeldung."
+    },
+    "trail": "Vorlage für die Studioordnung",
+    "eyebrow": "Kostenlos für Musiklehrkräfte · Ohne Anmeldung",
+    "title": "Vorlage für die Studioordnung",
+    "lead": "Eine fertige Studioordnung für Einzelunterricht, zu Gebühren, Absagen, Nachholstunden, Ferien und Abmeldung. Tragen Sie Ihre Angaben ein, und die Ordnung aktualisiert sich beim Tippen. Dann kopieren Sie sie in Word oder Google Docs, laden sie herunter oder drucken sie.",
+    "readFirst": "Zuerst die Vorlage lesen ↓",
+    "disclaimer": "Diese Vorlage ist ein Ausgangspunkt, keine Rechtsberatung. Regeln zu Verbraucherverträgen, Absagen und Kündigungsfristen unterscheiden sich von Land zu Land, prüfen Sie also, was dort gilt, wo Sie unterrichten.",
+    "advice": {
+      "eyebrow": "Machen Sie sie zu Ihrer",
+      "title": "So entscheiden Sie jeden Teil",
+      "lead": "Die Zahlen in der Vorlage sind sinnvolle Voreinstellungen. Hier steht, wofür jeder Teil da ist, damit Sie sie an Ihr Studio anpassen können.",
+      "items": {
+        "time": {
+          "title": "Die Zeit berechnen, nicht die Stunde",
+          "body": "Im Voraus abzurechnen und festzuhalten, dass versäumte Stunden die Gebühr nicht mindern, ist das, was den Rest der Ordnung trägt. Ihre Woche besteht aus festen Terminen, und einer, der kurzfristig frei wird, lässt sich an niemanden sonst vergeben."
+        },
+        "notice": {
+          "title": "Eine Frist wählen, mit der Sie etwas anfangen können",
+          "body": "Eine Frist nützt nur, wenn sie Ihnen Zeit lässt, etwas zu tun: den Termin einem anderen Schüler anzubieten oder Ihren Tag umzuplanen. Wenn Sie eine Lücke nicht in 24 Stunden füllen können, verlangen Sie mehr Vorlauf."
+        },
+        "makeups": {
+          "title": "Nachholstunden begrenzen und befristen",
+          "body": "Unbegrenzte Nachholstunden stauen sich am Trimesterende und füllen die freie Zeit, die Sie selbst brauchen. Eine Grenze pro Trimester, nur in Zeiten, die ohnehin frei sind, hält sie überschaubar."
+        },
+        "yourself": {
+          "title": "Für sich selbst denselben Maßstab anlegen",
+          "body": "Familien akzeptieren feste Regeln leichter, wenn Ihre eigenen genauso klar sind. Halten Sie fest, was passiert, wenn Sie absagen: eine Nachholstunde oder eine Gutschrift auf der nächsten Rechnung."
+        },
+        "late": {
+          "title": "Vorher festlegen, was bei Zahlungsverzug passiert",
+          "body": "Wenn die Ordnung schon sagt, wann der Unterricht pausiert, geht es im Gespräch über eine verspätete Zahlung um etwas, das Sie beide vereinbart haben, nicht um Sie."
+        },
+        "parent": {
+          "title": "Bei Kindern stimmen die Eltern zu",
+          "body": "Ein Kind kann sich nicht verpflichten, Gebühren zu zahlen. Bei Schülern unter 18 sollte ein Elternteil oder eine Betreuungsperson die Ordnung lesen und akzeptieren und Ihr Ansprechpartner für Zahlungen sein."
+        }
+      }
+    },
+    "agreed": {
+      "eyebrow": "Zustimmung einholen",
+      "title": "Eine Studioordnung hilft nur, wenn die Familien zugestimmt haben",
+      "body1": "Schicken Sie sie vor der ersten Stunde, lassen Sie sich Namen und Datum geben, und bewahren Sie den Nachweis auf. Wenn Sie etwas ändern, schicken Sie die neue Fassung und fragen erneut.",
+      "body2": "MusiOS erledigt das für Sie. Schüler oder Eltern akzeptieren Ihre Ordnung in der App oder über einen Link per E-Mail. Sie sehen, wer welche Fassung wann akzeptiert hat, beide Seiten erhalten eine Kopie per E-Mail, und nach einer Änderung können Sie alle um eine erneute Zustimmung bitten.",
+      "starts": "Die geschlossene Beta beginnt im {start, date, monthYear}.",
+      "shots": {
+        "teacher": {
+          "label": "Lehrkraft · Studioordnung, Zustimmung",
+          "alt": "Wer der Studioordnung in MusiOS zugestimmt hat und wer noch nicht"
+        },
+        "student": {
+          "label": "Schüler · Studioordnung, Akzeptieren",
+          "alt": "Die Studioordnung einer Lehrkraft mit dem Formular zum Akzeptieren"
+        }
+      }
+    }
+  },
+  "Policy": {
+    "defaults": {
+      "payBy": "Überweisung oder Karte",
+      "contactBy": "E-Mail"
+    },
+    "blanks": {
+      "studioName": "Name des Studios",
+      "payBy": "Zahlungswege",
+      "contactBy": "E-Mail, SMS oder App",
+      "phone": "Telefonnummer",
+      "date": "Datum"
+    },
+    "title": "{endsWithStudio, select, yes {Ordnung von {studio}} other {Studioordnung von {studio}}}",
+    "intro": "Diese Ordnung erklärt, wie Unterricht, Gebühren und Absagen bei {studio} geregelt sind. Bitte lesen Sie sie vor Ihrer ersten Stunde. Sie gilt ab {date}.",
+    "sections": {
+      "private": {
+        "heading": "Einzelunterricht",
+        "body": "Der Einzelunterricht findet wöchentlich zu der Zeit statt, die wir bei der Anmeldung vereinbaren. Bitte kommen Sie pünktlich: Eine Stunde, die wegen Verspätung später beginnt, endet trotzdem zur üblichen Zeit.\n\nBitte bringen Sie zu jeder Stunde Ihr Instrument, Ihre Noten und Ihre Übenotizen mit."
+      },
+      "classes": {
+        "heading": "Gruppenunterricht",
+        "body": "Gruppenstunden folgen das ganze Trimester über einem festen Plan. Eine versäumte Gruppenstunde kann nicht einzeln nachgeholt werden, aber ich teile die Materialien, damit Sie aufholen können."
+      },
+      "fees": {
+        "heading": "Gebühren und Bezahlung",
+        "billed": "Die Unterrichtsgebühren werden {billing, select, term {zu Beginn jedes Trimesters} other {monatlich}} im Voraus in Rechnung gestellt und sind innerhalb von {due, plural, =-1 {[Anzahl] Tagen} one {# Tag} other {# Tagen}} fällig.",
+        "payBy": "Sie können per {payBy} bezahlen.",
+        "reserve": "Die Gebühr reserviert Ihren wöchentlichen Termin und wird daher für versäumte Stunden nicht reduziert.",
+        "late": "Ist eine Zahlung mehr als {late, plural, =-1 {[Anzahl] Tage} one {# Tag} other {# Tage}} überfällig, kann der Unterricht bis zur Begleichung pausiert werden."
+      },
+      "cancel": {
+        "heading": "Absagen und versäumte Stunden",
+        "notice": "Bitte sagen Sie mindestens {hours, plural, =-1 {[Anzahl] Stunden} one {# Stunde} other {# Stunden}} vorher Bescheid, wenn Sie nicht kommen können.",
+        "madeUp": "Stunden, die mindestens {hours, plural, =-1 {[Anzahl] Stunden} one {# Stunde} other {# Stunden}} vorher abgesagt werden, können nachgeholt werden (siehe Nachholstunden).",
+        "notMadeUp": "Abgesagte Stunden werden weder nachgeholt noch erstattet, weil die Gebühr Ihren wöchentlichen Termin reserviert. Eine rechtzeitige Absage gibt mir die Möglichkeit, den Termin jemand anderem anzubieten.",
+        "noShow": "Ohne Absage versäumte Stunden werden berechnet und nicht nachgeholt.",
+        "teacher": "Wenn ich eine Stunde absagen muss, biete ich eine Nachholstunde oder eine Gutschrift auf der nächsten Rechnung an."
+      },
+      "makeups": {
+        "heading": "Nachholstunden",
+        "body": "Nachholstunden werden angeboten, wenn ein Termin frei ist, bis zu {makeups, plural, =-1 {[Anzahl]} =1 {eine} =2 {zwei} =3 {drei} =4 {vier} =5 {fünf} =6 {sechs} =7 {sieben} =8 {acht} =9 {neun} =10 {zehn} other {#}} pro Trimester, und müssen im selben Trimester genommen werden. Sie können nicht übertragen oder erstattet werden."
+      },
+      "holidays": {
+        "heading": "Feiertage und Ferien",
+        "body": "An Feiertagen und in den Ferien, die ich zu Beginn jedes Trimesters bekannt gebe, findet kein Unterricht statt. Die Gebühren berücksichtigen das bereits."
+      },
+      "contact": {
+        "heading": "Kommunikation",
+        "body": "Bitte senden Sie Nachrichten und Terminänderungen per {contactBy}. Ich antworte in der Regel innerhalb von {reply, plural, =-1 {[Anzahl] Werktagen} one {# Werktag} other {# Werktagen}}. Bei Absagen am Tag der Stunde rufen Sie mich bitte zusätzlich an oder schreiben Sie eine SMS an {phone}."
+      },
+      "minors": {
+        "heading": "Schüler unter 18",
+        "body": "Bei Schülern unter 18 stimmt ein Elternteil oder eine Betreuungsperson dieser Ordnung in ihrem Namen zu und ist für die Gebühren sowie für den Weg zum und vom Unterricht verantwortlich."
+      },
+      "recording": {
+        "heading": "Fotos und Video",
+        "body": "Ich nehme manchmal Teile des Unterrichts auf, um das Üben zu unterstützen. Aufnahmen werden nur mit Ihnen geteilt und ohne Ihre schriftliche Erlaubnis nie veröffentlicht."
+      },
+      "leaving": {
+        "heading": "Abmeldung",
+        "body": "{notice, select, endOfTerm {Bitte sagen Sie mir vor dem Ende eines Trimesters Bescheid, wenn Sie den Unterricht beenden möchten. Unterricht und Gebühren laufen bis zum Ende dieses Trimesters weiter.} twoWeeks {Bitte melden Sie sich mit zwei Wochen Vorlauf ab, wenn Sie den Unterricht beenden möchten. Die Gebühren für die Kündigungsfrist sind weiterhin fällig.} other {Bitte melden Sie sich mit einem Monat Vorlauf ab, wenn Sie den Unterricht beenden möchten. Die Gebühren für die Kündigungsfrist sind weiterhin fällig.}}"
+      },
+      "changes": {
+        "heading": "Änderungen dieser Ordnung",
+        "body": "Wenn ich diese Ordnung ändere, schicke ich Ihnen die neue Fassung, bevor sie gilt."
+      }
+    },
+    "signature": {
+      "heading": "Zustimmung",
+      "agree": "Ich habe diese Studioordnung gelesen und stimme ihr zu.",
+      "student": "Name des Schülers",
+      "guardian": "Elternteil oder Betreuungsperson (bei unter 18)",
+      "sign": "Unterschrift",
+      "date": "Datum"
+    }
+  },
+  "PolicyBuilder": {
+    "formLabel": "Angaben zu Ihrem Studio",
+    "details": "Ihre Angaben",
+    "detailsHint": "Die Ordnung aktualisiert sich beim Tippen. Lassen Sie Felder leer, die Sie später ausfüllen möchten.",
+    "fields": {
+      "studioName": "Name des Studios oder der Lehrkraft",
+      "studioNamePlaceholder": "z. B. Gitarrenstudio am Fluss",
+      "effectiveDate": "Gilt ab",
+      "billing": "Abrechnung der Gebühren",
+      "billingMonthly": "Monatlich, im Voraus",
+      "billingTerm": "Pro Trimester, im Voraus",
+      "dueDays": "Fällig innerhalb von",
+      "days": "Tagen",
+      "lateDays": "Unterricht pausieren nach",
+      "daysLate": "Tagen Verzug",
+      "payBy": "Zahlungswege",
+      "noticeHours": "Frist für Absagen",
+      "hours": "Stunden",
+      "makeups": "Nachholstunden pro Trimester",
+      "makeupsHint": "0 für keine",
+      "contactBy": "Kontakt per",
+      "replyDays": "Antwort innerhalb von",
+      "workingDays": "Werktagen",
+      "phone": "Telefon für Absagen am selben Tag",
+      "leaveNotice": "Frist für die Abmeldung",
+      "twoWeeks": "Zwei Wochen",
+      "oneMonth": "Ein Monat",
+      "endOfTerm": "Bis zum Ende des Trimesters"
+    },
+    "sectionsLegend": "Abschnitte, die enthalten sein sollen",
+    "include": "Abschnitte aufnehmen für",
+    "toggles": {
+      "classes": "Gruppenunterricht",
+      "minors": "Schüler unter 18",
+      "recording": "Fotos und Video",
+      "signature": "Unterschriftszeilen"
+    },
+    "reset": "Auf die Voreinstellungen zurücksetzen",
+    "copy": "Ordnung kopieren",
+    "download": "Herunterladen",
+    "print": "Drucken oder als PDF sichern",
+    "copied": "Kopiert. Fügen Sie sie in Word, Google Docs oder eine E-Mail ein.",
+    "copyBlocked": "Ihr Browser hat das Kopieren blockiert. Nutzen Sie stattdessen Herunterladen.",
+    "downloaded": "Heruntergeladen.",
+    "fileName": "studioordnung",
+    "blanksLeft": "{count, plural, one {# Lücke noch auszufüllen, unten markiert.} other {# Lücken noch auszufüllen, unten markiert.}}",
+    "noBlanks": "Alle Lücken sind ausgefüllt.",
+    "nudge": {
+      "title": "Drucken und Unterschreiben sparen",
+      "body": "In MusiOS erhält jeder Schüler Ihre Ordnung beim Beitritt und akzeptiert sie in der App. Sie sehen, wer die neueste Fassung akzeptiert hat, und beide Seiten erhalten eine Kopie per E-Mail."
+    }
+  },
+  "DayTimes": {
+    "cell": "{label}: {times}. Zeiten wählen",
+    "noTimes": "keine Zeiten",
+    "parseError": "Das ließ sich nicht lesen. Versuchen Sie es etwa mit {example}.",
+    "dialog": "Zeiten für {title}",
+    "done": "Fertig",
+    "clickToRemove": "{time}: zum Entfernen klicken",
+    "barHint": "Ziehen Sie über die Leiste, um eine Zeit hinzuzufügen. Tippen oder klicken Sie auf eine Zeit, um sie zu entfernen.{teaching, select, yes { Weiß ist Ihre Unterrichtszeit.} other {}}",
+    "chosen": "Gewählte Zeiten",
+    "remove": "{time} entfernen",
+    "clear": "Leeren",
+    "copyTo": "Diese Zeiten kopieren auf",
+    "copiedTo": "Auf {day} kopiert.",
+    "copiedAll": "Auf alle Tage kopiert.",
+    "all": "Alle",
+    "orType": "Oder eintippen",
+    "placeholder": "z. B. {example}",
+    "keys": "Enter speichert und geht nach unten, Tab geht zum nächsten Tag."
+  },
+  "Planner": {
+    "unnamedStudent": "Schüler ohne Namen",
+    "untitledClass": "Gruppe ohne Namen",
+    "break": "Pause",
+    "cellLabel": "{row}, {day}",
+    "pickerTitle": "{row} · {day}",
+    "length": {
+      "minutes": "{m} Min.",
+      "hours": "{h} Std.",
+      "hoursMinutes": "{h} Std. {m} Min."
+    },
+    "lessons": {
+      "private": "Einzeln",
+      "class": "Gruppe",
+      "both": "Beides"
+    },
+    "example": {
+      "beginners": "Gitarre für Anfänger",
+      "band": "Samstagsband"
+    },
+    "tools": {
+      "example": "Mit einem Beispielstudio ausprobieren",
+      "startOver": "Neu beginnen",
+      "clock24": "24-Stunden-Format",
+      "confirmExample": "Ihren Plan durch das Beispielstudio ersetzen?",
+      "confirmStartOver": "Unterrichtszeiten, Schüler und Gruppen löschen?"
+    },
+    "hours": {
+      "title": "Ihre Unterrichtszeiten",
+      "lead": "Klicken Sie auf einen Tag und ziehen Sie über seine Zeitleiste, um die Zeiten hinzuzufügen, in denen Sie unterrichten können. Ziehen Sie erneut, um am selben Tag eine weitere Zeit hinzuzufügen. Pausen sind Zeit darin, die frei bleibt.",
+      "row": "Zeile",
+      "teaching": "Unterrichtszeiten",
+      "breaks": "Pausen",
+      "none": "Noch keine Unterrichtszeiten."
+    },
+    "students": {
+      "title": "{count, plural, =0 {Schüler} other {Schüler (#)}}",
+      "addSeveral": "Mehrere auf einmal hinzufügen",
+      "add": "Schüler hinzufügen",
+      "lead": "Tragen Sie jede Zeit ein, zu der ein Schüler kommen könnte, nicht nur die liebste. Mehr Möglichkeiten heißt, dass mehr Schüler unterkommen.{teaching, select, yes { Für jeden Tag, an dem Sie unterrichten, gibt es eine Spalte.} other {}}",
+      "added": "{count, plural, one {# Schüler hinzugefügt.} other {# Schüler hinzugefügt.}} Tragen Sie die freien Zeiten jedes Schülers in seine Zeile ein."
+    },
+    "bulk": {
+      "label": "Namen der Schüler, einer pro Zeile",
+      "hint": "Fügen Sie sie aus einer Tabelle oder Liste ein. Tragen Sie dann die freien Zeiten jedes Schülers in seine Zeile ein.",
+      "placeholder": "Emma Schmidt\nLukas Müller\nMia Weber",
+      "lessons": "Unterricht für diese Schüler",
+      "privateLesson": "Einzelstunde",
+      "class": "Gruppe",
+      "chooseLater": "Später wählen",
+      "submit": "{count, plural, =0 {Schüler hinzufügen} one {# Schüler hinzufügen} other {# Schüler hinzufügen}}",
+      "cancel": "Abbrechen"
+    },
+    "find": {
+      "label": "Schüler suchen",
+      "showingMissing": "Schüler ohne freie Zeiten werden angezeigt",
+      "missing": "{count} ohne freie Zeiten",
+      "showing": "{shown} von {total} angezeigt.",
+      "showAll": "Alle anzeigen",
+      "none": "Keine passenden Schüler."
+    },
+    "table": {
+      "student": "Schüler",
+      "lessons": "Unterricht",
+      "lengthClass": "Länge · Gruppe",
+      "remove": "Entfernen",
+      "newStudent": "Neuer Schüler",
+      "name": "Name des Schülers",
+      "namePlaceholder": "Name",
+      "noTimes": "Noch keine freien Zeiten",
+      "lessonsFor": "Unterricht für {name}",
+      "lengthFor": "Länge der Einzelstunde für {name}",
+      "classFor": "Gruppe für {name}",
+      "chooseClass": "Gruppe wählen…",
+      "newClass": "Neue Gruppe…",
+      "alsoIn": "Auch in {names}",
+      "freeOn": "{name}, frei am {day}",
+      "whenever": "Wann immer ich unterrichte",
+      "removeStudent": "{name} entfernen",
+      "newName": "Name des neuen Schülers",
+      "newHint": "Namen eingeben und Enter drücken, dann den nächsten.",
+      "scroll": "Scrollen Sie die Tabelle seitwärts, um alle Tage zu sehen.",
+      "keys": "Klicken Sie auf einen Tag, um Zeiten zu wählen, oder bewegen Sie sich mit den Pfeiltasten und tippen Sie einfach los, etwa {example}. Enter speichert und geht nach unten, Tab geht zum nächsten Tag."
+    },
+    "classes": {
+      "title": "{count, plural, =0 {Gruppen} other {Gruppen (#)}}",
+      "add": "Gruppe hinzufügen",
+      "lead": "Optional. Fassen Sie Schüler zusammen, die gemeinsam lernen, und die Gruppe bekommt die Zeit, zu der die meisten können. Stellen Sie einen Schüler in der Tabelle auf {class} oder {both} und wählen Sie dort seine Gruppe, oder fügen Sie ihn hier hinzu.",
+      "new": "Neue Gruppe",
+      "name": "Name der Gruppe",
+      "remove": "{named, select, yes {{name} entfernen} other {Gruppe entfernen}}",
+      "length": "Länge",
+      "members": "Schüler in dieser Gruppe",
+      "takeOut": "{student} aus {class} nehmen",
+      "addTo": "Schüler zu {class} hinzufügen",
+      "addStudent": "Schüler hinzufügen…",
+      "addFirst": "Fügen Sie zuerst Schüler hinzu, und wählen Sie dann, wer in der Gruppe ist.",
+      "everyoneFree": "Alle können: {times}",
+      "noCommon": "Es gibt keine Zeit innerhalb Ihrer Unterrichtszeiten, zu der alle in dieser Gruppe können. Der Planer wählt die Zeit, zu der die meisten können."
+    },
+    "make": {
+      "count": "{count, plural, one {# Stunde für Ihre Woche} other {# Stunden für Ihre Woche}}",
+      "empty": "Fügen Sie Schüler oder Gruppen zum Planen hinzu",
+      "noHours": "Fügen Sie zuerst Ihre Unterrichtszeiten hinzu.",
+      "noClass": "{count, plural, one {# Schüler ist} other {# Schüler sind}} auf {class} oder {both} gestellt, aber noch in keiner Gruppe: {names}.",
+      "noTimes": "{count, plural, one {# Schüler hat} other {# Schüler haben}} noch keine freien Zeiten: {names}.",
+      "ready": "Jede Stunde und jede Gruppe bekommt einen festen Wochentermin. Der Planer bringt so viele Schüler wie möglich unter und hält Ihre Tage dann frei von Lücken.",
+      "working": "Wird berechnet…",
+      "again": "Plan neu erstellen",
+      "button": "Plan erstellen"
+    },
+    "reasons": {
+      "noTimes": "{kind, select, class {Noch niemand in dieser Gruppe hat freie Zeiten eingetragen.} other {Für diesen Schüler sind noch keine freien Zeiten eingetragen.}}",
+      "noTeaching": "Fügen Sie zuerst Ihre Unterrichtszeiten hinzu.",
+      "tooShort": "{kind, select, class {Niemand in dieser Gruppe ist innerhalb Ihrer Unterrichtszeiten ganze {length} Minuten frei.} other {Die freien Zeiten enthalten innerhalb Ihrer Unterrichtszeiten keine ganzen {length} Minuten.}}",
+      "taken": "{kind, select, class {Jede Zeit, zu der die Gruppe sich treffen könnte, ist durch eine andere Stunde belegt.} other {Jede freie Zeit dieses Schülers ist durch eine andere Stunde belegt.}}",
+      "blockers": "Diese Zeiten gingen an {names}."
+    },
+    "misses": {
+      "classNotScheduled": "Gruppe nicht eingeplant",
+      "noLesson": "Keine Stunde mit {length}",
+      "cantMake": "Kann nicht zu {name}",
+      "classMeets": "Die Gruppe trifft sich {day} {time}, zu der Zeit, zu der die meisten ihrer Schüler können.",
+      "notInClass": "In keiner Gruppe",
+      "noClassWhy": "Auf {choice} gestellt, aber noch in keiner Gruppe. Wählen Sie eine in der Gruppenspalte der Tabelle."
+    },
+    "result": {
+      "stale": "Sie haben den Plan geändert, seit dieser Stundenplan erstellt wurde. Erstellen Sie ihn neu, um die Änderungen zu übernehmen.",
+      "title": "Ihr Wochenplan",
+      "score": "<b>{got} von {wanted}</b> {wanted, plural, one {Stunde liegt} other {Stunden liegen}} zu einer Zeit, zu der der Schüler kann.",
+      "twoEach": "Ein Schüler mit Einzelunterricht und Gruppe zählt für beides einmal.",
+      "everyone": "Alle kommen unter, und Ihre Tage haben so wenige Lücken wie möglich.",
+      "proven": "Mehr ist mit diesen Zeiten nicht möglich: Kein anderer Plan bringt mehr unter. Damit alle unterkommen, fragen Sie die Schüler unten nach weiteren Zeiten, oder fügen Sie Unterrichtszeit hinzu.",
+      "notProven": "Das ist der beste Plan, der in der verfügbaren Zeit gefunden wurde. Bei so vielen sich überschneidenden Zeiten gibt es vielleicht einen, der mehr unterbringt.",
+      "copy": "Plan kopieren",
+      "print": "Drucken oder als PDF sichern",
+      "copied": "Kopiert. Fügen Sie ihn in ein Dokument, eine E-Mail oder Ihre Notizen ein.",
+      "copyBlocked": "Ihr Browser hat das Kopieren blockiert. Nutzen Sie stattdessen Drucken.",
+      "scroll": "Seitwärts scrollen, um die ganze Woche zu sehen.",
+      "breakTitle": "Pause, {time}",
+      "legend": {
+        "private": "Einzelstunde",
+        "class": "Gruppe",
+        "free": "Freie Unterrichtszeit"
+      },
+      "missesTitle": "{count, plural, =0 {Nicht untergekommen} other {Nicht untergekommen (#)}}",
+      "free": "Frei: {times}",
+      "nobody": "Niemand. Alle haben eine Stunde zu einer Zeit, die sie angegeben haben."
+    },
+    "export": {
+      "title": "Wöchentlicher Stundenplan",
+      "notScheduled": "Noch nicht eingeplant",
+      "madeWith": "Erstellt mit dem kostenlosen Stundenplaner unter {url}",
+      "classLine": "{name} (Gruppe: {present}){hasAbsent, select, yes {. Kann nicht: {absent}} other {}}"
+    },
+    "nudge": {
+      "title": "Soll diese Woche von selbst laufen?",
+      "body": "In MusiOS werden diese Stunden mit dem Kalender Ihres Handys synchronisiert und erscheinen in der App jedes Schülers. Schüler können in Ihren freien Zeiten eine Nachholstunde oder einen neuen Termin anfragen, nach Ihren Regeln, und gebucht wird erst, wenn Sie zusagen."
+    }
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "Header": {
+    "mainNav": "Hovedmenu",
+    "sections": { "features": "Funktioner", "students": "For elever", "pricing": "Priser", "faq": "Spørgsmål" },
+    "pages": {
+      "blog": { "label": "Blog", "short": "Blog" },
+      "resources": { "label": "Gratis materialer", "short": "Materialer" }
+    },
+    "joinShort": "Tilmeld dig",
+    "join": "Tilmeld dig den lukkede beta"
+  },
+  "MobileMenu": { "open": "Åbn menu", "close": "Luk menu", "nav": "Menu" },
+  "Footer": {
+    "blog": "Blog",
+    "resources": "Gratis materialer",
+    "planner": "Skemaplanlægger",
+    "policy": "Skabelon til studiets regler",
+    "support": "Support",
+    "privacy": "Privatliv",
+    "terms": "Vilkår",
+    "dpa": "Databehandling",
+    "copyright": "© {year} Perkins Consult ApS. Alle rettigheder forbeholdes.",
+    "language": "Sprog",
+    "englishOnly": "Bloggen, privatlivspolitikken, vilkårene og databehandleraftalen findes kun på engelsk. Det er de engelske versioner af de juridiske dokumenter, der gælder."
+  },
+  "Hero": {
+    "eyebrow": "For musiklærere · Lukket beta fra {start, date, monthYear}",
+    "title": "Undervis i musik, ikke i papirarbejde.",
+    "lead": "Åbn appen, og se dagens timer og alt, der venter på dig. Giv hvert øvepunkt sine egne videoer, play-alongs og noder, og planlæg timer, få betaling og skriv til elever fra din telefon. Dine elever får også appen.",
+    "seeHow": "Se, hvordan det virker",
+    "trial": "Gratis prøveperiode med op til 5 elever. Ingen tidsgrænse.",
+    "student": "Elev",
+    "teacher": "Lærer",
+    "studentShot": {
+      "label": "Elev · Ugens øvning",
+      "alt": "MusiOS som elev: næste time, hvad der skal betales, og ugens øvning, som logges med et tryk"
+    },
+    "teacherShot": {
+      "label": "Lærer · Hjem, I dag",
+      "alt": "MusiOS som lærer: dagens timer og derefter de anmodninger, betalinger og den øvning, der kræver din opmærksomhed"
+    }
+  },
+  "CTA": {
+    "title": "Brug tiden på musikken.",
+    "body": "Den lukkede beta starter i {start, date, monthYear}. Tilmeld dig nu, så skriver vi til dig, før den går i gang.",
+    "trial": "Gratis prøveperiode med op til 5 elever. Ingen tidsgrænse."
+  },
+  "SignupNudge": {
+    "starts": "Den lukkede beta starter i {start, date, monthYear}.",
+    "join": "Tilmeld dig den lukkede beta"
+  },
+  "WaitlistButton": { "join": "Tilmeld dig den lukkede beta" },
+  "ResourceTrail": { "label": "Brødkrummesti", "resources": "Gratis materialer" },
+  "Features": {
+    "eyebrow": "Funktioner",
+    "title": "Hele dit studie i lommen",
+    "lead": "Administrationen omkring dine timer, klaret med få tryk.",
+    "items": {
+      "today": {
+        "label": "I dag",
+        "title": "Åbn appen, og se, hvad der venter på dig",
+        "body": "Hjem starter med i dag: hvem du underviser nu, hvem der kommer bagefter, og en kort liste over det, der venter på dig. Anmodninger om timer, der skal besvares, betalinger, der er over to uger forsinkede, elever, der halter bagefter med øvningen, og mails, der ikke kom frem. Hver ting er et tryk fra at blive løst.",
+        "points": {
+          "one": "Alle dagens timer og hold, markeret med Nu og Næste",
+          "two": "Kun det, der skal gøres, vises, og den siger til, når du er helt ajour",
+          "three": "På computeren står dagen ved siden af din kalender og dine elever"
+        },
+        "shot": { "label": "Lærer · Hjem, I dag", "alt": "Skærmen I dag i MusiOS: tre timer og derefter anmodninger om timer, forsinkede betalinger og elever, der halter bagefter med øvningen" }
+      },
+      "files": {
+        "label": "Videoer, musik og noder",
+        "title": "Alt, hvad de skal bruge, lige der, hvor de øver",
+        "body": "Upload dine demovideoer, play-along-numre og noder, og sæt dem på præcis det stykke eller den skala, du har givet for. Eleverne åbner dem direkte fra øvepunktet, så der er intet at lede efter i mails eller chats.",
+        "points": {
+          "one": "Videoer, optagelser, PDF’er og billeder, direkte fra din telefon eller computer",
+          "two": "Upload, mens du giver for, eller genbrug filer fra dit eget bibliotek",
+          "three": "Del med én elev eller et helt hold med et par tryk"
+        },
+        "attach": { "caption": "Du vedhæfter", "label": "Lærer · Øvepunkt med filer", "alt": "En lærer tilføjer en demovideo, en play-along og noder til et øvepunkt i MusiOS" },
+        "open": { "caption": "De åbner", "label": "Elev · Øvepunkt, Filer", "alt": "En elev åbner videoen, play-along’en og noderne fra øvepunktet" }
+      },
+      "schedule": {
+        "label": "Skema og elever",
+        "title": "Se din uge med ét blik",
+        "body": "Alle timer og hold i én kalender, med ugentlige timer, der gentager sig selv. Angiv dine undervisningstider, så vises din ledige tid mellem timerne. Aflys eller flyt en enkelt time, og giv familien besked i samme trin, uden at røre de andre uger.",
+        "points": {
+          "one": "Min uge: alle syv dage på én tidslinje, bredere når du vender telefonen",
+          "two": "Skift tidspunkt for en time fra en bestemt dato, og tidligere uger forbliver, som de var",
+          "three": "Synkroniseres med din telefons kalender"
+        },
+        "shot": { "label": "Lærer · Kalender, dag", "alt": "En dag i MusiOS-kalenderen med timer, ledig tid, en aflyst time og en ønsket time" },
+        "link": "Planlæg semestret med den gratis skemaplanlægger",
+        "wide": { "label": "Lærer · Min uge, liggende", "alt": "Min uge på en telefon, der holdes på langs, med timer og ledig tid fra mandag til fredag" }
+      },
+      "requests": {
+        "label": "Anmodninger og erstatningstimer",
+        "title": "Eleverne spørger, du godkender",
+        "body": "Elever eller deres forældre vælger en ledig tid til en ekstra time, en ny fast ugentlig tid eller en erstatningstime, i en længde du tillader. Intet bookes, før du har godkendt, og de får besked uanset hvad.",
+        "points": {
+          "one": "Kun dine ledige tider bliver tilbudt, og ingen kan se andres timer",
+          "two": "Erstatningstimer følger dine regler: hvor tidligt der skal meldes afbud, hvor mange pr. semester, og at de bruges i semestret",
+          "three": "Anmodninger venter på din I dag-skærm, og når du godkender, kommer timen direkte i din kalender"
+        },
+        "ask": { "caption": "De spørger", "label": "Elev · Bed om en time", "alt": "En elev vælger en time på 60 minutter i en af lærerens ledige tider" },
+        "approve": { "caption": "Du godkender", "label": "Lærer · Anmodninger om timer", "alt": "Lærerens liste over anmodninger, en ekstra time og en erstatningstime, med Godkend og Afvis" }
+      },
+      "family": {
+        "label": "Elever og forældre",
+        "title": "For voksne, teenagere og de mindste",
+        "body": "Voksne og teenagere styrer selv deres timer. For yngre elever gør du en forælder eller værge til primær kontakt: De får invitationen, logger ind med deres egen mail og står for betalinger og studiets regler.",
+        "points": {
+          "one": "Hold elevens oplysninger og forælderens adskilt",
+          "two": "Tilføj flere kontakter, og vælg, hvad hver af dem får på mail",
+          "three": "Børn kan også logge ind for at se øvning, filer og beskeder"
+        },
+        "shot": { "label": "Lærer · Elevprofil med primær kontakt", "alt": "En elevs profil i MusiOS med elevens far som primær kontakt" }
+      },
+      "practice": {
+        "label": "Øvning",
+        "title": "Øvning, der faktisk bliver til noget",
+        "body": "Giv ugens stykker og skalaer for med et dagligt mål: et antal gentagelser, nogle minutter eller bare klaret. Eleverne logger dagens øvning med ét tryk på telefonen, og du kan se, hvem der er godt med, før timen og ikke midt i den.",
+        "points": {
+          "one": "Mål i gentagelser, minutter eller et flueben, når det er klaret",
+          "two": "Giv for til én elev eller et helt hold",
+          "three": "Alle, der halter bagefter, dukker op på din I dag-skærm"
+        },
+        "goal": { "caption": "Du sætter målet", "label": "Lærer · Tilføj øvepunkt, Minutter", "alt": "Et øvepunkt med et dagligt mål på 15 minutter bliver tilføjet i MusiOS" },
+        "week": { "caption": "Du ser deres uge", "label": "Lærer · En elevs øvning denne uge", "alt": "En elevs øvning denne uge, punkt for punkt, med dagens gentagelser og om eleven er godt med" }
+      },
+      "payments": {
+        "label": "Betalinger",
+        "title": "Få betaling uden at rykke",
+        "body": "Bed om betaling fra én elev eller et helt hold. De betaler med kort med et tryk, du kan se, hvem der stadig skylder, og en påmindelse er kun en knap væk.",
+        "points": {
+          "one": "Kortbetaling via Stripe, udbetalt til din bankkonto",
+          "two": "Påmindelser og et betalingslink, du kan sende, som du vil",
+          "three": "Registrér også kontant betaling og bankoverførsler"
+        },
+        "shot": { "label": "Lærer · Betalinger, Ubetalt", "alt": "Udestående betalinger og hvem der stadig skylder, i MusiOS" }
+      },
+      "policy": {
+        "label": "Studiets regler",
+        "title": "Dit studies regler, aftalt på skrift",
+        "body": "Skriv ned, hvordan timer, betaling, afbud og erstatningstimer fungerer, med en skabelon som udgangspunkt. Elever eller deres forældre læser og accepterer reglerne, før de går videre, og du har en dateret oversigt over, hvem der har sagt ja til hvad.",
+        "points": {
+          "one": "Accepteres i appen eller via et link i en mail, uden login",
+          "two": "Ret dem når som helst, og vælg, om alle skal acceptere igen",
+          "three": "Hver accept bliver gemt, og I får begge en kopi på mail"
+        },
+        "shot": { "label": "Lærer · Studiets regler, Accept", "alt": "Hvem der har accepteret studiets regler, og hvem der ikke har endnu, i MusiOS" },
+        "link": "Hent den gratis skabelon til studiets regler"
+      },
+      "messages": {
+        "label": "Beskeder",
+        "title": "Nå alle på få sekunder",
+        "body": "Skriv til en elev, deres forældre, et hold eller hele dit studie, i appen og på mail. Skal du sende en sms? Send den fra din egen telefon, én elev efter den anden, uden at kopiere numre.",
+        "points": {
+          "one": "Se, hvem der har fået den, og send mails igen, der ikke kom frem",
+          "two": "Sms’er kommer fra dit nummer og sendes enkeltvis",
+          "three": "Alt, hvad du har sendt, person for person"
+        },
+        "shot": { "label": "Lærer · Beskeder, én elev", "alt": "Beskeder sendt til en elev og elevens forælder i MusiOS, med hvem der har fået hver enkelt" }
+      }
+    }
+  },
+  "StudentApp": {
+    "eyebrow": "For dine elever",
+    "title": "Dine elever får også appen",
+    "lead": "Slut med bortkomne øvebøger og med at rykke for betaling på mail. Elever eller deres forældre åbner appen og ser næste time, hvad der skal betales, og ugens øvning, og de kan handle med det samme.",
+    "screens": {
+      "practice": { "title": "Ugens øvning", "body": "Hvad der skal øves, og det daglige mål. Ét tryk logger en gentagelse mere, fem minutter mere eller klaret for i dag.", "label": "Elev · Øvning", "alt": "En elevs øvekort med knapper til at lægge fem minutter til eller markere dagens lytning som klaret" },
+      "files": { "title": "Videoer, musik og noder", "body": "Alt, hvad du har delt, samlet ét sted og åbnet direkte på telefonen.", "label": "Elev · Filer", "alt": "Videoer, optagelser og noder delt med en elev" },
+      "pay": { "title": "Betal med et tryk", "body": "Hvad der skal betales, og en knap til at betale med kort. Kvitteringer er med.", "label": "Elev · Betalinger, Til betaling", "alt": "En elevs betaling, der forfalder, med en Betal-knap" },
+      "policy": { "title": "Dit studies regler, accepteret", "body": "Læses én gang og accepteres med navn, som elev eller forælder. En kopi lander i deres indbakke.", "label": "Elev · Studiets regler, Acceptér", "alt": "En lærers regler for studiet med formularen til at acceptere dem" }
+    }
+  },
+  "GetStarted": {
+    "eyebrow": "Kom i gang",
+    "title": "Flyt dit studie over på få minutter",
+    "lead": "Ingen indtastning af elever én ad gangen, og intet gætteri om, hvad du skal sætte op bagefter.",
+    "steps": {
+      "paste": { "title": "Indsæt din elevliste", "body": "Kopiér navne med mail eller telefonnummer, og gerne instrumenter, direkte fra et regneark. MusiOS tjekker hver linje, før noget bliver tilføjet." },
+      "invite": { "title": "Dine elever får en invitation", "body": "Hver elev får en mail om at komme med i appen, og tilmeldingssiden fortæller, at det er dig, der inviterer. Til dem uden mail kan du sende invitationslinket som sms eller vise dem en QR-kode." },
+      "checklist": { "title": "Følg tjeklisten", "body": "Din Hjem-skærm viser det næste trin, fra undervisningstider og tidspunkter for timer til øvning og studiets regler, med en knap til at gøre det." }
+    },
+    "shots": {
+      "paste": { "caption": "Indsæt din liste", "label": "Lærer · Tilføj flere elever", "alt": "Fem elever indsat fra et regneark i MusiOS, hver tjekket og klar til at blive tilføjet" },
+      "next": { "caption": "Se, hvad der er det næste", "label": "Lærer · Hjem, tjekliste", "alt": "Tjeklisten på en ny lærers Hjem-skærm med alle syv trin" }
+    }
+  },
+  "Devices": {
+    "eyebrow": "Overalt, hvor du arbejder",
+    "title": "På din telefon og din computer",
+    "lead": "Planlæg ugen ved skrivebordet, og undervis fra telefonen. Det er det samme studie overalt, altid opdateret.",
+    "platforms": { "iphone": "iPhone", "android": "Android", "web": "Alle webbrowsere" },
+    "shot": { "label": "Web · Lærer, Hjem", "alt": "MusiOS-webappen på en computer: dagens timer og det, der kræver opmærksomhed, ugens kalender og elevlisten side om side" }
+  },
+  "Pricing": {
+    "eyebrow": "Priser",
+    "title": "Prøv gratis. Opgradér, når du er klar.",
+    "lead": "Start med op til 5 elever, så længe du vil. Når hele studiet flytter ind, dækker én plan det hele.",
+    "planned": "Planlagt efter lanceringen",
+    "plans": {
+      "trial": {
+        "name": "Gratis prøveperiode",
+        "price": "Gratis",
+        "note": "Ingen tidsgrænse, intet kort",
+        "points": { "students": "Op til 5 elever", "features": "Skema, øvning og filer", "storage": "100 MB lagerplads til filer", "logins": "Login til eleverne er med" }
+      },
+      "standard": {
+        "name": "Standard",
+        "price": "Kommer snart",
+        "note": "Én plan med det hele",
+        "badge": "Alt er med",
+        "points": {
+          "students": "Op til 30 elever plus hold",
+          "scheduling": "Skema med kalendersynkronisering",
+          "practice": "Øvning og 1 GB lagerplads til filer",
+          "payments": "Kortbetaling med påmindelser",
+          "policy": "Studieregler, som dine elever accepterer",
+          "messages": "Beskeder i appen og på mail, plus sms fra din telefon",
+          "devices": "Til dig og dine elever på iPhone, Android og web"
+        }
+      },
+      "school": {
+        "name": "Musikskole",
+        "price": "Efter lanceringen",
+        "note": "Til skoler med flere lærere",
+        "points": { "teachers": "Flere lærere på én skole", "billing": "Samlet fakturering og administration", "overview": "Overblik over hele skolen" }
+      }
+    }
+  },
+  "FAQ": {
+    "items": {
+      "what": { "question": "Hvad er MusiOS?", "answer": "MusiOS er en app til musiklærere, der samler skema, øvning, beskeder og betalinger ét sted, på telefonen og på nettet. Dine elever logger ind i den samme app for at se, hvad de skal øve, åbne de filer, du deler, og betale dig." },
+      "when": { "question": "Hvornår kan jeg begynde at bruge det?", "answer": "Den lukkede beta starter i {start, date, monthYear}. Tilmeld dig den lukkede beta, så skriver vi til dig med de næste trin, før den går i gang." },
+      "import": { "question": "Hvordan får jeg mine elever ind i MusiOS?", "answer": "Du indsætter dem. Kopiér hver elevs navn med mail eller telefonnummer, og gerne instrumentet, direkte fra et regneark, eller brug en CSV-fil. MusiOS tjekker hver linje, tilføjer dem alle på én gang og sender hver elev en invitation til appen på mail. Til dem uden mail får du deres invitationslink, som du kan sende som sms, eller en QR-kode, de kan scanne, når I ses. Derefter guider en tjekliste på din Hjem-skærm dig gennem undervisningstider, tidspunkter for timer, øvning og resten." },
+      "cost": { "question": "Hvad koster det?", "answer": "Du kan prøve MusiOS gratis med op til 5 elever, uden tidsgrænse og uden kort. Når du er klar til mere, har én Standard-plan det hele. Vi melder prisen ud ved lanceringen." },
+      "mobile": { "question": "Findes der en app til telefonen?", "answer": "Ja. MusiOS fungerer på iPhone, Android og i alle webbrowsere, for både lærere og elever. Den kommer i App Store og Google Play ved lanceringen." },
+      "payments": { "question": "Hvordan betaler eleverne mig?", "answer": "Du forbinder din egen Stripe-konto én gang. Derefter sender du en betalingsanmodning, eleven betaler med kort fra appen eller via et link i en mail, og Stripe udbetaler til din bankkonto. Du kan også markere en betaling som betalt, når nogen betaler kontant eller med bankoverførsel." },
+      "booking": { "question": "Kan eleverne selv booke timer?", "answer": "De kan spørge, og du bestemmer. Angiv dine undervisningstider, så kan elever eller deres forældre bede om en ekstra time, en ny fast ugentlig tid eller en erstatningstime i en af dine ledige tider, i en længde du tillader. De ser kun ledige tider, aldrig andres timer, og intet bookes, før du har godkendt. Erstatningstimer følger dine regler: hvor tidligt der skal meldes afbud, hvor mange pr. semester, og at de bruges i semestret." },
+      "policy": { "question": "Kan eleverne acceptere mine regler for studiet?", "answer": "Ja, med Standard-planen. Skriv dine regler i MusiOS med en skabelon, der dækker timer, betaling, afbud og erstatningstimer, som udgangspunkt, og offentliggør dem. Elever eller deres forældre læser og accepterer dem, før de går videre i appen, eller via et link i en mail uden at logge ind. Du kan se, hvem der har accepteret hvilken version og hvornår, eksportere oversigten, og I får begge en kopi på mail. Når du ændrer noget vigtigt, kan du bede alle om at acceptere igen." },
+      "texts": { "question": "Kan jeg sende sms til mine elever?", "answer": "Ja. Beskeder sendes i appen og på mail, og i telefonappen kan du også sende sms til elever fra dit eget nummer. MusiOS åbner din Beskeder-app for én elev ad gangen med teksten klar, så ingen kan se andres nummer." },
+      "data": { "question": "Er mine elevers data sikre?", "answer": "MusiOS er udviklet af en europæisk virksomhed med GDPR som udgangspunkt. Du har kontrollen over de elevoplysninger, du indtaster, som beskrevet i vores privatlivspolitik." }
+    }
+  },
+  "WaitlistModal": {
+    "close": "Luk",
+    "title": "Tilmeld dig den lukkede beta",
+    "intro": "Testen starter i <b>{start, date, monthYear}</b>. Bliv en af de første musiklærere, der styrer elever, timer, øvning og betalinger med MusiOS.",
+    "next": "Tilmeld dig, så skriver vi til dig med de næste trin, før den går i gang.",
+    "emailPlaceholder": "Skriv din mail",
+    "emailLabel": "Din mail",
+    "students": "Hvor mange elever underviser du?",
+    "choose": "Vælg",
+    "ranges": { "under5": "Færre end 5", "5to9": "5 til 9", "10to19": "10 til 19", "20to39": "20 til 39", "40plus": "40 eller flere" },
+    "submitting": "Tilmelder…",
+    "submit": "Tilmeld dig den lukkede beta",
+    "privacy": "Når du tilmelder dig, accepterer du vores <link>privatlivspolitik</link> (på engelsk).",
+    "failed": "Noget gik galt. Prøv igen.",
+    "doneTitle": "Du er tilmeldt 🎉",
+    "done": "Den lukkede beta starter i {start, date, monthYear}. Vi skriver til dig med de næste trin, før den går i gang."
+  },
+  "Home": {
+    "faqEyebrow": "Spørgsmål",
+    "faqTitle": "Det spørger lærere om"
+  },
+  "Metadata": {
+    "searchTitle": "MusiOS: Appen til musiklærere og deres elever",
+    "shareTitle": "MusiOS: Undervis i musik, ikke i papirarbejde",
+    "description": "Giv hvert øvepunkt sine egne videoer, play-alongs og noder. Planlæg timer, få betaling og skriv til elever fra én app. Eleverne får også appen.",
+    "shareDescription": "Videoer, play-alongs og noder til hvert øvepunkt, plus skema, betalinger og beskeder. Lukket beta for musiklærere fra {start, date, monthYear}."
+  },
+  "LanguageSuggestion": {
+    "text": "Denne side findes også på dansk.",
+    "go": "Læs den på dansk",
+    "dismiss": "Nej tak"
+  },
+  "FreeResources": {
+    "metadata": {
+      "title": "Gratis materialer til musiklærere | MusiOS",
+      "description": "Gratis værktøjer til at drive et musikstudie: en skemaplanlægger, der får dine elever ind i din uge, og en skabelon til studiets regler, du kan tilpasse. Ingen tilmelding.",
+      "shareTitle": "Gratis materialer til musiklærere",
+      "shareDescription": "En skemaplanlægger og en skabelon til studiets regler, gratis at bruge og uden tilmelding."
+    },
+    "eyebrow": "Gratis at bruge · Ingen tilmelding",
+    "title": "Gratis materialer til musiklærere",
+    "lead": "Værktøjer til de dele af at drive et studie, der foregår væk fra instrumentet. Brug dem direkte her i browseren, uanset om du bruger MusiOS eller ej.",
+    "toolsLabel": "Værktøjer",
+    "tools": {
+      "planner": {
+        "title": "Skemaplanlægger",
+        "body": "Markér, hvornår du underviser, og hvornår hver elev kan. Planlæggeren får så mange elever som muligt ind i din uge, både eneundervisning og hold, med så få huller som muligt.",
+        "cta": "Planlæg din uge"
+      },
+      "policy": {
+        "title": "Skabelon til studiets regler",
+        "body": "Færdige regler om betaling, afbud, erstatningstimer, ferier og opsigelse. Udfyld dine oplysninger, og kopiér, download eller udskriv dem.",
+        "cta": "Skriv dine regler"
+      }
+    },
+    "blog": "Fra bloggen (på engelsk)",
+    "closingTitle": "Resten af dit studie i én app",
+    "closingBody": "MusiOS samler dit skema, dine øvematerialer, betalinger, studiets regler og beskeder, for dig og dine elever. Den lukkede beta starter i {start, date, monthYear}."
+  },
+  "Support": {
+    "metadata": {
+      "title": "Support — MusiOS",
+      "description": "Få hjælp til MusiOS: se de ofte stillede spørgsmål, eller kontakt supporten direkte."
+    },
+    "back": "← Tilbage til forsiden",
+    "title": "MusiOS-support",
+    "lead": "Se de ofte stillede spørgsmål herunder, eller skriv direkte til os, så svarer vi, så hurtigt vi kan.",
+    "email": "Skriv til {email}",
+    "faq": "Ofte stillede spørgsmål"
+  },
+  "PlannerPage": {
+    "metadata": {
+      "title": "Skemaplanlægger til musikundervisning: Gratis | MusiOS",
+      "description": "Et gratis værktøj til musiklærere: Markér dine undervisningstider, og hvornår hver elev kan, og få et ugeskema med eneundervisning og hold, der får plads til så mange elever som muligt.",
+      "shareTitle": "Gratis skemaplanlægger til musikundervisning",
+      "shareDescription": "Markér, hvornår du underviser, og hvornår hver elev kan. Få et ugeskema med eneundervisning og hold, der får plads til så mange elever som muligt. Ingen tilmelding.",
+      "twitterDescription": "Markér, hvornår du underviser, og hvornår hver elev kan. Få et ugeskema, der får plads til så mange elever som muligt. Ingen tilmelding."
+    },
+    "trail": "Skemaplanlægger",
+    "eyebrow": "Gratis for musiklærere · Ingen tilmelding",
+    "title": "Skemaplanlægger til musikundervisning",
+    "lead": "Skal du planlægge et nyt semester? Markér, hvornår du underviser, og hvornår hver elev kan. Planlæggeren får så mange elever som muligt ind i din uge, både eneundervisning og hold, hver på et tidspunkt, de har sagt passer.",
+    "privacy": "Din plan gemmes kun i denne browser. Intet af det, du skriver, sendes til MusiOS eller andre.",
+    "how": {
+      "eyebrow": "Sådan virker det",
+      "title": "Tre trin til en fuld uge",
+      "lead": "Planlæggeren booker aldrig en elev på et tidspunkt, eleven ikke har markeret, og fortæller dig, hvem der ikke fik plads, og hvorfor.",
+      "steps": {
+        "hours": { "title": "Vælg dine undervisningstider", "body": "Træk hen over en tidslinje for hver dag for at vælge, hvornår du kan undervise, så mange gange du har brug for. Tilføj pauser til mad eller hvil, så lægges der ingen timer dér." },
+        "students": { "title": "Skriv dine elever op", "body": "Én række pr. elev. Vælg eneundervisning, hold eller begge dele, og vælg så alle de tider, eleven kan komme hver dag. Kopiér tider til andre dage med et klik, eller indsæt en hel liste med navne." },
+        "make": { "title": "Lav skemaet", "body": "Hver time og hvert hold får ét fast ugentligt tidspunkt. Kalenderen viser, hvem der skal hvorhen, med så mange elever som muligt, og en liste over dem, der ikke fik plads." }
+      }
+    },
+    "tips": {
+      "eyebrow": "Planlæg et semester",
+      "title": "Gode råd til et skema, der holder",
+      "lead": "Planlæggeren løser puslespillet. Disse råd gør det nemmere at løse.",
+      "items": {
+        "every": { "title": "Spørg efter alle tider, der passer", "body": "En elev, der kun giver dig én tid, er svær at placere. Bed familierne om alle de tider, de kan komme, ikke kun den, de helst vil have. Planlæggeren skal kun bruge én." },
+        "free": { "title": "Hold bevidst noget tid fri", "body": "Et par ledige tider i din uge giver plads til erstatningstimer og nye elever. Markér dem kun som undervisningstid, hvis du gerne vil have dem fyldt op." },
+        "group": { "title": "Sæt hold sammen efter niveau og alder", "body": "Sæt elever på samme niveau og omtrent samme alder på et hold, og tjek så, hvornår de kan mødes. Hvis en elev sjældent kan, passer et andet hold måske bedre." },
+        "siblings": { "title": "Søskende lige efter hinanden", "body": "Forældre med to børn til undervisning vil sætte pris på én tur i stedet for to. Giv søskende de samme ledige tider, så har planlæggeren en tendens til at lægge dem sammen." },
+        "again": { "title": "Planlæg igen, når noget ændrer sig", "body": "En elev skifter træningstid i sin sport, eller du starter et nyt hold. Ret elevens tider, og lav skemaet igen. Din plan bliver i denne browser." },
+        "policy": { "title": "Send det sammen med studiets regler", "body": "Når familierne får deres tidspunkt, så send studiets regler med, så de fra første uge ved, hvordan afbud og erstatningstimer fungerer. Start med den <link>gratis skabelon til studiets regler</link>." }
+      }
+    },
+    "after": {
+      "eyebrow": "Efter første uge",
+      "title": "Så begynder aflysningerne og erstatningstimerne",
+      "body1": "MusiOS holder semestret kørende. Dine ugentlige timer gentager sig selv, og din ledige tid vises imellem dem. Aflys eller flyt en enkelt time, og giv familien besked i samme trin.",
+      "body2": "Elever eller deres forældre beder om en ekstra time eller en erstatningstime i en af dine ledige tider uden at kunne se andres timer. Intet bookes, før du har godkendt.",
+      "starts": "Den lukkede beta starter i {start, date, monthYear}.",
+      "shots": {
+        "calendar": { "label": "Lærer · Kalender, dag", "alt": "En dag i MusiOS-kalenderen med timer, ledig tid og en ønsket time" },
+        "request": { "label": "Elev · Bed om en time", "alt": "En elev vælger en af lærerens ledige tider til en ekstra time" }
+      }
+    }
+  },
+  "PolicyPage": {
+    "metadata": {
+      "title": "Skabelon til musikstudiets regler: Gratis og redigerbar | MusiOS",
+      "description": "En gratis skabelon til studiets regler for musiklærere om betaling, afbud, erstatningstimer, ferier og opsigelse. Udfyld dine oplysninger, og kopiér eller udskriv den.",
+      "shareTitle": "Gratis skabelon til musikstudiets regler",
+      "shareDescription": "Færdige regler til musikundervisning: betaling, afbud, erstatningstimer, ferier og opsigelse. Udfyld dine oplysninger, og kopiér, download eller udskriv dem. Ingen tilmelding.",
+      "twitterDescription": "Færdige regler til musikundervisning. Udfyld dine oplysninger, og kopiér, download eller udskriv dem. Ingen tilmelding."
+    },
+    "trail": "Skabelon til studiets regler",
+    "eyebrow": "Gratis for musiklærere · Ingen tilmelding",
+    "title": "Skabelon til musikstudiets regler",
+    "lead": "Færdige regler for eneundervisning om betaling, afbud, erstatningstimer, ferier og udmeldelse. Udfyld dine oplysninger, så opdateres reglerne, mens du skriver. Kopiér dem derefter ind i Word eller Google Docs, download dem, eller udskriv dem.",
+    "readFirst": "Læs skabelonen først ↓",
+    "disclaimer": "Skabelonen er et udgangspunkt, ikke juridisk rådgivning. Reglerne om forbrugeraftaler, afbud og opsigelsesvarsler er forskellige fra land til land, så tjek, hvad der gælder, der hvor du underviser.",
+    "advice": {
+      "eyebrow": "Gør dem til dine egne",
+      "title": "Sådan beslutter du hver del",
+      "lead": "Tallene i skabelonen er fornuftige standardværdier. Her kan du se, hvad hver del er til, så du kan tilpasse dem til dit studie.",
+      "items": {
+        "time": { "title": "Tag betaling for tiden, ikke for timen", "body": "At opkræve forud og skrive, at prisen ikke nedsættes for missede timer, er det, der får resten af reglerne til at fungere. Din uge består af faste tider, og en tid, der bliver ledig med kort varsel, kan ikke sælges til andre." },
+        "notice": { "title": "Vælg et varsel, du kan nå at handle på", "body": "Et varsel er kun nyttigt, hvis det giver dig tid til at gøre noget: tilbyde tiden til en anden elev eller lægge din dag om. Kan du ikke fylde et hul på 24 timer, så bed om længere varsel." },
+        "makeups": { "title": "Begræns erstatningstimer, og giv dem en udløbsdato", "body": "Ubegrænsede erstatningstimer hober sig op sidst i semestret og fylder den fritid, du selv har brug for. En grænse pr. semester, kun i tider, du allerede har ledige, holder dem til at overskue." },
+        "yourself": { "title": "Stil de samme krav til dig selv", "body": "Familier accepterer faste regler lettere, når dine egne er lige så klare. Skriv, hvad der sker, når du aflyser: en erstatningstime eller et fradrag på næste regning." },
+        "late": { "title": "Bestem på forhånd, hvad der sker ved for sen betaling", "body": "Når reglerne allerede siger, hvornår undervisningen sættes på pause, handler en samtale om for sen betaling om noget, I begge har aftalt, ikke om dig." },
+        "parent": { "title": "Lad en forælder acceptere for børn", "body": "Et barn kan ikke forpligte sig til at betale. For elever under 18 bør en forælder eller værge læse og acceptere reglerne og være den, du kontakter om betalinger." }
+      }
+    },
+    "agreed": {
+      "eyebrow": "Få dem accepteret",
+      "title": "Regler hjælper kun, hvis familierne har sagt ja til dem",
+      "body1": "Send dem før første time, bed om navn og dato, og gem det. Når du ændrer noget, så send den nye version, og spørg igen.",
+      "body2": "MusiOS gør det for dig. Elever eller forældre accepterer dine regler i appen eller via et link i en mail. Du kan se, hvem der har accepteret hvilken version og hvornår, I får begge en kopi på mail, og du kan bede alle om at acceptere igen efter en ændring.",
+      "starts": "Den lukkede beta starter i {start, date, monthYear}.",
+      "shots": {
+        "teacher": { "label": "Lærer · Studiets regler, Accept", "alt": "Hvem der har accepteret studiets regler i MusiOS, og hvem der ikke har endnu" },
+        "student": { "label": "Elev · Studiets regler, Acceptér", "alt": "En lærers regler for studiet med formularen til at acceptere dem" }
+      }
+    }
+  },
+  "Policy": {
+    "defaults": { "payBy": "bankoverførsel eller kort", "contactBy": "mail" },
+    "blanks": { "studioName": "Studiets navn", "payBy": "betalingsmåder", "contactBy": "mail, sms eller app", "phone": "telefonnummer", "date": "dato" },
+    "title": "{endsWithStudio, select, yes {Regler for {studio}} other {Studieregler for {studio}}}",
+    "intro": "Disse regler beskriver, hvordan timer, betaling og afbud fungerer hos {studio}. Læs dem, før du har din første time. De gælder fra {date}.",
+    "sections": {
+      "private": {
+        "heading": "Eneundervisning",
+        "body": "Eneundervisning foregår ugentligt på det tidspunkt, vi aftaler ved start. Kom til tiden: En time, der starter sent på grund af forsinkelse, slutter stadig på det sædvanlige tidspunkt.\n\nTag dit instrument, dine bøger og dine øvenoter med til hver time."
+      },
+      "classes": {
+        "heading": "Hold og grupper",
+        "body": "Hold følger et fast skema hele semestret. En misset holdtime kan ikke erstattes individuelt, men jeg deler materialerne, så du kan følge med."
+      },
+      "fees": {
+        "heading": "Betaling",
+        "billed": "Undervisningen opkræves {billing, select, term {ved starten af hvert semester} other {månedligt}} forud og skal betales inden for {due, plural, =-1 {[antal] dage} one {# dag} other {# dage}}.",
+        "payBy": "Du kan betale med {payBy}.",
+        "reserve": "Betalingen reserverer din ugentlige tid, så den nedsættes ikke for timer, du ikke kommer til.",
+        "late": "Hvis en betaling er mere end {late, plural, =-1 {[antal] dage} one {# dag} other {# dage}} forsinket, kan undervisningen blive sat på pause, indtil den er betalt."
+      },
+      "cancel": {
+        "heading": "Afbud og missede timer",
+        "notice": "Giv besked mindst {hours, plural, =-1 {[antal] timer} one {# time} other {# timer}} før en time, hvis du ikke kan komme.",
+        "madeUp": "Timer, der aflyses med mindst {hours, plural, =-1 {[antal] timers} one {# times} other {# timers}} varsel, kan erstattes (se Erstatningstimer).",
+        "notMadeUp": "Timer, du melder afbud til, bliver ikke erstattet eller refunderet, fordi betalingen reserverer din ugentlige tid. Når du giver besked, kan jeg tilbyde tiden til en anden.",
+        "noShow": "Timer, der misses uden afbud, betales og erstattes ikke.",
+        "teacher": "Hvis jeg må aflyse en time, tilbyder jeg en erstatningstime eller et fradrag på din næste regning."
+      },
+      "makeups": {
+        "heading": "Erstatningstimer",
+        "body": "Erstatningstimer tilbydes, når der er en ledig tid, op til {makeups, plural, =-1 {[antal]} =1 {én} =2 {to} =3 {tre} =4 {fire} =5 {fem} =6 {seks} =7 {syv} =8 {otte} =9 {ni} =10 {ti} other {#}} pr. semester, og skal bruges i samme semester. De kan ikke overføres eller refunderes."
+      },
+      "holidays": {
+        "heading": "Helligdage og ferier",
+        "body": "Der er ingen undervisning på helligdage eller i de ferier, jeg melder ud ved starten af hvert semester. Der er allerede taget højde for dem i prisen."
+      },
+      "contact": {
+        "heading": "Kommunikation",
+        "body": "Send beskeder og ændringer til timerne via {contactBy}. Jeg svarer så vidt muligt inden for {reply, plural, =-1 {[antal] hverdage} one {# hverdag} other {# hverdage}}. Ved afbud samme dag som timen skal du også ringe eller sende en sms til {phone}."
+      },
+      "minors": {
+        "heading": "Elever under 18",
+        "body": "For elever under 18 accepterer en forælder eller værge reglerne på elevens vegne og er ansvarlig for betalingen og for at få eleven til og fra timerne."
+      },
+      "recording": {
+        "heading": "Billeder og video",
+        "body": "Jeg optager måske dele af timerne som hjælp til øvningen. Optagelser deles kun med dig og offentliggøres aldrig uden din skriftlige tilladelse."
+      },
+      "leaving": {
+        "heading": "Udmeldelse",
+        "body": "{notice, select, endOfTerm {Giv besked inden udgangen af et semester, hvis du vil stoppe. Undervisning og betaling fortsætter semestret ud.} twoWeeks {Giv to ugers varsel, hvis du vil stoppe. Betaling for opsigelsesperioden skal stadig betales.} other {Giv en måneds varsel, hvis du vil stoppe. Betaling for opsigelsesperioden skal stadig betales.}}"
+      },
+      "changes": {
+        "heading": "Ændringer af reglerne",
+        "body": "Hvis jeg ændrer reglerne, sender jeg dig den nye version, før den træder i kraft."
+      }
+    },
+    "signature": {
+      "heading": "Accept",
+      "agree": "Jeg har læst og accepterer studiets regler.",
+      "student": "Elevens navn",
+      "guardian": "Forælder eller værge (hvis under 18)",
+      "sign": "Underskrift",
+      "date": "Dato"
+    }
+  },
+  "PolicyBuilder": {
+    "formLabel": "Dit studies oplysninger",
+    "details": "Dine oplysninger",
+    "detailsHint": "Reglerne opdateres, mens du skriver. Lad felter stå tomme, hvis du vil udfylde dem senere.",
+    "fields": {
+      "studioName": "Studiets eller lærerens navn",
+      "studioNamePlaceholder": "f.eks. Søndergade Guitarstudie",
+      "effectiveDate": "Gælder fra",
+      "billing": "Betaling opkræves",
+      "billingMonthly": "Månedligt, forud",
+      "billingTerm": "Hvert semester, forud",
+      "dueDays": "Betales inden for",
+      "days": "dage",
+      "lateDays": "Pause i undervisningen efter",
+      "daysLate": "dages forsinkelse",
+      "payBy": "Betalingsmåder",
+      "noticeHours": "Varsel ved afbud",
+      "hours": "timer",
+      "makeups": "Erstatningstimer pr. semester",
+      "makeupsHint": "0 for ingen",
+      "contactBy": "Kontakt mig via",
+      "replyDays": "Svar inden for",
+      "workingDays": "hverdage",
+      "phone": "Telefon til afbud samme dag",
+      "leaveNotice": "Varsel ved udmeldelse",
+      "twoWeeks": "To uger",
+      "oneMonth": "En måned",
+      "endOfTerm": "Til semestrets afslutning"
+    },
+    "sectionsLegend": "Afsnit, der skal med",
+    "include": "Medtag afsnit om",
+    "toggles": { "classes": "Holdundervisning", "minors": "Elever under 18", "recording": "Billeder og video", "signature": "Linjer til underskrift" },
+    "reset": "Gendan standardværdierne",
+    "copy": "Kopiér reglerne",
+    "download": "Download",
+    "print": "Udskriv eller gem som PDF",
+    "copied": "Kopieret. Indsæt det i Word, Google Docs eller en mail.",
+    "copyBlocked": "Din browser blokerede kopieringen. Brug Download i stedet.",
+    "downloaded": "Downloadet.",
+    "fileName": "studiets-regler",
+    "blanksLeft": "{count, plural, one {# tomt felt mangler at blive udfyldt, markeret herunder.} other {# tomme felter mangler at blive udfyldt, markeret herunder.}}",
+    "noBlanks": "Alle felter er udfyldt.",
+    "nudge": {
+      "title": "Spring udskrivning og underskrifter over",
+      "body": "I MusiOS får hver elev dine regler, når de starter, og accepterer dem i appen. Du kan se, hvem der har accepteret den nyeste version, og I får begge en kopi på mail."
+    }
+  },
+  "DayTimes": {
+    "cell": "{label}: {times}. Vælg tider",
+    "noTimes": "ingen tider",
+    "parseError": "Det kunne ikke læses. Prøv for eksempel {example}.",
+    "dialog": "Tider for {title}",
+    "done": "Færdig",
+    "clickToRemove": "{time}: klik for at fjerne",
+    "barHint": "Træk hen over tidslinjen for at tilføje en tid. Tryk eller klik på en tid for at fjerne den.{teaching, select, yes { Hvidt er, når du underviser.} other {}}",
+    "chosen": "Valgte tider",
+    "remove": "Fjern {time}",
+    "clear": "Ryd",
+    "copyTo": "Kopiér tiderne til",
+    "copiedTo": "Kopieret til {day}.",
+    "copiedAll": "Kopieret til alle dage.",
+    "all": "Alle",
+    "orType": "Eller skriv dem",
+    "placeholder": "f.eks. {example}",
+    "keys": "Enter gemmer og går ned, Tab går til næste dag."
+  },
+  "Planner": {
+    "unnamedStudent": "Elev uden navn",
+    "untitledClass": "Hold uden navn",
+    "break": "Pause",
+    "cellLabel": "{row}, {day}",
+    "pickerTitle": "{row} · {day}",
+    "length": { "minutes": "{m} min", "hours": "{h} t", "hoursMinutes": "{h} t {m} min" },
+    "lessons": { "private": "Ene", "class": "Hold", "both": "Begge" },
+    "example": { "beginners": "Begynderhold i guitar", "band": "Lørdagsband" },
+    "tools": {
+      "example": "Prøv med et eksempel",
+      "startOver": "Start forfra",
+      "clock24": "24-timers ur",
+      "confirmExample": "Vil du erstatte din plan med eksemplet?",
+      "confirmStartOver": "Vil du rydde dine undervisningstider, elever og hold?"
+    },
+    "hours": {
+      "title": "Dine undervisningstider",
+      "lead": "Klik på en dag, og træk hen over tidslinjen for at tilføje de tider, du kan undervise. Træk igen for at tilføje endnu en tid samme dag. Pauser er tid inden for undervisningstiden, der holdes fri.",
+      "row": "Række",
+      "teaching": "Undervisningstider",
+      "breaks": "Pauser",
+      "none": "Ingen undervisningstider endnu."
+    },
+    "students": {
+      "title": "{count, plural, =0 {Elever} other {Elever (#)}}",
+      "addSeveral": "Tilføj flere på én gang",
+      "add": "Tilføj en elev",
+      "lead": "Tilføj alle de tider, hver elev kan komme, ikke kun den, de helst vil have. Flere muligheder betyder, at flere elever får plads.{teaching, select, yes { Der er en kolonne for hver dag, du underviser.} other {}}",
+      "added": "{count, plural, one {# elev tilføjet.} other {# elever tilføjet.}} Skriv hver elevs ledige tider i deres række."
+    },
+    "bulk": {
+      "label": "Elevernes navne, ét pr. linje",
+      "hint": "Indsæt dem fra et regneark eller en liste. Skriv derefter hver elevs ledige tider i deres række.",
+      "placeholder": "Emma Hansen\nLucas Nielsen\nIda Jensen",
+      "lessons": "Undervisning for disse elever",
+      "privateLesson": "Enetime",
+      "class": "Hold",
+      "chooseLater": "Vælg senere",
+      "submit": "{count, plural, =0 {Tilføj elever} one {Tilføj # elev} other {Tilføj # elever}}",
+      "cancel": "Annuller"
+    },
+    "find": {
+      "label": "Find en elev",
+      "showingMissing": "Viser elever uden ledige tider",
+      "missing": "{count} uden ledige tider",
+      "showing": "Viser {shown} af {total}.",
+      "showAll": "Vis alle",
+      "none": "Ingen elever passer."
+    },
+    "table": {
+      "student": "Elev",
+      "lessons": "Undervisning",
+      "lengthClass": "Længde · hold",
+      "remove": "Fjern",
+      "newStudent": "Ny elev",
+      "name": "Elevens navn",
+      "namePlaceholder": "Navn",
+      "noTimes": "Ingen ledige tider endnu",
+      "lessonsFor": "Undervisning for {name}",
+      "lengthFor": "Længde på enetimer for {name}",
+      "classFor": "Hold for {name}",
+      "chooseClass": "Vælg et hold…",
+      "newClass": "Nyt hold…",
+      "alsoIn": "Også på {names}",
+      "freeOn": "{name}, ledig {day}",
+      "whenever": "Når jeg underviser",
+      "removeStudent": "Fjern {name}",
+      "newName": "Navn på ny elev",
+      "newHint": "Skriv et navn, tryk Enter, og skriv så det næste.",
+      "scroll": "Rul tabellen til siden for at se alle dage.",
+      "keys": "Klik på en dag for at vælge tider, eller flyt med piletasterne og begynd bare at skrive, for eksempel {example}. Enter gemmer og går ned, Tab går til næste dag."
+    },
+    "classes": {
+      "title": "{count, plural, =0 {Hold} other {Hold (#)}}",
+      "add": "Tilføj et hold",
+      "lead": "Valgfrit. Saml elever, der lærer sammen, så får holdet det tidspunkt, flest af dem kan. Sæt en elev til {class} eller {both} i tabellen, og vælg holdet dér, eller tilføj eleverne her.",
+      "new": "Nyt hold",
+      "name": "Holdets navn",
+      "remove": "{named, select, yes {Fjern {name}} other {Fjern holdet}}",
+      "length": "Længde",
+      "members": "Elever på holdet",
+      "takeOut": "Tag {student} af {class}",
+      "addTo": "Tilføj en elev til {class}",
+      "addStudent": "Tilføj en elev…",
+      "addFirst": "Tilføj elever først, og vælg så, hvem der er på holdet.",
+      "everyoneFree": "Alle kan: {times}",
+      "noCommon": "Der er ingen tid, hvor alle på holdet kan inden for dine undervisningstider. Planlæggeren vælger det tidspunkt, flest af dem kan."
+    },
+    "make": {
+      "count": "{count, plural, one {# time skal passes ind i din uge} other {# timer skal passes ind i din uge}}",
+      "empty": "Tilføj elever eller hold for at planlægge",
+      "noHours": "Tilføj dine undervisningstider først.",
+      "noClass": "{count, plural, one {# elev er} other {# elever er}} sat til {class} eller {both}, men er ikke på et hold endnu: {names}.",
+      "noTimes": "{count, plural, one {# elev har} other {# elever har}} ingen ledige tider endnu: {names}.",
+      "ready": "Hver time og hvert hold får ét fast ugentligt tidspunkt. Planlæggeren giver plads til så mange elever som muligt og holder derefter dine dage fri for huller.",
+      "working": "Regner det ud…",
+      "again": "Lav skemaet igen",
+      "button": "Lav skemaet"
+    },
+    "reasons": {
+      "noTimes": "{kind, select, class {Ingen på holdet har tilføjet ledige tider endnu.} other {Eleven har ikke tilføjet ledige tider endnu.}}",
+      "noTeaching": "Tilføj dine undervisningstider først.",
+      "tooShort": "{kind, select, class {Ingen på holdet kan i hele {length} minutter inden for dine undervisningstider.} other {Elevens ledige tider rummer ikke hele {length} minutter inden for dine undervisningstider.}}",
+      "taken": "{kind, select, class {Alle de tider, holdet kunne mødes, er optaget af andre timer.} other {Alle de tider, eleven kan, er optaget af andre timer.}}",
+      "blockers": "Tiderne gik til {names}."
+    },
+    "misses": {
+      "classNotScheduled": "Holdet fik ingen tid",
+      "noLesson": "Ingen time på {length}",
+      "cantMake": "Kan ikke komme til {name}",
+      "classMeets": "Holdet mødes {day} {time}, det tidspunkt flest af eleverne kan.",
+      "notInClass": "Ikke på et hold",
+      "noClassWhy": "Eleven er sat til {choice}, men intet hold har eleven endnu. Vælg et i tabellens holdkolonne."
+    },
+    "result": {
+      "stale": "Du har ændret planen, siden skemaet blev lavet. Lav det igen for at få ændringerne med.",
+      "title": "Dit ugeskema",
+      "score": "<b>{got} af {wanted}</b> {wanted, plural, one {time ligger} other {timer ligger}} på et tidspunkt, hvor eleven kan.",
+      "twoEach": "En elev med både enetimer og hold tæller én gang for hver.",
+      "everyone": "Alle får plads, og dine dage har så få huller som muligt.",
+      "proven": "Det er det maksimale med disse tider: Intet andet skema får plads til flere. For at få plads til alle kan du bede eleverne herunder om flere tider eller tilføje undervisningstid.",
+      "notProven": "Det er det bedste skema, der blev fundet i den tilgængelige tid. Med så mange overlappende tider kan der findes et, der får plads til flere.",
+      "copy": "Kopiér skemaet",
+      "print": "Udskriv eller gem som PDF",
+      "copied": "Kopieret. Indsæt det i et dokument, en mail eller dine noter.",
+      "copyBlocked": "Din browser blokerede kopieringen. Brug Udskriv i stedet.",
+      "scroll": "Rul til siden for at se hele ugen.",
+      "breakTitle": "Pause, {time}",
+      "legend": { "private": "Enetime", "class": "Hold", "free": "Ledig undervisningstid" },
+      "missesTitle": "{count, plural, =0 {Fik ikke plads} other {Fik ikke plads (#)}}",
+      "free": "Ledig: {times}",
+      "nobody": "Ingen. Alle har en time på et tidspunkt, de har sagt passer."
+    },
+    "export": {
+      "title": "Ugeskema",
+      "notScheduled": "Har ikke fået en tid endnu",
+      "madeWith": "Lavet med den gratis skemaplanlægger på {url}",
+      "classLine": "{name} (hold: {present}){hasAbsent, select, yes {. Kan ikke: {absent}} other {}}"
+    },
+    "nudge": {
+      "title": "Skal ugen køre af sig selv?",
+      "body": "I MusiOS synkroniseres timerne med din telefons kalender og vises i hver elevs egen app. Eleverne kan bede om en erstatningstime eller en ny tid i dine ledige tider, inden for dine regler, og intet bookes, før du har godkendt det."
+    }
+  }
+}

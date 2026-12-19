@@ -10,8 +10,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "A post from the MusiOS blog";
 
-export function generateStaticParams() {
-  return getPosts().map((p) => ({ slug: p.slug }));
+export function generateStaticParams({ params }: { params: { locale: string } }) {
+  return params.locale === "en" ? getPosts().map((p) => ({ slug: p.slug })) : [];
 }
 
 // The image renderer takes .woff or .ttf, not the .woff2 the site itself uses.

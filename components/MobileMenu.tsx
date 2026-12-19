@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MdClose, MdMenu } from "react-icons/md";
+import { useTranslations } from "next-intl";
 
 // The site's links on phones, where the header has no room for them. A
 // button in the header opens a panel just below it. It closes when a link is
 // chosen, on Escape, or on a tap anywhere else.
 export default function MobileMenu({ links }: { links: { href: string; label: string; current?: boolean }[] }) {
+  const t = useTranslations("MobileMenu");
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -44,7 +46,7 @@ export default function MobileMenu({ links }: { links: { href: string; label: st
         type="button"
         aria-expanded={open}
         aria-controls="mobile-menu"
-        aria-label={open ? "Close menu" : "Open menu"}
+        aria-label={open ? t("close") : t("open")}
         onClick={() => setOpen((o) => !o)}
         className="grid h-10 w-10 place-items-center rounded-xl text-ink transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
@@ -56,7 +58,7 @@ export default function MobileMenu({ links }: { links: { href: string; label: st
         hidden={!open}
         className="absolute inset-x-0 top-full border-b border-slate-200 bg-white shadow-[0_24px_40px_-24px_rgba(11,16,38,0.35)]"
       >
-        <nav aria-label="Menu" className="mx-auto max-w-6xl px-3 py-2">
+        <nav aria-label={t("nav")} className="mx-auto max-w-6xl px-3 py-2">
           <ul>
             {links.map((l) => (
               <li key={l.href}>

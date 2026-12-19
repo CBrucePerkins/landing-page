@@ -1,0 +1,682 @@
+{
+  "Header": {
+    "mainNav": "Principal",
+    "sections": { "features": "Funciones", "students": "Para alumnos", "pricing": "Precios", "faq": "Preguntas" },
+    "pages": {
+      "blog": { "label": "Blog", "short": "Blog" },
+      "resources": { "label": "Recursos gratuitos", "short": "Recursos" }
+    },
+    "joinShort": "Únete a la beta",
+    "join": "Únete a la beta cerrada"
+  },
+  "MobileMenu": { "open": "Abrir menú", "close": "Cerrar menú", "nav": "Menú" },
+  "Footer": {
+    "blog": "Blog",
+    "resources": "Recursos gratuitos",
+    "planner": "Planificador de horarios",
+    "policy": "Plantilla de normas del estudio",
+    "support": "Ayuda",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "dpa": "Tratamiento de datos",
+    "copyright": "© {year} Perkins Consult ApS. Todos los derechos reservados.",
+    "language": "Idioma",
+    "englishOnly": "El blog, la política de privacidad, los términos y el acuerdo de tratamiento de datos solo están en inglés. Las versiones en inglés de los documentos legales son las que se aplican."
+  },
+  "Hero": {
+    "eyebrow": "Para profesores de música · Beta cerrada desde {start, date, monthYear}",
+    "title": "Enseña música, no papeleo.",
+    "lead": "Ábrela y verás las clases de hoy y todo lo que te necesita. Dale a cada elemento de práctica sus propios vídeos, play-alongs y partituras, y organiza horarios, cobra y escribe a tus alumnos desde el móvil. Tus alumnos también tienen la app.",
+    "seeHow": "Mira cómo funciona",
+    "trial": "Prueba gratis con hasta 5 alumnos. Sin límite de tiempo.",
+    "student": "Alumno",
+    "teacher": "Profesor",
+    "studentShot": {
+      "label": "Alumno · Práctica de la semana",
+      "alt": "MusiOS con sesión de alumno: su próxima clase, lo que tiene pendiente y la práctica de la semana, que se registra con un toque"
+    },
+    "teacherShot": {
+      "label": "Profesor · Inicio, Hoy",
+      "alt": "MusiOS con sesión de profesor: las clases de hoy y luego las solicitudes, los pagos y la práctica que requieren atención"
+    }
+  },
+  "CTA": {
+    "title": "Dedica tu tiempo a la música.",
+    "body": "Las pruebas de la beta cerrada empiezan en {start, date, monthYear}. Apúntate ahora y te escribiremos antes de que empiecen.",
+    "trial": "Prueba gratis con hasta 5 alumnos. Sin límite de tiempo."
+  },
+  "SignupNudge": {
+    "starts": "La beta cerrada empieza en {start, date, monthYear}.",
+    "join": "Únete a la beta cerrada"
+  },
+  "WaitlistButton": { "join": "Únete a la beta cerrada" },
+  "ResourceTrail": { "label": "Ruta de navegación", "resources": "Recursos gratuitos" },
+  "Features": {
+    "eyebrow": "Funciones",
+    "title": "Todo tu estudio, en el bolsillo",
+    "lead": "La gestión que rodea a tus clases, resuelta en unos pocos toques.",
+    "items": {
+      "today": {
+        "label": "Hoy",
+        "title": "Abre la app y mira qué te necesita",
+        "body": "El inicio empieza por hoy: a quién estás dando clase ahora, quién viene después y una lista breve de lo que te espera. Solicitudes de clase por responder, pagos con más de dos semanas de retraso, alumnos que se quedan atrás con la práctica, correos que rebotaron. Cada cosa está a un toque de resolverse.",
+        "points": {
+          "one": "Todas las clases individuales y en grupo de hoy, marcadas con Ahora y Siguiente",
+          "two": "Solo aparece lo que hay que hacer, y te avisa cuando lo tienes todo al día",
+          "three": "En el ordenador, el día de hoy aparece junto a tu calendario y tus alumnos"
+        },
+        "shot": { "label": "Profesor · Inicio, Hoy", "alt": "La pantalla Hoy de MusiOS: tres clases y después solicitudes de clase, pagos atrasados y alumnos que van atrasados con la práctica" }
+      },
+      "files": {
+        "label": "Vídeos, música y partituras",
+        "title": "Todo lo que necesitan, justo donde practican",
+        "body": "Sube tus vídeos de demostración, pistas de play-along y partituras, y adjúntalos a la pieza o escala exacta que has asignado. Los alumnos los abren directamente desde ese elemento de práctica, sin buscar nada en correos ni chats.",
+        "points": {
+          "one": "Vídeos, grabaciones, PDF e imágenes, directamente desde tu móvil u ordenador",
+          "two": "Súbelos mientras asignas el material, o reutiliza archivos de tu propia biblioteca",
+          "three": "Comparte con un alumno o con todo un grupo en un par de toques"
+        },
+        "attach": { "caption": "Tú lo adjuntas", "label": "Profesor · Elemento de práctica con archivos", "alt": "Un profesor añade un vídeo de demostración, un play-along y una partitura a un elemento de práctica en MusiOS" },
+        "open": { "caption": "Ellos lo abren", "label": "Alumno · Elemento de práctica, Archivos", "alt": "Un alumno abre el vídeo, el play-along y la partitura desde ese elemento de práctica" }
+      },
+      "schedule": {
+        "label": "Horario y alumnos",
+        "title": "Tu semana de un vistazo",
+        "body": "Todas las clases individuales y en grupo en un solo calendario, con clases semanales que se repiten solas. Define el horario en que das clase y tu tiempo libre aparece entre clases. Cancela o mueve una clase y avisa a la familia en el mismo paso, sin tocar las demás semanas.",
+        "points": {
+          "one": "Mi semana: los siete días en una línea de tiempo, más ancha al girar el móvil",
+          "two": "Cambia la hora de una clase a partir de una fecha, y las semanas anteriores se quedan como estaban",
+          "three": "Se sincroniza con el calendario de tu móvil"
+        },
+        "shot": { "label": "Profesor · Calendario, día", "alt": "Un día en el calendario de MusiOS con clases, tiempo libre, una clase cancelada y una clase solicitada" },
+        "link": "Planifica tu trimestre con el planificador de horarios gratuito",
+        "wide": { "label": "Profesor · Mi semana, horizontal", "alt": "Mi semana en un móvil en horizontal, con clases y tiempo libre de lunes a viernes" }
+      },
+      "requests": {
+        "label": "Solicitudes de clase y recuperaciones",
+        "title": "Los alumnos piden, tú apruebas",
+        "body": "Los alumnos, o sus padres, eligen un hueco libre para una clase extra, un nuevo horario semanal o una clase de recuperación, con la duración que permitas. No se reserva nada hasta que lo apruebes, y reciben un mensaje en cualquier caso.",
+        "points": {
+          "one": "Solo se ofrecen tus huecos libres, y nadie ve las clases de los demás",
+          "two": "Las recuperaciones siguen tus reglas: antelación necesaria, cuántas por trimestre y dentro del trimestre",
+          "three": "Las solicitudes esperan en tu pantalla Hoy, y al aprobarlas la clase pasa directamente a tu calendario"
+        },
+        "ask": { "caption": "Ellos piden", "label": "Alumno · Pedir una clase", "alt": "Un alumno elige una clase de 60 minutos en uno de los huecos libres del profesor" },
+        "approve": { "caption": "Tú apruebas", "label": "Profesor · Solicitudes de clase", "alt": "La lista de solicitudes de clase del profesor, una clase extra y una recuperación, con Aprobar y Rechazar" }
+      },
+      "family": {
+        "label": "Alumnos y familias",
+        "title": "Para adultos, adolescentes y los más pequeños",
+        "body": "Los adultos y los adolescentes gestionan sus propias clases. Para los alumnos más pequeños, haz que un padre, una madre o un tutor sea el contacto principal: recibe la invitación, inicia sesión con su propio correo y se encarga de los pagos y de las normas de tu estudio.",
+        "points": {
+          "one": "Mantén separados los datos del alumno y los de la familia",
+          "two": "Añade más contactos y elige qué recibe cada uno por correo",
+          "three": "Los niños también pueden iniciar sesión, para la práctica, los archivos y los mensajes"
+        },
+        "shot": { "label": "Profesor · Perfil de alumno con contacto principal", "alt": "El perfil de un alumno en MusiOS, con su padre como contacto principal" }
+      },
+      "practice": {
+        "label": "Práctica",
+        "title": "Una práctica que de verdad ocurre",
+        "body": "Asigna las piezas y escalas de la semana con un objetivo diario: un número de repeticiones, unos minutos o simplemente hecho. Los alumnos registran la práctica de hoy con un toque en el móvil, y tú ves quién va bien antes de la clase, no durante.",
+        "points": {
+          "one": "Objetivos en repeticiones, minutos o una marca cuando está hecho",
+          "two": "Asigna trabajo a un alumno o a todo un grupo",
+          "three": "Quien se queda atrás aparece en tu pantalla Hoy"
+        },
+        "goal": { "caption": "Tú fijas el objetivo", "label": "Profesor · Añadir elemento de práctica, Minutos", "alt": "Añadir un elemento de práctica con un objetivo diario de 15 minutos en MusiOS" },
+        "week": { "caption": "Tú ves su semana", "label": "Profesor · La práctica de un alumno esta semana", "alt": "La práctica de un alumno esta semana, elemento por elemento, con las repeticiones de cada día y si va bien" }
+      },
+      "payments": {
+        "label": "Pagos",
+        "title": "Cobra sin tener que perseguir a nadie",
+        "body": "Pide un pago a un alumno o a todo un grupo. Pagan con tarjeta en un toque, tú ves quién te debe todavía, y un recordatorio está a un botón de distancia.",
+        "points": {
+          "one": "Pagos con tarjeta a través de Stripe, ingresados en tu banco",
+          "two": "Recordatorios, y un enlace de pago para enviar como prefieras",
+          "three": "Registra también el efectivo y las transferencias"
+        },
+        "shot": { "label": "Profesor · Pagos, Pendientes", "alt": "Pagos pendientes y quién debe todavía, en MusiOS" }
+      },
+      "policy": {
+        "label": "Normas del estudio",
+        "title": "Las normas de tu estudio, aceptadas por escrito",
+        "body": "Escribe cómo funcionan las clases, los pagos, las cancelaciones y las recuperaciones, partiendo de una plantilla. Los alumnos, o sus padres, las leen y las aceptan antes de continuar, y tú guardas un registro con fecha de quién aceptó qué.",
+        "points": {
+          "one": "Se aceptan en la app o desde un enlace por correo, sin iniciar sesión",
+          "two": "Cámbialas cuando quieras y decide si todos deben volver a aceptarlas",
+          "three": "Cada aceptación queda registrada, con una copia por correo para ambos"
+        },
+        "shot": { "label": "Profesor · Normas del estudio, Aceptación", "alt": "Quién ha aceptado las normas del estudio y quién todavía no, en MusiOS" },
+        "link": "Consigue la plantilla gratuita de normas del estudio"
+      },
+      "messages": {
+        "label": "Mensajes",
+        "title": "Llega a todos en segundos",
+        "body": "Escribe a un alumno, a su familia, a un grupo o a todo tu estudio, en la app y por correo. ¿Necesitas enviar un SMS? Envíalo desde tu propio móvil, un alumno tras otro, sin copiar números.",
+        "points": {
+          "one": "Mira quién lo recibió y reenvía cualquier correo que haya fallado",
+          "two": "Los SMS salen de tu número y se envían uno a uno",
+          "three": "Todo lo que has enviado, persona por persona"
+        },
+        "shot": { "label": "Profesor · Mensajes, un alumno", "alt": "Mensajes enviados a un alumno y a su familia en MusiOS, con quién recibió cada uno" }
+      }
+    }
+  },
+  "StudentApp": {
+    "eyebrow": "Para tus alumnos",
+    "title": "Tus alumnos también tienen la app",
+    "lead": "Se acabaron los cuadernos de práctica perdidos y perseguir pagos por correo. Los alumnos, o sus padres, la abren y ven su próxima clase, lo que tienen que pagar y la práctica de la semana, y pueden actuar en el momento.",
+    "screens": {
+      "practice": { "title": "La práctica de la semana", "body": "Qué practicar y el objetivo diario. Un toque registra otra repetición, cinco minutos más o hecho por hoy.", "label": "Alumno · Práctica", "alt": "Las tarjetas de práctica de un alumno, con botones para sumar cinco minutos o marcar como hecha la escucha de hoy" },
+      "files": { "title": "Vídeos, música y partituras", "body": "Todo lo que has compartido, en un solo lugar, abierto directamente en su móvil.", "label": "Alumno · Archivos", "alt": "Vídeos, grabaciones y partituras compartidos con un alumno" },
+      "pay": { "title": "Paga en un toque", "body": "Lo que hay que pagar y un botón para pagarlo con tarjeta. Con recibo incluido.", "label": "Alumno · Pagos, Por pagar", "alt": "Un pago pendiente de un alumno, con un botón Pagar" },
+      "policy": { "title": "Las normas de tu estudio, aceptadas", "body": "Se leen una vez y se aceptan con su nombre, como alumno o como padre o madre. Les llega una copia al correo.", "label": "Alumno · Normas del estudio, Aceptar", "alt": "Las normas del estudio de un profesor con el formulario para aceptarlas" }
+    }
+  },
+  "GetStarted": {
+    "eyebrow": "Primeros pasos",
+    "title": "Trae tu estudio en minutos",
+    "lead": "Sin volver a escribir a tus alumnos uno por uno, y sin adivinar qué configurar después.",
+    "steps": {
+      "paste": { "title": "Pega tu lista de alumnos", "body": "Copia los nombres con un correo o un teléfono, y los instrumentos si quieres, directamente desde una hoja de cálculo. MusiOS revisa cada línea antes de añadir nada." },
+      "invite": { "title": "Tus alumnos reciben una invitación", "body": "Cada uno recibe un correo para unirse a la app, y la página de registro les dice que eres tú quien los invita. A quien no tenga correo, envíale su enlace de invitación por SMS o enséñale un código QR." },
+      "checklist": { "title": "Sigue la lista de pasos", "body": "Tu pantalla de inicio muestra el siguiente paso, desde el horario de clases y las horas de cada clase hasta la práctica y las normas de tu estudio, con un botón para hacerlo." }
+    },
+    "shots": {
+      "paste": { "caption": "Pega tu lista", "label": "Profesor · Añadir varios alumnos", "alt": "Cinco alumnos pegados desde una hoja de cálculo en MusiOS, cada uno revisado y listo para añadir" },
+      "next": { "caption": "Mira qué sigue", "label": "Profesor · Inicio, lista de pasos", "alt": "La lista de pasos en la pantalla de inicio de un profesor nuevo, con los siete pasos" }
+    }
+  },
+  "Devices": {
+    "eyebrow": "Dondequiera que trabajes",
+    "title": "En tu móvil y en tu ordenador",
+    "lead": "Planifica la semana en tu escritorio y da clase desde el móvil. Es el mismo estudio en todas partes, siempre al día.",
+    "platforms": { "iphone": "iPhone", "android": "Android", "web": "Cualquier navegador" },
+    "shot": { "label": "Web · Inicio del profesor", "alt": "La app web de MusiOS en un ordenador: las clases de hoy y lo que requiere atención, el calendario de la semana y la lista de alumnos, lado a lado" }
+  },
+  "Pricing": {
+    "eyebrow": "Precios",
+    "title": "Pruébala gratis. Mejora el plan cuando quieras.",
+    "lead": "Empieza con hasta 5 alumnos, todo el tiempo que quieras. Cuando traigas todo tu estudio, un solo plan lo cubre todo.",
+    "planned": "Previsto después del lanzamiento",
+    "plans": {
+      "trial": {
+        "name": "Prueba gratuita",
+        "price": "Gratis",
+        "note": "Sin límite de tiempo y sin tarjeta",
+        "points": { "students": "Hasta 5 alumnos", "features": "Horarios, práctica y archivos", "storage": "100 MB de almacenamiento", "logins": "Acceso para alumnos incluido" }
+      },
+      "standard": {
+        "name": "Estándar",
+        "price": "Muy pronto",
+        "note": "Un solo plan con todo",
+        "badge": "Todo incluido",
+        "points": {
+          "students": "Hasta 30 alumnos, además de grupos",
+          "scheduling": "Horarios sincronizados con tu calendario",
+          "practice": "Seguimiento de la práctica y 1 GB de almacenamiento",
+          "payments": "Pagos con tarjeta y recordatorios",
+          "policy": "Unas normas del estudio que tus alumnos aceptan",
+          "messages": "Mensajes en la app y por correo, y SMS desde tu móvil",
+          "devices": "Para ti y tus alumnos, en iPhone, Android y web"
+        }
+      },
+      "school": {
+        "name": "Escuela",
+        "price": "Después del lanzamiento",
+        "note": "Para escuelas con varios profesores",
+        "points": { "teachers": "Varios profesores en una escuela", "billing": "Facturación y gestión centralizadas", "overview": "Una vista general de toda la escuela" }
+      }
+    }
+  },
+  "FAQ": {
+    "items": {
+      "what": { "question": "¿Qué es MusiOS?", "answer": "MusiOS es una app para profesores de música que reúne horarios, seguimiento de la práctica, mensajes y pagos en un solo lugar, en el móvil y en la web. Tus alumnos inician sesión en la misma app para ver qué practicar, abrir los archivos que compartes y pagarte." },
+      "when": { "question": "¿Cuándo puedo empezar a usarla?", "answer": "Las pruebas de la beta cerrada empiezan en {start, date, monthYear}. Apúntate a la beta cerrada y te escribiremos con los siguientes pasos antes de que empiece." },
+      "import": { "question": "¿Cómo paso a mis alumnos a MusiOS?", "answer": "Pégalos. Copia el nombre de cada alumno con un correo o un teléfono, y su instrumento si quieres, directamente desde una hoja de cálculo, o usa un archivo CSV. MusiOS revisa cada línea, los añade todos a la vez y envía a cada alumno una invitación a la app por correo. A quien no tenga correo le puedes enviar su enlace de invitación por SMS, o un código QR para escanear en persona. Después, una lista de pasos en tu pantalla de inicio te guía por el horario de clases, las horas de cada clase, la práctica y lo demás." },
+      "cost": { "question": "¿Cuánto cuesta?", "answer": "Puedes probar MusiOS gratis con hasta 5 alumnos, sin límite de tiempo y sin tarjeta. Cuando necesites más, un único plan Estándar lo incluye todo. Anunciaremos su precio en el lanzamiento." },
+      "mobile": { "question": "¿Hay app para el móvil?", "answer": "Sí. MusiOS funciona en iPhone, Android y en cualquier navegador, tanto para profesores como para alumnos. Llegará a la App Store y a Google Play en el lanzamiento." },
+      "payments": { "question": "¿Cómo me pagan los alumnos?", "answer": "Conectas tu propia cuenta de Stripe una vez. Después envías una solicitud de pago, tu alumno paga con tarjeta desde la app o desde un enlace por correo, y Stripe te lo ingresa en tu banco. También puedes marcar un pago como pagado cuando alguien paga en efectivo o por transferencia." },
+      "booking": { "question": "¿Pueden los alumnos reservar clases por su cuenta?", "answer": "Pueden pedirlas, y tú decides. Define el horario en que das clase, y los alumnos o sus padres pueden pedir una clase extra, un nuevo horario semanal o una recuperación en cualquiera de tus huecos libres, con la duración que permitas. Solo ven los huecos libres, nunca las clases de los demás, y no se reserva nada hasta que lo apruebes. Las recuperaciones siguen tus reglas: cuánta antelación necesita una cancelación, cuántas por trimestre y que se usen dentro del trimestre." },
+      "policy": { "question": "¿Pueden los alumnos aceptar las normas de mi estudio?", "answer": "Sí, con el plan Estándar. Escribe tus normas en MusiOS, partiendo de una plantilla que cubre clases, pagos, cancelaciones y recuperaciones, y publícalas. Los alumnos, o sus padres, las leen y aceptan antes de seguir en la app, o desde un enlace por correo sin iniciar sesión. Ves quién ha aceptado cada versión y cuándo, puedes exportar ese registro y ambos recibís una copia por correo. Cuando cambias algo importante, puedes pedir a todos que vuelvan a aceptarlas." },
+      "texts": { "question": "¿Puedo enviar SMS a mis alumnos?", "answer": "Sí. Los mensajes se envían en la app y por correo, y en la app del móvil también puedes enviar SMS a los alumnos desde tu propio número. MusiOS abre tu app de Mensajes para un alumno tras otro con el texto listo, así nadie ve el número de los demás." },
+      "data": { "question": "¿Están seguros los datos de mis alumnos?", "answer": "MusiOS lo desarrolla una empresa europea con el RGPD como punto de partida. Tú mantienes el control de la información de los alumnos que introduces, como se describe en nuestra política de privacidad." }
+    }
+  },
+  "WaitlistModal": {
+    "close": "Cerrar",
+    "title": "Únete a la beta cerrada",
+    "intro": "Las pruebas empiezan en <b>{start, date, monthYear}</b>. Sé de los primeros profesores de música en gestionar alumnos, clases, práctica y pagos con MusiOS.",
+    "next": "Apúntate y te escribiremos con los siguientes pasos antes de que empiece.",
+    "emailPlaceholder": "Escribe tu correo",
+    "emailLabel": "Tu correo",
+    "students": "¿A cuántos alumnos das clase?",
+    "choose": "Elige una opción",
+    "ranges": { "under5": "Menos de 5", "5to9": "De 5 a 9", "10to19": "De 10 a 19", "20to39": "De 20 a 39", "40plus": "40 o más" },
+    "submitting": "Apuntándote…",
+    "submit": "Apúntate a la beta cerrada",
+    "privacy": "Al apuntarte, aceptas nuestra <link>política de privacidad</link> (en inglés).",
+    "failed": "Algo ha fallado. Inténtalo de nuevo.",
+    "doneTitle": "Ya estás apuntado 🎉",
+    "done": "Las pruebas de la beta cerrada empiezan en {start, date, monthYear}. Te escribiremos con los siguientes pasos antes de que empiecen."
+  },
+  "Home": {
+    "faqEyebrow": "Preguntas",
+    "faqTitle": "Lo que preguntan los profesores"
+  },
+  "Metadata": {
+    "searchTitle": "MusiOS: la app para profesores de música y sus alumnos",
+    "shareTitle": "MusiOS: Enseña música, no papeleo",
+    "description": "Dale a cada elemento de práctica sus propios vídeos, play-alongs y partituras. Organiza clases, cobra y escribe a tus alumnos desde una sola app. Los alumnos también tienen la app.",
+    "shareDescription": "Vídeos, play-alongs y partituras para cada elemento de práctica, además de horarios, pagos y mensajes. Beta cerrada para profesores de música desde {start, date, monthYear}."
+  },
+  "LanguageSuggestion": {
+    "text": "Esta página también está en español.",
+    "go": "Leerla en español",
+    "dismiss": "No, gracias"
+  },
+  "FreeResources": {
+    "metadata": {
+      "title": "Recursos gratuitos para profesores de música | MusiOS",
+      "description": "Herramientas gratuitas para llevar un estudio de música: un planificador de horarios que encaja a tus alumnos en tu semana y una plantilla editable de normas del estudio. Sin registro.",
+      "shareTitle": "Recursos gratuitos para profesores de música",
+      "shareDescription": "Un planificador de horarios y una plantilla de normas del estudio, gratis y sin registro."
+    },
+    "eyebrow": "Gratis · Sin registro",
+    "title": "Recursos gratuitos para profesores de música",
+    "lead": "Herramientas para la parte de llevar un estudio que ocurre lejos del instrumento. Úsalas aquí mismo en tu navegador, uses MusiOS o no.",
+    "toolsLabel": "Herramientas",
+    "tools": {
+      "planner": {
+        "title": "Planificador de horarios",
+        "body": "Marca cuándo das clase y cuándo puede cada alumno. El planificador encaja a tantos alumnos como sea posible en tu semana, en clases individuales y en grupo, con los menos huecos posibles.",
+        "cta": "Planifica tu semana"
+      },
+      "policy": {
+        "title": "Plantilla de normas del estudio",
+        "body": "Unas normas listas para usar sobre tarifas, cancelaciones, recuperaciones, vacaciones y preaviso. Rellena tus datos y luego cópialas, descárgalas o imprímelas.",
+        "cta": "Escribe tus normas"
+      }
+    },
+    "blog": "Del blog (en inglés)",
+    "closingTitle": "El resto de tu estudio, en una sola app",
+    "closingBody": "MusiOS reúne tus horarios, materiales de práctica, pagos, normas del estudio y mensajes, para ti y para tus alumnos. La beta cerrada empieza en {start, date, monthYear}."
+  },
+  "Support": {
+    "metadata": {
+      "title": "Ayuda — MusiOS",
+      "description": "Ayuda con MusiOS: consulta las preguntas frecuentes o contacta directamente con soporte."
+    },
+    "back": "← Volver al inicio",
+    "title": "Ayuda de MusiOS",
+    "lead": "Consulta las preguntas frecuentes de abajo o escríbenos directamente y te responderemos lo antes posible.",
+    "email": "Escribe a {email}",
+    "faq": "Preguntas frecuentes"
+  },
+  "PlannerPage": {
+    "metadata": {
+      "title": "Planificador de horarios de clases de música: gratis | MusiOS",
+      "description": "Una herramienta gratuita para profesores de música: marca tu horario de clases y cuándo puede cada alumno, y obtén un horario semanal de clases individuales y en grupo que encaja a tantos alumnos como sea posible.",
+      "shareTitle": "Planificador gratuito de horarios de clases de música",
+      "shareDescription": "Marca cuándo das clase y cuándo puede cada alumno. Obtén un horario semanal de clases individuales y en grupo que encaja a tantos alumnos como sea posible. Sin registro.",
+      "twitterDescription": "Marca cuándo das clase y cuándo puede cada alumno. Obtén un horario semanal que encaja a tantos alumnos como sea posible. Sin registro."
+    },
+    "trail": "Planificador de horarios",
+    "eyebrow": "Gratis para profesores de música · Sin registro",
+    "title": "Planificador de horarios de clases de música",
+    "lead": "¿Planificando un nuevo trimestre? Marca cuándo das clase y cuándo puede cada alumno. El planificador encaja a tantos alumnos como sea posible en tu semana, en clases individuales y en grupo, cada uno a una hora que dijo que le va bien.",
+    "privacy": "Tu plan se guarda solo en este navegador. Nada de lo que escribes se envía a MusiOS ni a nadie más.",
+    "how": {
+      "eyebrow": "Cómo funciona",
+      "title": "Tres pasos para una semana completa",
+      "lead": "El planificador nunca coloca a un alumno a una hora que no marcó, y te dice quién no ha cabido y por qué.",
+      "steps": {
+        "hours": { "title": "Elige tu horario de clases", "body": "En cada día, arrastra sobre una barra de tiempo para elegir cuándo puedes dar clase, tantas veces como necesites. Añade descansos para comer o descansar, y no se colocará ninguna clase ahí." },
+        "students": { "title": "Haz la lista de alumnos", "body": "Una fila por alumno. Elige clase individual, en grupo o ambas, y luego marca cada hora a la que podría venir cada día. Copia horas a otros días con un clic, o pega una lista entera de nombres." },
+        "make": { "title": "Crea el horario", "body": "Cada clase individual y cada grupo recibe una hora semanal. El calendario muestra quién va cuándo, con tantos alumnos colocados como sea posible, y una lista de quienes no han cabido." }
+      }
+    },
+    "tips": {
+      "eyebrow": "Planificar un trimestre",
+      "title": "Consejos para un horario que funcione",
+      "lead": "El planificador resuelve el rompecabezas. Estos consejos lo hacen más fácil de resolver.",
+      "items": {
+        "every": { "title": "Pide todas las horas que les vayan bien", "body": "Un alumno que te da una sola hora es difícil de colocar. Pide a las familias todas las horas a las que podrían venir, no solo su preferida. Al planificador le basta con una." },
+        "free": { "title": "Deja tiempo libre a propósito", "body": "Unos cuantos huecos libres en tu semana dejan sitio para recuperaciones y alumnos nuevos. Márcalos como horario de clases solo si no te importa llenarlos." },
+        "group": { "title": "Agrupa por nivel y edad", "body": "Pon en un grupo a alumnos de nivel y edad parecidos, y luego mira cuándo podrían coincidir. Si un alumno casi nunca puede, quizá le encaje mejor otro grupo." },
+        "siblings": { "title": "Hermanos uno detrás de otro", "body": "Las familias con dos hijos en clase te agradecerán un solo viaje en lugar de dos. Dale a los hermanos las mismas horas libres, y el planificador tiende a ponerlos juntos." },
+        "again": { "title": "Vuelve a planificar cuando algo cambie", "body": "Un alumno cambia de horario de entrenamiento, o empiezas un grupo nuevo. Cambia sus horas y vuelve a crear el horario. Tu plan se queda en este navegador." },
+        "policy": { "title": "Envíalo con las normas de tu estudio", "body": "Cuando las familias reciban su hora de clase, envíales también las normas de tu estudio, para que sepan desde la primera semana cómo funcionan las cancelaciones y las recuperaciones. Empieza con la <link>plantilla gratuita de normas del estudio</link>." }
+      }
+    },
+    "after": {
+      "eyebrow": "Después de la primera semana",
+      "title": "Entonces empiezan las cancelaciones y las recuperaciones",
+      "body1": "MusiOS mantiene el trimestre en marcha. Tus clases semanales se repiten solas y tu tiempo libre aparece entre ellas. Cancela o mueve una clase y avisa a la familia en el mismo paso.",
+      "body2": "Los alumnos, o sus padres, piden una clase extra o una recuperación en uno de tus huecos libres, sin ver las clases de nadie más. No se reserva nada hasta que lo apruebes.",
+      "starts": "La beta cerrada empieza en {start, date, monthYear}.",
+      "shots": {
+        "calendar": { "label": "Profesor · Calendario, día", "alt": "Un día en el calendario de MusiOS con clases, tiempo libre y una clase solicitada" },
+        "request": { "label": "Alumno · Pedir una clase", "alt": "Un alumno elige uno de los huecos libres del profesor para una clase extra" }
+      }
+    }
+  },
+  "PolicyPage": {
+    "metadata": {
+      "title": "Plantilla de normas para estudios de música: gratis y editable | MusiOS",
+      "description": "Una plantilla gratuita de normas del estudio para profesores de música, con tarifas, cancelaciones, recuperaciones, vacaciones y preaviso. Rellena tus datos y luego cópiala o imprímela.",
+      "shareTitle": "Plantilla gratuita de normas para estudios de música",
+      "shareDescription": "Unas normas listas para usar en clases particulares de música: tarifas, cancelaciones, recuperaciones, vacaciones y preaviso. Rellena tus datos y luego cópialas, descárgalas o imprímelas. Sin registro.",
+      "twitterDescription": "Unas normas listas para usar en clases particulares de música. Rellena tus datos y luego cópialas, descárgalas o imprímelas. Sin registro."
+    },
+    "trail": "Plantilla de normas del estudio",
+    "eyebrow": "Gratis para profesores de música · Sin registro",
+    "title": "Plantilla de normas para tu estudio de música",
+    "lead": "Unas normas listas para usar en clases individuales, con tarifas, cancelaciones, recuperaciones, vacaciones y cómo dejar el estudio. Rellena tus datos y las normas se actualizan mientras escribes. Luego cópialas en Word o Google Docs, descárgalas o imprímelas.",
+    "readFirst": "Lee primero la plantilla ↓",
+    "disclaimer": "Esta plantilla es un punto de partida, no asesoramiento legal. Las reglas sobre contratos de consumo, cancelaciones y plazos de preaviso cambian de un país a otro, así que comprueba qué se aplica donde das clase.",
+    "advice": {
+      "eyebrow": "Hazlas tuyas",
+      "title": "Cómo decidir cada parte",
+      "lead": "Las cifras de la plantilla son valores razonables. Aquí tienes para qué sirve cada parte, para que puedas adaptarlas a tu estudio.",
+      "items": {
+        "time": { "title": "Cobra por el tiempo, no por la clase", "body": "Cobrar por adelantado y dejar claro que las tarifas no se reducen por las clases perdidas es lo que hace que el resto de las normas funcione. Tu semana está hecha de horas fijas, y una que queda vacía con poca antelación no se puede vender a nadie más." },
+        "notice": { "title": "Elige un preaviso con el que puedas hacer algo", "body": "El preaviso solo sirve si te da tiempo para hacer algo: ofrecer la hora a otro alumno o reorganizar tu día. Si no puedes llenar un hueco en 24 horas, pide más antelación." },
+        "makeups": { "title": "Limita las recuperaciones y ponles fecha", "body": "Las recuperaciones ilimitadas se acumulan al final del trimestre y llenan el tiempo libre que necesitas para ti. Un límite por trimestre, ofrecidas solo en horas que ya tienes libres, las mantiene manejables." },
+        "yourself": { "title": "Aplícate el mismo criterio", "body": "Las familias aceptan normas firmes con más facilidad cuando las tuyas son igual de claras. Di qué pasa cuando cancelas tú: una recuperación o un descuento en la próxima factura." },
+        "late": { "title": "Decide de antemano qué pasa si un pago se retrasa", "body": "Cuando las normas ya dicen cuándo se pausan las clases, hablar de un pago atrasado es hablar de algo que los dos acordasteis, no de ti." },
+        "parent": { "title": "En el caso de los niños, que acepte un adulto", "body": "Un niño no puede comprometerse a pagar. Para alumnos menores de 18 años, un padre, una madre o un tutor debería leer las normas, aceptarlas y ser con quien hables de los pagos." }
+      }
+    },
+    "agreed": {
+      "eyebrow": "Que las acepten",
+      "title": "Unas normas solo ayudan si las familias las han aceptado",
+      "body1": "Envíalas antes de la primera clase, pide un nombre y una fecha, y guarda el registro. Cuando cambies algo, envía la nueva versión y vuelve a pedirlo.",
+      "body2": "MusiOS lo hace por ti. Los alumnos o sus padres aceptan tus normas en la app o desde un enlace por correo. Ves quién ha aceptado cada versión y cuándo, ambos recibís una copia por correo, y puedes pedir a todos que vuelvan a aceptarlas tras un cambio.",
+      "starts": "La beta cerrada empieza en {start, date, monthYear}.",
+      "shots": {
+        "teacher": { "label": "Profesor · Normas del estudio, Aceptación", "alt": "Quién ha aceptado las normas del estudio en MusiOS y quién todavía no" },
+        "student": { "label": "Alumno · Normas del estudio, Aceptar", "alt": "Las normas del estudio de un profesor con el formulario para aceptarlas" }
+      }
+    }
+  },
+  "Policy": {
+    "defaults": { "payBy": "transferencia bancaria o tarjeta", "contactBy": "correo electrónico" },
+    "blanks": { "studioName": "Nombre del estudio", "payBy": "formas de pago", "contactBy": "correo, SMS o app", "phone": "teléfono", "date": "fecha" },
+    "title": "{endsWithStudio, select, yes {Normas de {studio}} other {Normas del estudio de {studio}}}",
+    "intro": "Estas normas explican cómo funcionan las clases, las tarifas y las cancelaciones con {studio}. Léelas antes de tu primera clase. Se aplican a partir del {date}.",
+    "sections": {
+      "private": {
+        "heading": "Clases individuales",
+        "body": "Las clases individuales son semanales, a la hora que acordamos cuando empiezas. Llega puntual: una clase que empieza tarde porque llegas tarde termina igualmente a la hora de siempre.\n\nTrae tu instrumento, tus libros y tus notas de práctica a cada clase."
+      },
+      "classes": {
+        "heading": "Clases en grupo",
+        "body": "Las clases en grupo siguen un horario fijo durante todo el trimestre. Una clase en grupo perdida no se puede recuperar de forma individual, pero compartiré los materiales para que puedas ponerte al día."
+      },
+      "fees": {
+        "heading": "Tarifas y pago",
+        "billed": "Las clases se cobran {billing, select, term {al principio de cada trimestre} other {mensualmente}} por adelantado y deben pagarse en un plazo de {due, plural, =-1 {[número] días} one {# día} other {# días}}.",
+        "payBy": "Puedes pagar por {payBy}.",
+        "reserve": "La tarifa reserva tu hora semanal, así que no se reduce por las clases a las que no vengas.",
+        "late": "Si un pago se retrasa más de {late, plural, =-1 {[número] días} one {# día} other {# días}}, las clases pueden pausarse hasta que se abone."
+      },
+      "cancel": {
+        "heading": "Cancelaciones y clases perdidas",
+        "notice": "Avísame con al menos {hours, plural, =-1 {[número] horas} one {# hora} other {# horas}} de antelación si no puedes venir a una clase.",
+        "madeUp": "Las clases canceladas con al menos {hours, plural, =-1 {[número] horas} one {# hora} other {# horas}} de antelación se pueden recuperar (consulta Clases de recuperación).",
+        "notMadeUp": "Las clases que canceles no se recuperan ni se reembolsan, porque la tarifa reserva tu hora semanal. Avisar con antelación me permite ofrecer esa hora a otra persona.",
+        "noShow": "Las clases perdidas sin aviso se cobran y no se recuperan.",
+        "teacher": "Si tengo que cancelar yo una clase, te ofreceré una recuperación o un descuento en tu próxima factura."
+      },
+      "makeups": {
+        "heading": "Clases de recuperación",
+        "body": "Las clases de recuperación se ofrecen cuando hay un hueco libre, hasta {makeups, plural, =-1 {[número]} =1 {una} =2 {dos} =3 {tres} =4 {cuatro} =5 {cinco} =6 {seis} =7 {siete} =8 {ocho} =9 {nueve} =10 {diez} other {#}} por trimestre, y deben usarse dentro del mismo trimestre. No se pueden acumular ni reembolsar."
+      },
+      "holidays": {
+        "heading": "Festivos y vacaciones",
+        "body": "No hay clases en los días festivos ni en las vacaciones que comunico al principio de cada trimestre. Las tarifas ya los tienen en cuenta."
+      },
+      "contact": {
+        "heading": "Comunicación",
+        "body": "Envía los mensajes y los cambios de clase por {contactBy}. Intento responder en {reply, plural, =-1 {[número] días laborables} one {# día laborable} other {# días laborables}}. Para cancelar el mismo día de la clase, llámame también o envíame un SMS al {phone}."
+      },
+      "minors": {
+        "heading": "Alumnos menores de 18 años",
+        "body": "En el caso de alumnos menores de 18 años, un padre, una madre o un tutor acepta estas normas en su nombre y es responsable de las tarifas y de llevarlos y recogerlos de las clases."
+      },
+      "recording": {
+        "heading": "Fotos y vídeo",
+        "body": "Puede que grabe partes de las clases para ayudar con la práctica. Las grabaciones solo se comparten contigo y nunca se publican sin tu permiso por escrito."
+      },
+      "leaving": {
+        "heading": "Dejar el estudio",
+        "body": "{notice, select, endOfTerm {Si quieres dejar las clases, avísame antes del final del trimestre. Las clases y las tarifas continúan hasta el final de ese trimestre.} twoWeeks {Si quieres dejar las clases, avísame con dos semanas de antelación. Las tarifas del periodo de preaviso deben pagarse igualmente.} other {Si quieres dejar las clases, avísame con un mes de antelación. Las tarifas del periodo de preaviso deben pagarse igualmente.}}"
+      },
+      "changes": {
+        "heading": "Cambios en estas normas",
+        "body": "Si cambio estas normas, te enviaré la nueva versión antes de que se apliquen."
+      }
+    },
+    "signature": {
+      "heading": "Aceptación",
+      "agree": "He leído y acepto estas normas del estudio.",
+      "student": "Nombre del alumno",
+      "guardian": "Padre, madre o tutor (si es menor de 18 años)",
+      "sign": "Firma",
+      "date": "Fecha"
+    }
+  },
+  "PolicyBuilder": {
+    "formLabel": "Los datos de tu estudio",
+    "details": "Tus datos",
+    "detailsHint": "Las normas se actualizan mientras escribes. Deja en blanco lo que quieras rellenar más tarde.",
+    "fields": {
+      "studioName": "Nombre del estudio o del profesor",
+      "studioNamePlaceholder": "p. ej., Estudio de Guitarra del Río",
+      "effectiveDate": "Se aplica desde",
+      "billing": "Las tarifas se cobran",
+      "billingMonthly": "Cada mes, por adelantado",
+      "billingTerm": "Cada trimestre, por adelantado",
+      "dueDays": "Plazo de pago",
+      "days": "días",
+      "lateDays": "Pausar las clases tras",
+      "daysLate": "días de retraso",
+      "payBy": "Formas de pago",
+      "noticeHours": "Antelación para cancelar",
+      "hours": "horas",
+      "makeups": "Recuperaciones por trimestre",
+      "makeupsHint": "0 para ninguna",
+      "contactBy": "Contactarme por",
+      "replyDays": "Respuesta en",
+      "workingDays": "días laborables",
+      "phone": "Teléfono para cancelar el mismo día",
+      "leaveNotice": "Preaviso para dejar las clases",
+      "twoWeeks": "Dos semanas",
+      "oneMonth": "Un mes",
+      "endOfTerm": "Hasta el final del trimestre"
+    },
+    "sectionsLegend": "Secciones que incluir",
+    "include": "Incluir secciones sobre",
+    "toggles": { "classes": "Clases en grupo", "minors": "Alumnos menores de 18 años", "recording": "Fotos y vídeo", "signature": "Líneas para firmar" },
+    "reset": "Volver a los valores predeterminados",
+    "copy": "Copiar las normas",
+    "download": "Descargar",
+    "print": "Imprimir o guardar como PDF",
+    "copied": "Copiado. Pégalo en Word, Google Docs o un correo.",
+    "copyBlocked": "Tu navegador ha bloqueado la copia. Usa Descargar en su lugar.",
+    "downloaded": "Descargado.",
+    "fileName": "normas-del-estudio",
+    "blanksLeft": "{count, plural, one {Queda # espacio por rellenar, resaltado abajo.} other {Quedan # espacios por rellenar, resaltados abajo.}}",
+    "noBlanks": "Todos los espacios están rellenos.",
+    "nudge": {
+      "title": "Olvídate de imprimir y de las firmas",
+      "body": "En MusiOS, cada alumno recibe tus normas al unirse y las acepta en la app. Ves quién ha aceptado la última versión, y ambos recibís una copia por correo."
+    }
+  },
+  "DayTimes": {
+    "cell": "{label}: {times}. Elegir horas",
+    "noTimes": "sin horas",
+    "parseError": "No se ha podido leer. Prueba algo como {example}.",
+    "dialog": "Horas para {title}",
+    "done": "Listo",
+    "clickToRemove": "{time}: haz clic para quitarla",
+    "barHint": "Arrastra sobre la barra para añadir una hora. Toca o haz clic en una hora para quitarla.{teaching, select, yes { El blanco es cuando das clase.} other {}}",
+    "chosen": "Horas elegidas",
+    "remove": "Quitar {time}",
+    "clear": "Borrar",
+    "copyTo": "Copiar estas horas a",
+    "copiedTo": "Copiado al {day}.",
+    "copiedAll": "Copiado a todos los días.",
+    "all": "Todos",
+    "orType": "O escríbelas",
+    "placeholder": "p. ej., {example}",
+    "keys": "Intro guarda y baja, Tab pasa al día siguiente."
+  },
+  "Planner": {
+    "unnamedStudent": "Alumno sin nombre",
+    "untitledClass": "Grupo sin nombre",
+    "break": "Descanso",
+    "cellLabel": "{row}, {day}",
+    "pickerTitle": "{row} · {day}",
+    "length": { "minutes": "{m} min", "hours": "{h} h", "hoursMinutes": "{h} h {m} min" },
+    "lessons": { "private": "Individual", "class": "Grupo", "both": "Ambas" },
+    "example": { "beginners": "Grupo de guitarra para principiantes", "band": "Banda del sábado" },
+    "tools": {
+      "example": "Prueba con un estudio de ejemplo",
+      "startOver": "Empezar de nuevo",
+      "clock24": "Formato de 24 horas",
+      "confirmExample": "¿Sustituir tu plan por el estudio de ejemplo?",
+      "confirmStartOver": "¿Borrar tu horario de clases, tus alumnos y tus grupos?"
+    },
+    "hours": {
+      "title": "Tu horario de clases",
+      "lead": "Haz clic en un día y arrastra sobre su barra de tiempo para añadir las horas en que puedes dar clase. Vuelve a arrastrar para añadir otra franja el mismo día. Los descansos son tiempo dentro de ese horario que queda libre.",
+      "row": "Fila",
+      "teaching": "Horario de clases",
+      "breaks": "Descansos",
+      "none": "Todavía no hay horario de clases."
+    },
+    "students": {
+      "title": "{count, plural, =0 {Alumnos} other {Alumnos (#)}}",
+      "addSeveral": "Añadir varios a la vez",
+      "add": "Añadir un alumno",
+      "lead": "Añade todas las horas a las que podría venir cada alumno, no solo su preferida. Más opciones significa que caben más alumnos.{teaching, select, yes { Hay una columna por cada día que das clase.} other {}}",
+      "added": "{count, plural, one {Se ha añadido # alumno.} other {Se han añadido # alumnos.}} Escribe las horas libres de cada uno en su fila."
+    },
+    "bulk": {
+      "label": "Nombres de los alumnos, uno por línea",
+      "hint": "Pégalos desde una hoja de cálculo o una lista. Después escribe las horas libres de cada alumno en su fila.",
+      "placeholder": "Lucía García\nHugo Martínez\nSofía López",
+      "lessons": "Clases para estos alumnos",
+      "privateLesson": "Clase individual",
+      "class": "Grupo",
+      "chooseLater": "Elegir más tarde",
+      "submit": "{count, plural, =0 {Añadir alumnos} one {Añadir # alumno} other {Añadir # alumnos}}",
+      "cancel": "Cancelar"
+    },
+    "find": {
+      "label": "Buscar un alumno",
+      "showingMissing": "Mostrando alumnos sin horas libres",
+      "missing": "{count} sin horas libres",
+      "showing": "Mostrando {shown} de {total}.",
+      "showAll": "Mostrar todos",
+      "none": "Ningún alumno coincide."
+    },
+    "table": {
+      "student": "Alumno",
+      "lessons": "Clases",
+      "lengthClass": "Duración · grupo",
+      "remove": "Quitar",
+      "newStudent": "Alumno nuevo",
+      "name": "Nombre del alumno",
+      "namePlaceholder": "Nombre",
+      "noTimes": "Todavía sin horas libres",
+      "lessonsFor": "Clases de {name}",
+      "lengthFor": "Duración de la clase individual de {name}",
+      "classFor": "Grupo de {name}",
+      "chooseClass": "Elige un grupo…",
+      "newClass": "Grupo nuevo…",
+      "alsoIn": "También en {names}",
+      "freeOn": "{name}, libre el {day}",
+      "whenever": "Siempre que doy clase",
+      "removeStudent": "Quitar a {name}",
+      "newName": "Nombre del alumno nuevo",
+      "newHint": "Escribe un nombre y pulsa Intro, luego el siguiente.",
+      "scroll": "Desliza la tabla hacia los lados para ver todos los días.",
+      "keys": "Haz clic en un día para elegir horas, o muévete con las flechas y empieza a escribir, por ejemplo {example}. Intro guarda y baja, Tab pasa al día siguiente."
+    },
+    "classes": {
+      "title": "{count, plural, =0 {Grupos} other {Grupos (#)}}",
+      "add": "Añadir un grupo",
+      "lead": "Opcional. Agrupa a los alumnos que aprenden juntos, y el grupo recibe la hora a la que pueden la mayoría. Marca a un alumno como {class} o {both} en la tabla y elige allí su grupo, o añádelo aquí.",
+      "new": "Grupo nuevo",
+      "name": "Nombre del grupo",
+      "remove": "{named, select, yes {Quitar {name}} other {Quitar el grupo}}",
+      "length": "Duración",
+      "members": "Alumnos de este grupo",
+      "takeOut": "Sacar a {student} de {class}",
+      "addTo": "Añadir un alumno a {class}",
+      "addStudent": "Añadir un alumno…",
+      "addFirst": "Añade alumnos primero y luego elige quién está en el grupo.",
+      "everyoneFree": "Todos pueden: {times}",
+      "noCommon": "No hay ninguna hora dentro de tu horario de clases a la que puedan todos los del grupo. El planificador elegirá la hora a la que puedan la mayoría."
+    },
+    "make": {
+      "count": "{count, plural, one {# clase que encajar en tu semana} other {# clases que encajar en tu semana}}",
+      "empty": "Añade alumnos o grupos para planificar",
+      "noHours": "Añade primero tu horario de clases.",
+      "noClass": "{count, plural, one {# alumno está marcado} other {# alumnos están marcados}} como {class} o {both}, pero todavía sin grupo: {names}.",
+      "noTimes": "{count, plural, one {# alumno no tiene} other {# alumnos no tienen}} horas libres todavía: {names}.",
+      "ready": "Cada clase individual y cada grupo recibe una hora semanal. El planificador encaja a tantos alumnos como sea posible y luego deja tus días sin huecos.",
+      "working": "Calculando…",
+      "again": "Volver a crear el horario",
+      "button": "Crear el horario"
+    },
+    "reasons": {
+      "noTimes": "{kind, select, class {Nadie de este grupo ha añadido horas libres todavía.} other {Todavía no tiene horas libres añadidas.}}",
+      "noTeaching": "Añade primero tu horario de clases.",
+      "tooShort": "{kind, select, class {Nadie de este grupo está libre {length} minutos seguidos dentro de tu horario de clases.} other {Sus horas libres no incluyen {length} minutos seguidos dentro de tu horario de clases.}}",
+      "taken": "{kind, select, class {Todas las horas a las que el grupo podría reunirse están ocupadas por otra clase.} other {Todas las horas en que está libre están ocupadas por otra clase.}}",
+      "blockers": "Esas horas fueron para {names}."
+    },
+    "misses": {
+      "classNotScheduled": "Grupo sin hora",
+      "noLesson": "Sin clase de {length}",
+      "cantMake": "No puede ir a {name}",
+      "classMeets": "El grupo se reúne el {day} de {time}, la hora a la que pueden la mayoría de sus alumnos.",
+      "notInClass": "Sin grupo",
+      "noClassWhy": "Está marcado como {choice}, pero ningún grupo lo incluye todavía. Elige uno en la columna de grupo de la tabla."
+    },
+    "result": {
+      "stale": "Has cambiado el plan desde que se creó este horario. Vuelve a crearlo para incluir los cambios.",
+      "title": "Tu horario semanal",
+      "score": "<b>{got} de {wanted}</b> {wanted, plural, one {clase está} other {clases están}} a una hora en que el alumno está libre.",
+      "twoEach": "Un alumno con clase individual y en grupo cuenta una vez por cada una.",
+      "everyone": "Caben todos, y tus días tienen los menos huecos posibles.",
+      "proven": "Es lo máximo posible con estas horas: ningún otro horario encaja a más. Para que quepan todos, pide más horas a los alumnos de abajo o añade horario de clases.",
+      "notProven": "Es el mejor horario encontrado en el tiempo disponible. Con tantas horas que se solapan, puede que haya uno que encaje a más.",
+      "copy": "Copiar el horario",
+      "print": "Imprimir o guardar como PDF",
+      "copied": "Copiado. Pégalo en un documento, un correo o tus notas.",
+      "copyBlocked": "Tu navegador ha bloqueado la copia. Usa Imprimir en su lugar.",
+      "scroll": "Desliza hacia los lados para ver toda la semana.",
+      "breakTitle": "Descanso, {time}",
+      "legend": { "private": "Clase individual", "class": "Grupo", "free": "Horario libre" },
+      "missesTitle": "{count, plural, =0 {No han cabido} other {No han cabido (#)}}",
+      "free": "Libre: {times}",
+      "nobody": "Nadie. Todos tienen clase a una hora que dijeron que les va bien."
+    },
+    "export": {
+      "title": "Horario semanal de clases",
+      "notScheduled": "Todavía sin hora",
+      "madeWith": "Hecho con el planificador de horarios gratuito de {url}",
+      "classLine": "{name} (grupo: {present}){hasAbsent, select, yes {. No pueden: {absent}} other {}}"
+    },
+    "nudge": {
+      "title": "¿Quieres que esta semana vaya sola?",
+      "body": "En MusiOS, estas clases se sincronizan con el calendario de tu móvil y aparecen en la app de cada alumno. Los alumnos pueden pedir una recuperación o una nueva hora en tus huecos libres, dentro de tus reglas, y no se reserva nada hasta que lo apruebes."
+    }
+  }
+}

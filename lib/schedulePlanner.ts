@@ -13,8 +13,17 @@
 
 export const SLOTS_PER_DAY = 96;
 export const STEP = 15; // minutes per cell
-export const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-export const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+/**
+ * A day's name in the page's language, Monday first: "Monday", or "Mon" when
+ * short. Capitalized for headings and labels; `inSentence` keeps the
+ * language's own case ("le samedi", "el lunes").
+ */
+export function dayName(day: number, locale: string, style: "long" | "short" = "long", inSentence = false) {
+  // 1 January 2024 was a Monday.
+  const name = new Intl.DateTimeFormat(locale, { weekday: style, timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + day)));
+  return inSentence ? name : name.charAt(0).toLocaleUpperCase(locale) + name.slice(1);
+}
 export const LENGTHS = [30, 45, 60, 75, 90, 120];
 
 /** Every day the teacher teaches: only used for breaks. */
@@ -51,6 +60,10 @@ export type Plan = {
   students: Student[];
   groups: Group[];
 };
+
+/** Whether a language's own clock is the 24-hour one (da, de, …) rather than AM/PM (en). */
+export const uses24h = (locale: string) =>
+  !/^h1[12]$/.test(new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hourCycle ?? "");
 
 export const EMPTY_PLAN: Plan = {
   clock24: false,
@@ -130,7 +143,8 @@ export function shortRange(start: number, end: number, clock24: boolean) {
 export function parseTimeRanges(text: string): { start: number; end: number }[] | null {
   const parts = text
     .toLowerCase()
-    .split(/,|;|\band\b|\n/)
+    // Commas, semicolons, new lines, or "and" in the site's languages.
+    .split(/,|;|\n|\b(?:and|og|und|y|et|e)\b/)
     .map((x) => x.trim())
     .filter(Boolean);
   const re = /^(\d{1,2})(?:[:.h]?(\d{2}))?\s*(am|pm|a|p)?\.?\s*(?:-|–|—|to|until)\s*(\d{1,2})(?:[:.h]?(\d{2}))?\s*(am|pm|a|p)?\.?$/;
@@ -164,10 +178,10 @@ export function breakRanges(plan: Plan) {
 }
 
 /** "Mon 3:00–5:00 PM, Wed 4:00–6:30 PM" */
-export function describeCells(cells: number[], clock24: boolean) {
+export function describeCells(cells: number[], clock24: boolean, locale: string) {
   const ranges = toRanges(cells);
   if (!ranges.length) return "";
-  return ranges.map((r) => `${DAY_SHORT[r.day]} ${formatRange(r.start, r.end, clock24)}`).join(", ");
+  return ranges.map((r) => `${dayName(r.day, locale, "short")} ${formatRange(r.start, r.end, clock24)}`).join(", ");
 }
 
 // ---------------------------------------------------------------------------
@@ -183,9 +197,17 @@ export type Item = {
 
 export type Placement = { item: Item; day: number; start: number; end: number; present: string[]; absent: string[] };
 
+/**
+ * Why a lesson couldn't be placed, for the page to put into words:
+ * noTimes (nobody in it has free times), noTeaching (no teaching hours yet),
+ * tooShort (no free stretch as long as the lesson), taken (every time that
+ * would work went to another lesson: `blockers`).
+ */
+export type Reason = { code: "noTimes" | "noTeaching" | "tooShort" | "taken"; blockers: Item[] };
+
 export type Result = {
   placements: Placement[];
-  unplaced: { item: Item; reason: string }[];
+  unplaced: { item: Item; reason: Reason }[];
   /** Lessons wanted: one per private lesson, plus one per class member. A
    *  student with private lessons and a class counts twice. */
   wanted: number;
@@ -228,10 +250,11 @@ export function itemsFor(plan: Plan): Item[] {
   const inClasses = new Set(plan.students.filter((s) => s.lessons !== "private").map((s) => s.id));
   for (const g of plan.groups) {
     const ids = g.members.filter((id) => inClasses.has(id));
-    if (ids.length) items.push({ key: `g:${g.id}`, kind: "class", name: g.name || "Untitled class", length: g.length, studentIds: ids });
+    // Names may be blank: the page shows its own word for an unnamed one.
+    if (ids.length) items.push({ key: `g:${g.id}`, kind: "class", name: g.name, length: g.length, studentIds: ids });
   }
   for (const s of plan.students) {
-    if (s.lessons !== "class" && s.length > 0) items.push({ key: `s:${s.id}`, kind: "private", name: s.name || "Unnamed student", length: s.length, studentIds: [s.id] });
+    if (s.lessons !== "class" && s.length > 0) items.push({ key: `s:${s.id}`, kind: "private", name: s.name, length: s.length, studentIds: [s.id] });
   }
   return items;
 }
@@ -438,7 +461,8 @@ function finish(plan: Plan, { items, cands, avail, teaching }: Prepared, choice:
         absent: item.studentIds.filter((id) => !c.present.includes(id)),
       });
     } else {
-      unplaced.push({ item, reason: whyUnplaced(item, cands[i], teaching.size > 0, avail) });
+      const anyAvail = item.studentIds.some((id) => (avail.get(id)?.size ?? 0) > 0);
+      unplaced.push({ item, reason: whyUnplaced(cands[i], teaching.size > 0, anyAvail) });
     }
   });
   placements.sort((a, b) => a.day - b.day || a.start - b.start);
@@ -447,11 +471,11 @@ function finish(plan: Plan, { items, cands, avail, teaching }: Prepared, choice:
   for (const u of unplaced) {
     const i = items.indexOf(u.item);
     if (!cands[i].length) continue;
-    const blockers = new Set<string>();
+    const blockers = new Set<Item>();
     for (const c of cands[i]) {
-      for (const p of placements) if (p.day === c.day && p.start < c.start + c.len && c.start < p.end) blockers.add(p.item.name);
+      for (const p of placements) if (p.day === c.day && p.start < c.start + c.len && c.start < p.end) blockers.add(p.item);
     }
-    if (blockers.size) u.reason += ` Those times went to ${listNames(Array.from(blockers))}.`;
+    u.reason.blockers = Array.from(blockers);
   }
 
   return { placements, unplaced, wanted, got: placements.reduce((s, p) => s + p.present.length, 0), proven };
@@ -660,59 +684,58 @@ function compact(choice: number[], cands: Cand[][]) {
   return pick;
 }
 
-function listNames(names: string[]) {
-  if (names.length <= 1) return names.join("");
-  if (names.length === 2) return `${names[0]} and ${names[1]}`;
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}
-
-function whyUnplaced(item: Item, cands: Cand[], hasTeaching: boolean, avail: Map<string, Set<number>>) {
-  const anyAvail = item.studentIds.some((id) => (avail.get(id)?.size ?? 0) > 0);
-  const who = item.kind === "class" ? "No one in this class has" : "They haven't";
-  if (!anyAvail) return `${who} any free times added yet.`;
-  if (!hasTeaching) return "Add your teaching hours first.";
-  if (!cands.length) {
-    return item.kind === "class"
-      ? `No one in this class is free for a whole ${item.length} minutes during your teaching hours.`
-      : `Their free times don't include a whole ${item.length} minutes during your teaching hours.`;
-  }
-  return item.kind === "class"
-    ? "Every time the class could meet is taken by another lesson."
-    : "Every time they're free is taken by another lesson.";
+function whyUnplaced(cands: Cand[], hasTeaching: boolean, anyAvail: boolean): Reason {
+  if (!anyAvail) return { code: "noTimes", blockers: [] };
+  if (!hasTeaching) return { code: "noTeaching", blockers: [] };
+  if (!cands.length) return { code: "tooShort", blockers: [] };
+  return { code: "taken", blockers: [] };
 }
 
 // ---------------------------------------------------------------------------
 // Sharing the result
 
-export function resultToText(plan: Plan, result: Result) {
-  const names = new Map(plan.students.map((s) => [s.id, s.name || "Unnamed student"]));
-  const lines: string[] = ["Weekly lesson schedule", ""];
+/** The words the shared schedule needs, in the page's language. */
+export type ExportText = {
+  title: string;
+  notScheduled: string;
+  madeWith: string;
+  breakLabel: string;
+  /** "Beginner guitar group (class: Isla, Leo). Can't make it: Freya" */
+  classLine: (name: string, present: string[], absent: string[]) => string;
+  itemName: (item: Item) => string;
+  studentName: (name: string) => string;
+  reason: (item: Item, reason: Reason) => string;
+};
+
+export function resultToText(plan: Plan, result: Result, text: ExportText, locale: string) {
+  const names = new Map(plan.students.map((s) => [s.id, text.studentName(s.name)]));
+  const lines: string[] = [text.title, ""];
   for (let day = 0; day < 7; day++) {
     const today = result.placements.filter((p) => p.day === day);
     if (!today.length) continue;
-    lines.push(DAY_NAMES[day]);
+    lines.push(dayName(day, locale));
     const entries = [
       ...today.map((p) => {
-        let line = `  ${formatRange(p.start, p.end, plan.clock24)}  ${p.item.name}`;
-        if (p.item.kind === "class") {
-          line += ` (class: ${p.present.map((id) => names.get(id)).join(", ")})`;
-          if (p.absent.length) line += `. Can't make it: ${p.absent.map((id) => names.get(id)).join(", ")}`;
-        }
-        return { start: p.start, line };
+        const name = text.itemName(p.item);
+        const what =
+          p.item.kind === "class"
+            ? text.classLine(name, p.present.map((id) => names.get(id) ?? ""), p.absent.map((id) => names.get(id) ?? ""))
+            : name;
+        return { start: p.start, line: `  ${formatRange(p.start, p.end, plan.clock24)}  ${what}` };
       }),
       ...breakRanges(plan)
         .filter((b) => b.day === day)
-        .map((b) => ({ start: b.start, line: `  ${formatRange(b.start, b.end, plan.clock24)}  Break` })),
+        .map((b) => ({ start: b.start, line: `  ${formatRange(b.start, b.end, plan.clock24)}  ${text.breakLabel}` })),
     ].sort((a, b) => a.start - b.start);
     for (const e of entries) lines.push(e.line);
     lines.push("");
   }
   if (result.unplaced.length) {
-    lines.push("Not scheduled yet");
-    for (const u of result.unplaced) lines.push(`  ${u.item.name}: ${u.reason}`);
+    lines.push(text.notScheduled);
+    for (const u of result.unplaced) lines.push(`  ${text.itemName(u.item)}: ${text.reason(u.item, u.reason)}`);
     lines.push("");
   }
-  lines.push("Made with the free lesson schedule planner at https://musios.io/lesson-schedule-planner");
+  lines.push(text.madeWith);
   return lines.join("\n");
 }
 
@@ -721,7 +744,8 @@ export function resultToText(plan: Plan, result: Result) {
 
 const slot = (day: number, fromH: number, toH: number): Slot => ({ id: newId(), day, start: fromH * 4, end: toH * 4 });
 
-export function examplePlan(): Plan {
+/** The example's two class names, in the page's language. */
+export function examplePlan(classNames: { beginners: string; band: string }): Plan {
   const s = (name: string, lessons: Lessons, length: number, ...avail: [number, number, number][]): Student => ({
     id: newId(),
     name,
@@ -751,8 +775,8 @@ export function examplePlan(): Plan {
     breaks: [0, 1, 2, 3].map((d) => slot(d, 17, 17.25)),
     students,
     groups: [
-      { id: newId(), name: "Beginner guitar group", length: 60, members: [id("Isla"), id("Leo"), id("Freya")] },
-      { id: newId(), name: "Saturday band", length: 60, members: [id("Noah"), id("Sofia"), id("Ethan")] },
+      { id: newId(), name: classNames.beginners, length: 60, members: [id("Isla"), id("Leo"), id("Freya")] },
+      { id: newId(), name: classNames.band, length: 60, members: [id("Noah"), id("Sofia"), id("Ethan")] },
     ],
   };
 }

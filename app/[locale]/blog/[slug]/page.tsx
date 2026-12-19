@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogPost from "@/components/blog/BlogPost";
 import { getPost, getPosts } from "@/lib/blog";
+import { englishOnly } from "@/lib/englishOnly";
 
 // Every post is built ahead of time; any other /blog/... address is a 404.
+// Posts are in English only, so /de/blog/... is a 404 too.
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getPosts().map((p) => ({ slug: p.slug }));
+export function generateStaticParams({ params }: { params: { locale: string } }) {
+  return params.locale === "en" ? getPosts().map((p) => ({ slug: p.slug })) : [];
 }
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).slug);
@@ -49,7 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Page({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
+  englishOnly(locale);
   const post = getPost(slug);
   if (!post) notFound();
 

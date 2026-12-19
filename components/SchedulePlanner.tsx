@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import DayTimes, { mergeRanges } from "./DayTimes";
 import SignupNudge from "./SignupNudge";
 import { track } from "@/lib/track";
 import { FaCheck, FaPrint, FaRegCopy } from "react-icons/fa";
 import { MdAdd, MdAutoAwesome, MdClose, MdGroups, MdPerson, MdSchedule } from "react-icons/md";
 import {
-  DAY_NAMES,
-  DAY_SHORT,
   EMPTY_PLAN,
   LENGTHS,
   breakRanges,
   cellsOf,
+  dayName,
   dayOf,
   describeCells,
   examplePlan,
@@ -25,9 +25,13 @@ import {
   slotOf,
   toRanges,
   upgradePlan,
+  uses24h,
+  type ExportText,
   type Group,
+  type Item,
   type Lessons,
   type Plan,
+  type Reason,
   type Result,
   type Slot,
   type Student,
@@ -58,18 +62,22 @@ const BREAK_LOOK = {
   backgroundImage: "repeating-linear-gradient(135deg, rgba(217,119,6,0.4) 0 3px, transparent 3px 7px)",
 };
 
-const lengthLabel = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`);
+// "45 min", "1 h", "1 h 15 min", in the page's language.
+type Translate = (key: string, values?: Record<string, string | number>) => string;
+const lengthLabel = (t: Translate, m: number) =>
+  m < 60 ? t("length.minutes", { m }) : m % 60 ? t("length.hoursMinutes", { h: Math.floor(m / 60), m: m % 60 }) : t("length.hours", { h: m / 60 });
 
 type Ranges = { start: number; end: number }[];
 
-const LESSON_CHOICES: { value: Lessons; label: string; on: string }[] = [
-  { value: "private", label: "Private", on: "bg-brand text-white" },
-  { value: "class", label: "Class", on: "bg-violet-600 text-white" },
-  { value: "both", label: "Both", on: "bg-gradient-to-r from-brand to-violet-600 text-white" },
+const LESSON_CHOICES: { value: Lessons; on: string }[] = [
+  { value: "private", on: "bg-brand text-white" },
+  { value: "class", on: "bg-violet-600 text-white" },
+  { value: "both", on: "bg-gradient-to-r from-brand to-violet-600 text-white" },
 ];
 
 // Private / Class / Both, as three small buttons.
 function LessonsSwitch({ value, label, onChange }: { value: Lessons; label: string; onChange: (v: Lessons) => void }) {
+  const t = useTranslations("Planner");
   return (
     <div role="group" aria-label={label} className="inline-flex rounded-md border border-slate-200 bg-slate-50 p-0.5">
       {LESSON_CHOICES.map((c) => (
@@ -80,7 +88,7 @@ function LessonsSwitch({ value, label, onChange }: { value: Lessons; label: stri
           onClick={() => onChange(c.value)}
           className={`rounded px-2 py-1 text-[12px] font-semibold transition-colors ${value === c.value ? c.on : "text-slate-500 hover:text-ink"}`}
         >
-          {c.label}
+          {t(`lessons.${c.value}`)}
         </button>
       ))}
     </div>
@@ -133,7 +141,10 @@ function StepHeading({
 // The finished week as a calendar.
 
 function ResultWeek({ plan, result }: { plan: Plan; result: Result }) {
-  const names = new Map(plan.students.map((s) => [s.id, s.name || "Unnamed student"]));
+  const t = useTranslations("Planner");
+  const locale = useLocale();
+  const names = new Map(plan.students.map((s) => [s.id, s.name || t("unnamedStudent")]));
+  const itemName = (item: Item) => item.name || t(item.kind === "class" ? "untitledClass" : "unnamedStudent");
   const teachingAll = Array.from(cellsOf(plan.teaching));
   const open = openCells(plan);
   const breakRuns = breakRanges(plan);
@@ -174,7 +185,7 @@ function ResultWeek({ plan, result }: { plan: Plan; result: Result }) {
           <div />
           {shown.map((d) => (
             <div key={d} className="pb-2 text-center text-sm font-semibold text-ink">
-              {DAY_SHORT[d]}
+              {dayName(d, locale, "short")}
             </div>
           ))}
           <div className="relative" style={{ height }}>
@@ -209,9 +220,9 @@ function ResultWeek({ plan, result }: { plan: Plan; result: Result }) {
                     key={`b${b.start}`}
                     className="absolute inset-x-0 overflow-hidden px-2 text-[11px] font-semibold leading-4 text-amber-900"
                     style={{ top: y(b.start), height: y(b.end) - y(b.start), ...BREAK_LOOK }}
-                    title={`Break, ${formatRange(b.start, b.end, plan.clock24)}`}
+                    title={t("result.breakTitle", { time: formatRange(b.start, b.end, plan.clock24) })}
                   >
-                    <span className="rounded bg-amber-50/90 px-1">Break</span>
+                    <span className="rounded bg-amber-50/90 px-1">{t("break")}</span>
                   </div>
                 ))}
               {result.placements
@@ -220,6 +231,7 @@ function ResultWeek({ plan, result }: { plan: Plan; result: Result }) {
                   const rows = p.end - p.start;
                   const isClass = p.item.kind === "class";
                   const who = p.present.map((id) => names.get(id)).join(", ");
+                  const name = itemName(p.item);
                   return (
                     <div
                       key={p.item.key}
@@ -227,11 +239,11 @@ function ResultWeek({ plan, result }: { plan: Plan; result: Result }) {
                         isClass ? "bg-gradient-to-br from-violet-600 to-indigo-700" : "bg-gradient-to-br from-brand to-indigo-600"
                       }`}
                       style={{ top: y(p.start) + 1, height: y(p.end) - y(p.start) - 2 }}
-                      title={`${p.item.name}, ${formatRange(p.start, p.end, plan.clock24)}${isClass ? `: ${who}` : ""}`}
+                      title={`${name}, ${formatRange(p.start, p.end, plan.clock24)}${isClass ? `: ${who}` : ""}`}
                     >
                       <p className="flex items-center gap-1 text-xs font-semibold leading-tight">
                         {isClass && <MdGroups className="h-3.5 w-3.5 shrink-0" aria-hidden />}
-                        <span className="truncate">{p.item.name}</span>
+                        <span className="truncate">{name}</span>
                       </p>
                       {rows >= 3 && <p className="truncate text-[11px] leading-tight text-white/80">{formatRange(p.start, p.end, plan.clock24)}</p>}
                       {isClass && rows >= 4 && <p className="mt-0.5 line-clamp-2 text-[11px] leading-tight text-white/90">{who}</p>}
@@ -247,7 +259,10 @@ function ResultWeek({ plan, result }: { plan: Plan; result: Result }) {
 }
 
 export default function SchedulePlanner() {
-  const [plan, setPlan] = useState<Plan>(EMPTY_PLAN);
+  const t = useTranslations("Planner");
+  const locale = useLocale();
+  // A new plan starts on the clock of the page's language: AM/PM in English, 24 hours elsewhere.
+  const [plan, setPlan] = useState<Plan>(() => ({ ...EMPTY_PLAN, clock24: uses24h(locale) }));
   const [result, setResult] = useState<{ r: Result; for: string } | null>(null);
   const [working, setWorking] = useState(false);
   const [status, setStatus] = useState("");
@@ -287,6 +302,20 @@ export default function SchedulePlanner() {
     });
 
   const clock24 = plan.clock24;
+  const example = clock24 ? "13-15, 17-19" : "1-3pm, 5-7pm";
+  const day = (d: number) => dayName(d, locale);
+  const dayInSentence = (d: number) => dayName(d, locale, "long", true);
+  const dayShort = (d: number) => dayName(d, locale, "short");
+  const list = (xs: string[]) => new Intl.ListFormat(locale, { type: "conjunction" }).format(xs);
+  const studentName = (n: string) => n || t("unnamedStudent");
+  const className = (n: string) => n || t("untitledClass");
+  const itemName = (item: Item) => (item.kind === "class" ? className(item.name) : studentName(item.name));
+  const length = (m: number) => lengthLabel(t, m);
+  // Why a lesson didn't fit, and which lessons took its times.
+  const reasonText = (item: Item, reason: Reason) => {
+    const why = t(`reasons.${reason.code}`, { kind: item.kind, length: item.length });
+    return reason.blockers.length ? `${why} ${t("reasons.blockers", { names: list(reason.blockers.map(itemName)) })}` : why;
+  };
   const open = useMemo(() => openCells(plan), [plan]);
   const students = plan.students;
   const availOf = useMemo(() => new Map(students.map((s) => [s.id, cellsOf(s.avail)])), [students]);
@@ -386,7 +415,7 @@ export default function SchedulePlanner() {
     const added = addNamed(bulkNames, bulkLessons, bulkLength, bulkClass);
     setBulkText("");
     setBulkOpen(false);
-    setStudentsNote(`Added ${added.length} ${added.length === 1 ? "student" : "students"}. Type each one's free times into their row.`);
+    setStudentsNote(t("students.added", { count: added.length }));
   };
   const removeStudent = (id: string) =>
     update((p) => ({
@@ -441,31 +470,47 @@ export default function SchedulePlanner() {
     }
   };
 
-  const flash = (msg: string) => {
+  const [copied, setCopied] = useState(false);
+  const flash = (msg: string, ok = false) => {
     setStatus(msg);
-    window.setTimeout(() => setStatus(""), 2500);
+    setCopied(ok);
+    window.setTimeout(() => {
+      setStatus("");
+      setCopied(false);
+    }, 2500);
   };
   const copy = async () => {
     if (!result) return;
     track("planner-copy");
     try {
-      await navigator.clipboard.writeText(resultToText(plan, result.r));
-      flash("Copied. Paste it into a document, an email or your notes.");
+      const text: ExportText = {
+        title: t("export.title"),
+        notScheduled: t("export.notScheduled"),
+        madeWith: t("export.madeWith", { url: `https://musios.io${locale === "en" ? "" : `/${locale}`}/lesson-schedule-planner` }),
+        breakLabel: t("break"),
+        classLine: (name, present, absent) =>
+          t("export.classLine", { name, present: present.join(", "), absent: absent.join(", "), hasAbsent: absent.length ? "yes" : "no" }),
+        itemName,
+        studentName,
+        reason: reasonText,
+      };
+      await navigator.clipboard.writeText(resultToText(plan, result.r, text, locale));
+      flash(t("result.copied"), true);
     } catch {
-      flash("Your browser blocked copying. Use Print instead.");
+      flash(t("result.copyBlocked"));
     }
   };
 
   const hasData = plan.teaching.length > 0 || students.length > 0 || plan.groups.length > 0;
   const loadExample = () => {
-    if (hasData && !window.confirm("Replace your plan with the example studio?")) return;
-    update(() => examplePlan());
+    if (hasData && !window.confirm(t("tools.confirmExample"))) return;
+    update(() => ({ ...examplePlan({ beginners: t("example.beginners"), band: t("example.band") }), clock24 }));
     track("planner-example");
     setResult(null);
     setVersion((v) => v + 1);
   };
   const startOver = () => {
-    if (!window.confirm("Clear your teaching hours, students and classes?")) return;
+    if (!window.confirm(t("tools.confirmStartOver"))) return;
     update(() => ({ ...EMPTY_PLAN, clock24 }));
     setResult(null);
     setVersion((v) => v + 1);
@@ -476,30 +521,30 @@ export default function SchedulePlanner() {
 
   // Who didn't get a time they're free: lessons that couldn't be placed, and
   // class members who can't make the time their class got.
-  const names = new Map(students.map((s) => [s.id, s.name || "Unnamed student"]));
+  const names = new Map(students.map((s) => [s.id, studentName(s.name)]));
   const misses = result
     ? [
         ...result.r.unplaced.map((u) => ({
           key: u.item.key,
-          who: u.item.name,
-          what: u.item.kind === "class" ? "Class not scheduled" : `No ${lengthLabel(u.item.length)} lesson`,
-          why: u.reason,
-          free: u.item.kind === "private" ? describeCells(Array.from(availOf.get(u.item.studentIds[0]) ?? []), clock24) : "",
+          who: itemName(u.item),
+          what: u.item.kind === "class" ? t("misses.classNotScheduled") : t("misses.noLesson", { length: length(u.item.length) }),
+          why: reasonText(u.item, u.reason),
+          free: u.item.kind === "private" ? describeCells(Array.from(availOf.get(u.item.studentIds[0]) ?? []), clock24, locale) : "",
         })),
         ...result.r.placements.flatMap((p) =>
           p.absent.map((id) => ({
             key: `${p.item.key}-${id}`,
-            who: names.get(id) ?? "Unnamed student",
-            what: `Can't make ${p.item.name}`,
-            why: `The class meets ${DAY_NAMES[p.day]} ${formatRange(p.start, p.end, clock24)}, the time most of its students can make.`,
-            free: describeCells(Array.from(availOf.get(id) ?? []), clock24),
+            who: names.get(id) ?? t("unnamedStudent"),
+            what: t("misses.cantMake", { name: itemName(p.item) }),
+            why: t("misses.classMeets", { day: dayInSentence(p.day), time: formatRange(p.start, p.end, clock24) }),
+            free: describeCells(Array.from(availOf.get(id) ?? []), clock24, locale),
           }))
         ),
         ...noClass.map((st) => ({
           key: `noclass-${st.id}`,
-          who: st.name || "Unnamed student",
-          what: "Not in a class",
-          why: `They're set to ${st.lessons === "both" ? "Both" : "Class"}, but no class has them yet. Choose one in the table's class column.`,
+          who: studentName(st.name),
+          what: t("misses.notInClass"),
+          why: t("misses.noClassWhy", { choice: t(`lessons.${st.lessons}`) }),
           free: "",
         })),
       ]
@@ -511,26 +556,25 @@ export default function SchedulePlanner() {
       <div className="mb-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 print:hidden">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <button type="button" onClick={loadExample} className="font-semibold text-brand underline-offset-4 hover:underline">
-            Try an example studio
+            {t("tools.example")}
           </button>
           {hasData && (
             <button type="button" onClick={startOver} className="font-medium text-slate-500 underline-offset-4 hover:text-red-600 hover:underline">
-              Start over
+              {t("tools.startOver")}
             </button>
           )}
         </div>
         <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-600">
           <input type="checkbox" className="h-4 w-4 accent-brand" checked={clock24} onChange={(e) => update((p) => ({ ...p, clock24: e.target.checked }))} />
-          24-hour clock
+          {t("tools.clock24")}
         </label>
       </div>
 
       <div key={version} className="space-y-14 print:hidden">
         {/* 1. Teaching hours */}
         <section aria-labelledby="hours-title">
-          <StepHeading n={1} icon={MdSchedule} id="hours-title" title="Your teaching hours">
-            Click a day and drag across its time bar to add the times you can teach. Drag again to add another time on the
-            same day. Breaks are time inside them that stays free.
+          <StepHeading n={1} icon={MdSchedule} id="hours-title" title={t("hours.title")}>
+            {t("hours.lead")}
           </StepHeading>
           <div className={`${tableWrap} mt-5`}>
             {/* Each day keeps about 7.5rem, so a time never gets cut off; the table scrolls instead. */}
@@ -538,12 +582,12 @@ export default function SchedulePlanner() {
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">
                   <th scope="col" className={`${headCell} sticky left-0 z-10 w-32 bg-slate-50 pl-4 sm:w-36`}>
-                    <span className="sr-only">Row</span>
+                    <span className="sr-only">{t("hours.row")}</span>
                   </th>
-                  {DAY_SHORT.map((d, i) => (
+                  {[0, 1, 2, 3, 4, 5, 6].map((d) => (
                     <th key={d} scope="col" className={headCell}>
-                      <abbr title={DAY_NAMES[i]} className="no-underline">
-                        {d}
+                      <abbr title={day(d)} className="no-underline">
+                        {dayShort(d)}
                       </abbr>
                     </th>
                   ))}
@@ -552,8 +596,8 @@ export default function SchedulePlanner() {
               <tbody className="divide-y divide-slate-100">
                 {(
                   [
-                    ["teaching", "Teaching hours"],
-                    ["breaks", "Breaks"],
+                    ["teaching", t("hours.teaching")],
+                    ["breaks", t("hours.breaks")],
                   ] as const
                 ).map(([key, title], row) => (
                   <tr key={key}>
@@ -567,21 +611,21 @@ export default function SchedulePlanner() {
                         {title}
                       </span>
                     </th>
-                    {DAY_NAMES.map((dayName, day) => (
-                      <td key={day} className="px-1 py-1.5">
+                    {[0, 1, 2, 3, 4, 5, 6].map((d) => (
+                      <td key={d} className="px-1 py-1.5">
                         <DayTimes
-                          cell={`t:${row}:${day}`}
-                          label={`${title}, ${dayName}`}
-                          title={`${title} · ${dayName}`}
-                          day={day}
-                          ranges={rangesOn(plan[key], day)}
+                          cell={`t:${row}:${d}`}
+                          label={t("cellLabel", { row: title, day: day(d) })}
+                          title={t("pickerTitle", { row: title, day: day(d) })}
+                          day={d}
+                          ranges={rangesOn(plan[key], d)}
                           clock24={clock24}
                           tone={key === "breaks" ? "break" : "teaching"}
                           bounds={key === "breaks" ? teachBounds : { start: 6 * 4, end: 22 * 4 }}
-                          backdrop={key === "breaks" ? rangesOn(plan.teaching, day) : []}
+                          backdrop={key === "breaks" ? rangesOn(plan.teaching, d) : []}
                           copyDays={[0, 1, 2, 3, 4, 5, 6]}
-                          onChange={(r) => update((p) => ({ ...p, [key]: withDay(p[key], day, r) }))}
-                          onCopy={(d, r) => update((p) => ({ ...p, [key]: withDay(p[key], d, r) }))}
+                          onChange={(r) => update((p) => ({ ...p, [key]: withDay(p[key], d, r) }))}
+                          onCopy={(d2, r) => update((p) => ({ ...p, [key]: withDay(p[key], d2, r) }))}
                         />
                       </td>
                     ))}
@@ -590,7 +634,7 @@ export default function SchedulePlanner() {
               </tbody>
             </table>
           </div>
-          {!plan.teaching.length && <p className="mt-2 text-sm text-amber-700">No teaching hours yet.</p>}
+          {!plan.teaching.length && <p className="mt-2 text-sm text-amber-700">{t("hours.none")}</p>}
         </section>
 
         {/* 2. Students */}
@@ -599,46 +643,45 @@ export default function SchedulePlanner() {
             n={2}
             icon={MdPerson}
             id="students-title"
-            title={`Students${students.length ? ` (${students.length})` : ""}`}
+            title={t("students.title", { count: students.length })}
             action={
               <div className="flex flex-wrap gap-2">
                 <button type="button" onClick={() => setBulkOpen((o) => !o)} className={btnQuiet} aria-expanded={bulkOpen} aria-controls="bulk-add">
-                  Add several at once
+                  {t("students.addSeveral")}
                 </button>
                 <button type="button" onClick={goToNewRow} className={`${btn} bg-brand text-white hover:bg-brand-dark`}>
-                  <MdAdd className="h-5 w-5" aria-hidden /> Add a student
+                  <MdAdd className="h-5 w-5" aria-hidden /> {t("students.add")}
                 </button>
               </div>
             }
           >
-            Add every time each student could come, not just their favorite. More options means more students fit.
-            {plan.teaching.length > 0 && " There's a column for each day you teach."}
+            {t("students.lead", { teaching: plan.teaching.length > 0 ? "yes" : "no" })}
           </StepHeading>
 
           {bulkOpen && (
             <form id="bulk-add" onSubmit={addSeveral} className="mt-5 rounded-2xl border border-brand/20 bg-brand-soft/60 p-4 sm:p-5">
               <label htmlFor="bulk-names" className="font-semibold text-ink">
-                Student names, one per line
+                {t("bulk.label")}
               </label>
-              <p className="mt-0.5 text-sm text-slate-600">Paste them from a spreadsheet or a list. Then type each student&apos;s free times into their row.</p>
+              <p className="mt-0.5 text-sm text-slate-600">{t("bulk.hint")}</p>
               <textarea
                 id="bulk-names"
                 rows={6}
                 autoFocus
                 value={bulkText}
                 onChange={(e) => setBulkText(e.target.value)}
-                placeholder={"Emma Carter\nLiam Jones\nOlivia Brown"}
+                placeholder={t("bulk.placeholder")}
                 className="mt-3 w-full max-w-xl rounded-lg border border-slate-300 bg-white px-3 py-2 text-[15px] text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
               />
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <LessonsSwitch value={bulkLessons} label="Lessons for these students" onChange={setBulkLessons} />
+                <LessonsSwitch value={bulkLessons} label={t("bulk.lessons")} onChange={setBulkLessons} />
                 {bulkLessons !== "class" && (
                   <label className="flex items-center gap-2 text-sm text-slate-700">
-                    Private lesson
+                    {t("bulk.privateLesson")}
                     <select className={fieldCls} value={bulkLength} onChange={(e) => setBulkLength(Number(e.target.value))}>
                       {LENGTHS.map((m) => (
                         <option key={m} value={m}>
-                          {lengthLabel(m)}
+                          {length(m)}
                         </option>
                       ))}
                     </select>
@@ -646,22 +689,22 @@ export default function SchedulePlanner() {
                 )}
                 {bulkLessons !== "private" && plan.groups.length > 0 && (
                   <label className="flex items-center gap-2 text-sm text-slate-700">
-                    Class
+                    {t("bulk.class")}
                     <select className={fieldCls} value={bulkClass} onChange={(e) => setBulkClass(e.target.value)}>
-                      <option value="">Choose later</option>
+                      <option value="">{t("bulk.chooseLater")}</option>
                       {plan.groups.map((g) => (
                         <option key={g.id} value={g.id}>
-                          {g.name || "Untitled class"}
+                          {className(g.name)}
                         </option>
                       ))}
                     </select>
                   </label>
                 )}
                 <button type="submit" disabled={!bulkNames.length} className={`${btn} bg-brand py-2 text-white hover:bg-brand-dark`}>
-                  {bulkNames.length ? `Add ${bulkNames.length} ${bulkNames.length === 1 ? "student" : "students"}` : "Add students"}
+                  {t("bulk.submit", { count: bulkNames.length })}
                 </button>
                 <button type="button" onClick={() => setBulkOpen(false)} className="text-sm font-medium text-slate-500 hover:text-ink">
-                  Cancel
+                  {t("bulk.cancel")}
                 </button>
               </div>
             </form>
@@ -675,12 +718,12 @@ export default function SchedulePlanner() {
           {students.length > 6 && (
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <label htmlFor="find-student" className="sr-only">
-                Find a student
+                {t("find.label")}
               </label>
               <input
                 id="find-student"
                 type="search"
-                placeholder="Find a student"
+                placeholder={t("find.label")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 className="w-full max-w-xs rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
@@ -694,14 +737,14 @@ export default function SchedulePlanner() {
                     missingOnly ? "border-amber-500 bg-amber-500 text-white" : "border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-500"
                   }`}
                 >
-                  {missingOnly ? "Showing students without free times" : `${missing.length} without free times`}
+                  {missingOnly ? t("find.showingMissing") : t("find.missing", { count: missing.length })}
                 </button>
               )}
               {(query || missingOnly) && (
                 <span className="text-sm text-slate-500">
-                  Showing {visibleStudents.length} of {students.length}.{" "}
+                  {t("find.showing", { shown: visibleStudents.length, total: students.length })}{" "}
                   <button type="button" onClick={clearFilters} className="font-medium text-brand hover:underline">
-                    Show all
+                    {t("find.showAll")}
                   </button>
                 </span>
               )}
@@ -713,29 +756,29 @@ export default function SchedulePlanner() {
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50">
                   <th scope="col" className={`${headCell} sticky left-0 z-10 w-32 bg-slate-50 pl-4 sm:w-40`}>
-                    Student
+                    {t("table.student")}
                   </th>
                   <th scope="col" className={`${headCell} w-[9.5rem]`}>
-                    Lessons
+                    {t("table.lessons")}
                   </th>
                   <th scope="col" className={`${headCell} w-[10.5rem]`}>
-                    Length · class
+                    {t("table.lengthClass")}
                   </th>
                   {tableDays.map((d) => (
                     <th key={d} scope="col" className={headCell}>
-                      <abbr title={DAY_NAMES[d]} className="no-underline">
-                        {DAY_SHORT[d]}
+                      <abbr title={day(d)} className="no-underline">
+                        {dayShort(d)}
                       </abbr>
                     </th>
                   ))}
                   <th scope="col" className="w-10">
-                    <span className="sr-only">Remove</span>
+                    <span className="sr-only">{t("table.remove")}</span>
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {visibleStudents.map((s, row) => {
-                  const label = s.name || "New student";
+                  const label = s.name || t("table.newStudent");
                   const inClasses = plan.groups.filter((g) => g.members.includes(s.id));
                   const none = !s.avail.length;
                   return (
@@ -747,29 +790,29 @@ export default function SchedulePlanner() {
                         }`}
                       >
                         <input
-                          aria-label="Student name"
+                          aria-label={t("table.name")}
                           value={s.name}
-                          placeholder="Name"
+                          placeholder={t("table.namePlaceholder")}
                           onChange={(e) => setStudent(s.id, { name: e.target.value })}
                           className={`${cellInput} border-transparent bg-transparent font-semibold hover:border-slate-200 focus:border-brand focus:bg-white focus:ring-brand/20`}
                         />
-                        {none && <span className="sr-only">No free times yet</span>}
+                        {none && <span className="sr-only">{t("table.noTimes")}</span>}
                       </th>
                       <td className="px-1 py-1.5 align-top">
-                        <LessonsSwitch value={s.lessons} label={`Lessons for ${label}`} onChange={(v) => setLessons(s.id, v)} />
+                        <LessonsSwitch value={s.lessons} label={t("table.lessonsFor", { name: label })} onChange={(v) => setLessons(s.id, v)} />
                       </td>
                       <td className="px-1 py-1.5 align-top">
                         <div className="flex flex-col gap-1">
                           {s.lessons !== "class" && (
                             <select
-                              aria-label={`Private lesson length for ${label}`}
+                              aria-label={t("table.lengthFor", { name: label })}
                               className={`${smallSelect} border-slate-200 bg-white`}
                               value={s.length}
                               onChange={(e) => setStudent(s.id, { length: Number(e.target.value) })}
                             >
                               {LENGTHS.map((m) => (
                                 <option key={m} value={m}>
-                                  {lengthLabel(m)}
+                                  {length(m)}
                                 </option>
                               ))}
                             </select>
@@ -777,24 +820,24 @@ export default function SchedulePlanner() {
                           {s.lessons !== "private" && (
                             <>
                               <select
-                                aria-label={`Class for ${label}`}
+                                aria-label={t("table.classFor", { name: label })}
                                 className={`${smallSelect} ${
                                   inClasses.length ? "border-violet-300 bg-violet-50 font-medium text-violet-900" : "border-amber-400 bg-amber-50 text-amber-900"
                                 }`}
                                 value={inClasses[0]?.id ?? ""}
                                 onChange={(e) => putInClass(s.id, inClasses[0]?.id, e.target.value)}
                               >
-                                {!inClasses.length && <option value="">Choose a class…</option>}
+                                {!inClasses.length && <option value="">{t("table.chooseClass")}</option>}
                                 {plan.groups.map((g) => (
                                   <option key={g.id} value={g.id}>
-                                    {g.name || "Untitled class"}
+                                    {className(g.name)}
                                   </option>
                                 ))}
-                                <option value="new">New class…</option>
+                                <option value="new">{t("table.newClass")}</option>
                               </select>
                               {inClasses.length > 1 && (
                                 <span className="px-1 text-[11px] text-violet-800">
-                                  Also in {inClasses.slice(1).map((g) => g.name || "Untitled class").join(", ")}
+                                  {t("table.alsoIn", { names: list(inClasses.slice(1).map((g) => className(g.name))) })}
                                 </span>
                               )}
                             </>
@@ -805,15 +848,15 @@ export default function SchedulePlanner() {
                         <td key={d} className="px-1 py-1 align-top">
                           <DayTimes
                             cell={`s:${row}:${col}`}
-                            label={`${label}, free on ${DAY_NAMES[d]}`}
-                            title={`${s.name || "New student"} · ${DAY_NAMES[d]}`}
+                            label={t("table.freeOn", { name: label, day: dayInSentence(d) })}
+                            title={t("pickerTitle", { row: label, day: day(d) })}
                             day={d}
                             ranges={rangesOn(s.avail, d)}
                             clock24={clock24}
                             tone="student"
                             bounds={teachBounds}
                             backdrop={openOn(d)}
-                            fill={{ label: "Whenever I teach", ranges: openOn(d) }}
+                            fill={{ label: t("table.whenever"), ranges: openOn(d) }}
                             copyDays={tableDays}
                             onChange={(r) => setStudentDay(s.id, d, r)}
                             onCopy={(d2, r) => setStudentDay(s.id, d2, r)}
@@ -825,7 +868,7 @@ export default function SchedulePlanner() {
                           type="button"
                           onClick={() => removeStudent(s.id)}
                           className="grid h-8 w-8 place-items-center rounded-lg text-slate-300 hover:bg-slate-100 hover:text-red-600 group-hover/row:text-slate-400"
-                          aria-label={`Remove ${label}`}
+                          aria-label={t("table.removeStudent", { name: label })}
                         >
                           <MdClose className="h-4 w-4" aria-hidden />
                         </button>
@@ -837,8 +880,8 @@ export default function SchedulePlanner() {
                   <th scope="row" className="sticky left-0 z-10 bg-slate-50 py-1.5 pl-4 pr-1 text-left font-normal">
                     <input
                       ref={newNameRef}
-                      aria-label="New student name"
-                      placeholder="New student"
+                      aria-label={t("table.newName")}
+                      placeholder={t("table.newStudent")}
                       value={newName}
                       onChange={(e) => setNewName(e.target.value)}
                       onKeyDown={(e) => {
@@ -852,17 +895,16 @@ export default function SchedulePlanner() {
                     />
                   </th>
                   <td colSpan={tableDays.length + 3} className="px-2 py-1.5 text-xs text-slate-500">
-                    Type a name and press Enter, then the next name.
+                    {t("table.newHint")}
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-          {(query || missingOnly) && !visibleStudents.length && <p className="mt-3 text-sm text-slate-500">No students match.</p>}
+          {(query || missingOnly) && !visibleStudents.length && <p className="mt-3 text-sm text-slate-500">{t("find.none")}</p>}
           <p className="mt-2 text-xs text-slate-500">
-            <span className="sm:hidden">Scroll the table sideways to see every day. </span>
-            Click a day to pick times, or move with the arrow keys and just start typing, like 1-3pm, 5-7pm. Enter saves and
-            goes down, Tab goes to the next day.
+            <span className="sm:hidden">{t("table.scroll")} </span>
+            {t("table.keys", { example })}
           </p>
         </section>
 
@@ -872,27 +914,26 @@ export default function SchedulePlanner() {
             n={3}
             icon={MdGroups}
             id="classes-title"
-            title={`Classes${plan.groups.length ? ` (${plan.groups.length})` : ""}`}
+            title={t("classes.title", { count: plan.groups.length })}
             action={
               <button type="button" onClick={addGroup} className={btnQuiet}>
-                <MdAdd className="h-5 w-5" aria-hidden /> Add a class
+                <MdAdd className="h-5 w-5" aria-hidden /> {t("classes.add")}
               </button>
             }
           >
-            Optional. Group students who learn together, and the class gets the time most of them can make. Set a student to
-            Class or Both in the table and choose their class there, or add them here.
+            {t("classes.lead", { class: t("lessons.class"), both: t("lessons.both") })}
           </StepHeading>
           {plan.groups.length > 0 && (
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {plan.groups.map((g) => {
                 const common = commonTime(g);
                 return (
-                  <article key={g.id} className={`${card} border-violet-200`} aria-label={g.name || "New class"}>
+                  <article key={g.id} className={`${card} border-violet-200`} aria-label={g.name || t("classes.new")}>
                     <div className="flex items-start gap-2">
                       <input
                         className={nameCls}
-                        placeholder="Class name"
-                        aria-label="Class name"
+                        placeholder={t("classes.name")}
+                        aria-label={t("classes.name")}
                         value={g.name}
                         autoFocus={focusId === g.id}
                         onChange={(e) => setGroup(g.id, { name: e.target.value })}
@@ -901,33 +942,33 @@ export default function SchedulePlanner() {
                         type="button"
                         onClick={() => update((p) => ({ ...p, groups: p.groups.filter((x) => x.id !== g.id) }))}
                         className={removeBtn}
-                        aria-label={`Remove ${g.name || "class"}`}
+                        aria-label={t("classes.remove", { name: g.name, named: g.name ? "yes" : "no" })}
                       >
                         <MdClose className="h-5 w-5" aria-hidden />
                       </button>
                     </div>
                     <label className="mt-2 flex items-center gap-2 px-2 text-sm text-slate-600">
-                      Length
+                      {t("classes.length")}
                       <select className={fieldCls} value={g.length} onChange={(e) => setGroup(g.id, { length: Number(e.target.value) })}>
                         {LENGTHS.map((m) => (
                           <option key={m} value={m}>
-                            {lengthLabel(m)}
+                            {length(m)}
                           </option>
                         ))}
                       </select>
                     </label>
                     <fieldset className="mt-4 border-t border-slate-100 px-2 pt-3">
-                      <legend className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Students in this class</legend>
+                      <legend className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">{t("classes.members")}</legend>
                       {g.members.length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-1.5">
                           {g.members.map((id) => (
                             <span key={id} className="inline-flex items-center gap-1 rounded-full bg-violet-600 py-0.5 pl-2.5 pr-1 text-sm font-medium text-white">
-                              {names.get(id) ?? "Unnamed student"}
+                              {names.get(id) ?? t("unnamedStudent")}
                               <button
                                 type="button"
                                 onClick={() => setGroup(g.id, { members: g.members.filter((m) => m !== id) })}
                                 className="grid h-5 w-5 place-items-center rounded-full hover:bg-white/20"
-                                aria-label={`Take ${names.get(id) ?? "this student"} out of ${g.name || "this class"}`}
+                                aria-label={t("classes.takeOut", { student: names.get(id) ?? t("unnamedStudent"), class: className(g.name) })}
                               >
                                 <MdClose className="h-3.5 w-3.5" aria-hidden />
                               </button>
@@ -937,31 +978,31 @@ export default function SchedulePlanner() {
                       )}
                       {students.some((s) => !g.members.includes(s.id)) ? (
                         <select
-                          aria-label={`Add a student to ${g.name || "this class"}`}
+                          aria-label={t("classes.addTo", { class: className(g.name) })}
                           className={`${fieldCls} mt-2 w-full max-w-xs`}
                           value=""
                           onChange={(e) => e.target.value && addToClass(g.id, e.target.value)}
                         >
-                          <option value="">Add a student…</option>
+                          <option value="">{t("classes.addStudent")}</option>
                           {students
                             .filter((s) => !g.members.includes(s.id))
                             .slice()
-                            .sort((x, y) => (x.name || "~").localeCompare(y.name || "~"))
+                            .sort((x, y) => (x.name || "~").localeCompare(y.name || "~", locale))
                             .map((s) => (
                               <option key={s.id} value={s.id}>
-                                {s.name || "Unnamed student"}
+                                {studentName(s.name)}
                               </option>
                             ))}
                         </select>
                       ) : (
-                        !students.length && <p className="mt-2 text-sm text-slate-500">Add students first, then pick who&apos;s in the class.</p>
+                        !students.length && <p className="mt-2 text-sm text-slate-500">{t("classes.addFirst")}</p>
                       )}
                     </fieldset>
                     {common && (
                       <p className={`mt-3 px-2 text-sm ${common.length ? "text-slate-600" : "text-amber-700"}`}>
                         {common.length
-                          ? `Everyone's free: ${describeCells(common, clock24)}`
-                          : "There's no time when everyone in this class is free during your teaching hours. The planner will pick the time most of them can make."}
+                          ? t("classes.everyoneFree", { times: describeCells(common, clock24, locale) })
+                          : t("classes.noCommon")}
                       </p>
                     )}
                   </article>
@@ -976,21 +1017,21 @@ export default function SchedulePlanner() {
       <div className="mt-12 flex flex-col items-start gap-4 rounded-2xl bg-ink p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6 print:hidden">
         <div>
           <p className="text-lg font-bold">
-            {lessonCount ? `${lessonCount} ${lessonCount === 1 ? "lesson" : "lessons"} to fit into your week` : "Add students or classes to plan"}
+            {lessonCount ? t("make.count", { count: lessonCount }) : t("make.empty")}
           </p>
           <p className="mt-1 text-sm text-indigo-100/80">
             {!open.size
-              ? "Add your teaching hours first."
+              ? t("make.noHours")
               : noClass.length
-                ? `${noClass.length} ${noClass.length === 1 ? "student is" : "students are"} set to Class or Both but not in a class yet: ${noClass.map((s) => s.name || "Unnamed student").join(", ")}.`
+                ? t("make.noClass", { count: noClass.length, names: list(noClass.map((s) => studentName(s.name))), class: t("lessons.class"), both: t("lessons.both") })
               : noTimes.length
-                ? `${noTimes.length} ${noTimes.length === 1 ? "student has" : "students have"} no free times yet: ${noTimes.map((s) => s.name || "Unnamed student").join(", ")}.`
-                : "Each lesson and class gets one weekly time. The planner fits in as many students as possible, then keeps your days free of gaps."}
+                ? t("make.noTimes", { count: noTimes.length, names: list(noTimes.map((s) => studentName(s.name))) })
+                : t("make.ready")}
           </p>
         </div>
         <button type="button" onClick={make} disabled={working || !open.size || !lessonCount} className={`${btn} shrink-0 bg-white px-5 py-3 text-base text-brand hover:bg-indigo-50`}>
           <MdAutoAwesome className="h-5 w-5" aria-hidden />
-          {working ? "Working it out…" : result ? "Make the schedule again" : "Make the schedule"}
+          {working ? t("make.working") : result ? t("make.again") : t("make.button")}
         </button>
       </div>
 
@@ -999,33 +1040,33 @@ export default function SchedulePlanner() {
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_30px_60px_-40px_rgba(0,30,128,0.35)] sm:p-8 print:border-0 print:p-0 print:shadow-none">
             {stale && (
               <p className="mb-5 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900 print:hidden">
-                You&apos;ve changed the plan since this schedule was made. Make it again to include the changes.
+                {t("result.stale")}
               </p>
             )}
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">Your weekly schedule</h3>
+                <h3 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{t("result.title")}</h3>
+                {/* It counts places, not people: a student who takes private
+                    lessons and a class has two, so "students" would add up wrong. */}
                 <p className="mt-2 text-lg text-ink">
-                  <strong className="tabular-nums">
-                    {result.r.got} of {result.r.wanted}
-                  </strong>{" "}
-                  {/* One string: the compiler dropped the space when this was JSX text after the expression. */}
-                  {/* It counts places, not people: a student who takes private
-                      lessons and a class has two, so "students" would add up wrong. */}
-                  {`${result.r.wanted === 1 ? "lesson is" : "lessons are"} at a time the student is free.`}
+                  {t.rich("result.score", {
+                    got: result.r.got,
+                    wanted: result.r.wanted,
+                    b: (chunks) => <strong className="tabular-nums">{chunks}</strong>,
+                  })}
                 </p>
                 <p className="mt-1 max-w-2xl text-[15px] text-slate-600 [text-wrap:pretty]">
-                  {twoEach > 0 && "A student who takes private lessons and a class counts once for each. "}
+                  {twoEach > 0 && `${t("result.twoEach")} `}
                   {result.r.got === result.r.wanted
-                    ? "Everyone fits, and your days have as few gaps as possible."
+                    ? t("result.everyone")
                     : result.r.proven
-                      ? "That's the most possible with these times: no other schedule fits more. To fit everyone, ask the students below for more times, or add teaching hours."
-                      : "That's the best schedule found in the time available. With this many overlapping times, there may be one that fits more."}
+                      ? t("result.proven")
+                      : t("result.notProven")}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 print:hidden">
                 <button type="button" onClick={copy} className={`${btn} bg-brand text-white hover:bg-brand-dark`}>
-                  {status.startsWith("Copied") ? <FaCheck aria-hidden /> : <FaRegCopy aria-hidden />} Copy schedule
+                  {copied ? <FaCheck aria-hidden /> : <FaRegCopy aria-hidden />} {t("result.copy")}
                 </button>
                 <button
                   type="button"
@@ -1035,7 +1076,7 @@ export default function SchedulePlanner() {
                   }}
                   className={btnQuiet}
                 >
-                  <FaPrint aria-hidden /> Print or save as PDF
+                  <FaPrint aria-hidden /> {t("result.print")}
                 </button>
               </div>
             </div>
@@ -1047,21 +1088,21 @@ export default function SchedulePlanner() {
 
             {result.r.placements.length > 0 && (
               <div className="mt-8">
-                <p className="mb-2 text-sm text-slate-500 sm:hidden print:hidden">Scroll sideways to see the whole week.</p>
+                <p className="mb-2 text-sm text-slate-500 sm:hidden print:hidden">{t("result.scroll")}</p>
                 <ResultWeek plan={plan} result={result.r} />
                 <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-slate-600">
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-sm bg-gradient-to-br from-brand to-indigo-600" /> Private lesson
+                    <span className="h-3 w-3 rounded-sm bg-gradient-to-br from-brand to-indigo-600" /> {t("result.legend.private")}
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-sm bg-gradient-to-br from-violet-600 to-indigo-700" /> Class
+                    <span className="h-3 w-3 rounded-sm bg-gradient-to-br from-violet-600 to-indigo-700" /> {t("result.legend.class")}
                   </span>
                   <span className="inline-flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-sm border border-slate-200 bg-white" /> Free teaching time
+                    <span className="h-3 w-3 rounded-sm border border-slate-200 bg-white" /> {t("result.legend.free")}
                   </span>
                   {plan.breaks.length > 0 && (
                     <span className="inline-flex items-center gap-2">
-                      <span className="h-3 w-3 rounded-sm" style={BREAK_LOOK} /> Break
+                      <span className="h-3 w-3 rounded-sm" style={BREAK_LOOK} /> {t("break")}
                     </span>
                   )}
                 </p>
@@ -1069,7 +1110,7 @@ export default function SchedulePlanner() {
             )}
 
             <div className="mt-8 break-inside-avoid">
-              <h4 className="text-lg font-bold text-ink">{misses.length ? `Didn't fit (${misses.length})` : "Didn't fit"}</h4>
+              <h4 className="text-lg font-bold text-ink">{t("result.missesTitle", { count: misses.length })}</h4>
               {misses.length ? (
                 <ul className="mt-3 grid gap-3 md:grid-cols-2">
                   {misses.map((m) => (
@@ -1077,20 +1118,18 @@ export default function SchedulePlanner() {
                       <p className="font-bold text-amber-950">{m.who}</p>
                       <p className="text-sm font-semibold text-amber-800">{m.what}</p>
                       <p className="mt-1.5 text-sm text-amber-950">{m.why}</p>
-                      {m.free && <p className="mt-1.5 text-sm text-amber-900/80">Free: {m.free}</p>}
+                      {m.free && <p className="mt-1.5 text-sm text-amber-900/80">{t("result.free", { times: m.free })}</p>}
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-2 text-[15px] text-slate-600">Nobody. Everyone has a lesson at a time they said works.</p>
+                <p className="mt-2 text-[15px] text-slate-600">{t("result.nobody")}</p>
               )}
             </div>
 
             <div className="mt-10">
-              <SignupNudge title="Want this week to run itself?" from="planner-result">
-                In MusiOS, these lessons sync to your phone&apos;s calendar and appear in each student&apos;s own app.
-                Students can ask for a make-up or a new time in your free slots, within your rules, and nothing is booked
-                until you approve it.
+              <SignupNudge title={t("nudge.title")} from="planner-result">
+                {t("nudge.body")}
               </SignupNudge>
             </div>
           </div>

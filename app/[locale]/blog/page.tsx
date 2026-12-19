@@ -3,6 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { formatDate, getPosts } from "@/lib/blog";
+import { englishOnly } from "@/lib/englishOnly";
 
 const hasPosts = getPosts().length > 0;
 
@@ -18,7 +19,8 @@ export const metadata: Metadata = {
   robots: hasPosts ? undefined : { index: false, follow: true },
 };
 
-export default function BlogIndex() {
+export default async function BlogIndex({ params }: { params: Promise<{ locale: string }> }) {
+  englishOnly((await params).locale);
   const posts = getPosts();
   const [latest, ...rest] = posts;
 

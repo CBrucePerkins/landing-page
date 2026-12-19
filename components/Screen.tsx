@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import Image from "next/image";
+import { useLocale } from "next-intl";
 
 // One screenshot or screen recording slot. It looks for files in
 // public/assets/landing/ at build time, so new captures are a drop-in:
@@ -9,6 +10,8 @@ import Image from "next/image";
 //                                            people who ask for reduced motion)
 //   <name>.webp / .png / .jpg                -> still image
 //   nothing yet                              -> a labelled placeholder
+// A capture in the page's language, <name>.<locale>.<ext> (hero-today.de.png),
+// is used ahead of the English one when there is one.
 // Server component on purpose: the file check happens once when the page is
 // built, and nothing is shipped to the browser for it.
 const DIR = path.join(process.cwd(), "public", "assets", "landing");
@@ -25,6 +28,10 @@ type ScreenProps = {
 };
 
 export default function Screen({ name, alt, label, priority = false, sizes = "300px" }: ScreenProps) {
+  const locale = useLocale();
+  // This language's captures, if there are any; else the English ones.
+  const local = `${name}.${locale}`;
+  if (locale !== "en" && find(local, ["mp4", "webp", "png", "jpg"])) name = local;
   const url = (ext: string) => `/assets/landing/${name}.${ext}`;
 
   if (find(name, ["mp4"])) {

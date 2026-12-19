@@ -14,7 +14,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { MdClose } from "react-icons/md";
-import { DAY_SHORT, formatTime, parseTimeRanges, shortRange } from "@/lib/schedulePlanner";
+import { useLocale, useTranslations } from "next-intl";
+import { dayName, formatTime, parseTimeRanges, shortRange } from "@/lib/schedulePlanner";
 
 export type Range = { start: number; end: number };
 
@@ -79,6 +80,7 @@ export default function DayTimes({
   onChange: (ranges: Range[]) => void;
   onCopy?: (day: number, ranges: Range[]) => void;
 }) {
+  const tr = useTranslations("DayTimes");
   const [open, setOpen] = useState<{ typed: string } | null>(null);
   const button = useRef<HTMLButtonElement>(null);
   const t = TONES[tone];
@@ -90,7 +92,7 @@ export default function DayTimes({
         ref={button}
         type="button"
         data-cell={cell}
-        aria-label={`${label}: ${text || "no times"}. Choose times`}
+        aria-label={tr("cell", { label, times: text || tr("noTimes") })}
         aria-haspopup="dialog"
         aria-expanded={!!open}
         onClick={() => setOpen({ typed: "" })}
@@ -183,6 +185,10 @@ function Picker({
   onClose: (then?: [number, number]) => void;
 }) {
   const t = TONES[tone];
+  const tr = useTranslations("DayTimes");
+  const locale = useLocale();
+  // Typing examples in the clock the planner is showing.
+  const example = clock24 ? "13-15, 17-19" : "1-3pm, 5-7pm";
   const panel = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -240,7 +246,7 @@ function Picker({
     if (draft === null) return true;
     const parsed = parseTimeRanges(draft);
     if (!parsed) {
-      setError("Couldn't read that. Try something like 1-3pm, 5-7pm.");
+      setError(tr("parseError", { example }));
       return false;
     }
     onChange(mergeRanges(parsed));
@@ -297,7 +303,7 @@ function Picker({
     <div
       ref={panel}
       role="dialog"
-      aria-label={`Times for ${title}`}
+      aria-label={tr("dialog", { title })}
       tabIndex={-1}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
@@ -314,7 +320,7 @@ function Picker({
       <div className="flex items-center justify-between gap-2">
         <p className="font-bold text-ink">{title}</p>
         <button type="button" onClick={() => commitText() && onClose()} className="rounded-lg px-2.5 py-1 text-sm font-semibold text-brand hover:bg-brand-soft">
-          Done
+          {tr("done")}
         </button>
       </div>
 
@@ -351,7 +357,7 @@ function Picker({
               key={`r${r.start}`}
               className={`absolute inset-y-1 flex items-center justify-center overflow-hidden rounded-md text-[11px] font-semibold text-white ${t.bar}`}
               style={{ left: pct(r.start), width: `calc(${pct(r.end)} - ${pct(r.start)})` }}
-              title={`${shortRange(r.start, r.end, clock24)}: click to remove`}
+              title={tr("clickToRemove", { time: shortRange(r.start, r.end, clock24) })}
             >
               <span className="truncate px-1">{shortRange(r.start, r.end, clock24)}</span>
             </div>
@@ -378,14 +384,14 @@ function Picker({
           {preview ? (
             <span className="font-semibold text-ink">{shortRange(preview.start, preview.end, clock24)}</span>
           ) : (
-            <>Drag across the bar to add a time. Tap or click a time to remove it.{backdrop.length > 0 && " White is when you teach."}</>
+            <>{tr("barHint", { teaching: backdrop.length > 0 ? "yes" : "no" })}</>
           )}
         </p>
       </div>
 
       {/* The same times as a list, for removing one exactly */}
       {ranges.length > 0 && (
-        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Chosen times">
+        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={tr("chosen")}>
           {ranges.map((r) => (
             <li key={r.start} className={`inline-flex items-center gap-0.5 rounded-full py-0.5 pl-2.5 pr-1 text-sm font-medium tabular-nums ${t.pill}`}>
               {shortRange(r.start, r.end, clock24)}
@@ -393,7 +399,7 @@ function Picker({
                 type="button"
                 onClick={() => onChange(ranges.filter((x) => x !== r))}
                 className="grid h-5 w-5 place-items-center rounded-full hover:bg-black/10"
-                aria-label={`Remove ${shortRange(r.start, r.end, clock24)}`}
+                aria-label={tr("remove", { time: shortRange(r.start, r.end, clock24) })}
               >
                 <MdClose className="h-3.5 w-3.5" aria-hidden />
               </button>
@@ -424,14 +430,14 @@ function Picker({
             }}
             className="rounded-lg border border-slate-300 px-2.5 py-1 text-sm font-medium text-slate-600 hover:border-red-400 hover:text-red-600"
           >
-            Clear
+            {tr("clear")}
           </button>
         )}
       </div>
 
       {onCopy && copyDays.length > 0 && (
         <div className="mt-3 border-t border-slate-100 pt-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">Copy these times to</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">{tr("copyTo")}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-1">
             {copyDays
               .filter((d) => d !== day)
@@ -441,22 +447,22 @@ function Picker({
                   type="button"
                   onClick={() => {
                     onCopy(d, ranges);
-                    setCopied(`Copied to ${DAY_SHORT[d]}.`);
+                    setCopied(tr("copiedTo", { day: dayName(d, locale, "long", true) }));
                   }}
                   className="rounded-md border border-slate-300 px-2 py-0.5 text-xs font-semibold text-slate-700 hover:border-brand hover:text-brand"
                 >
-                  {DAY_SHORT[d]}
+                  {dayName(d, locale, "short")}
                 </button>
               ))}
             <button
               type="button"
               onClick={() => {
                 copyDays.filter((d) => d !== day).forEach((d) => onCopy(d, ranges));
-                setCopied("Copied to every day.");
+                setCopied(tr("copiedAll"));
               }}
               className="rounded-md px-2 py-0.5 text-xs font-semibold text-brand hover:bg-brand-soft"
             >
-              All
+              {tr("all")}
             </button>
             <span className="text-xs text-slate-500" aria-live="polite">
               {copied}
@@ -466,11 +472,11 @@ function Picker({
       )}
 
       <label className="mt-3 block border-t border-slate-100 pt-3 text-xs font-semibold uppercase tracking-[0.08em] text-slate-500">
-        Or type them
+        {tr("orType")}
         <input
           ref={input}
           value={draft ?? shown}
-          placeholder="e.g. 1-3pm, 5-7pm"
+          placeholder={tr("placeholder", { example })}
           autoComplete="off"
           spellCheck={false}
           onChange={(e) => {
@@ -498,7 +504,7 @@ function Picker({
           {error}
         </p>
       )}
-      <p className="mt-1 hidden text-[11px] text-slate-500 sm:block">Enter saves and goes down, Tab goes to the next day.</p>
+      <p className="mt-1 hidden text-[11px] text-slate-500 sm:block">{tr("keys")}</p>
     </div>
     </>,
     document.body

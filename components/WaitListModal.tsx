@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { BETA_START } from "@/lib/beta";
 import { track } from "@/lib/track";
 import type { SignupSource } from "./WaitlistContext";
@@ -14,10 +14,20 @@ interface Props {
 }
 
 // Ranges rather than an exact number: quick to answer, and enough to see who
-// has the 10 or more students the beta is looking for.
-const STUDENT_RANGES = ["Fewer than 5", "5 to 9", "10 to 19", "20 to 39", "40 or more"];
+// has the 10 or more students the beta is looking for. The values are what
+// the sheet stores, in English whatever the page's language; the labels are
+// in messages/<locale>.json under WaitlistModal.ranges.
+const STUDENT_RANGES = [
+  { value: "Fewer than 5", key: "under5" },
+  { value: "5 to 9", key: "5to9" },
+  { value: "10 to 19", key: "10to19" },
+  { value: "20 to 39", key: "20to39" },
+  { value: "40 or more", key: "40plus" },
+];
 
 export default function WaitlistModal({ isOpen, source, onClose }: Props) {
+  const t = useTranslations("WaitlistModal");
+  const locale = useLocale();
   const [email, setEmail] = useState("");
   const [students, setStudents] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -40,6 +50,8 @@ const handleSubmit = async (e: React.FormEvent) => {
         // Which page and button the sign-up started from. The sheet only
         // keeps it if its script has a column for it.
         from: `${source.page} ${source.button}`,
+        // The page's language, so beta emails can be written in it.
+        language: locale,
       }),
     });
 
@@ -50,13 +62,13 @@ const handleSubmit = async (e: React.FormEvent) => {
       throw new Error(result?.message || "Failed to submit");
     }
 
-    track("beta-signup", { ...source, students });
+    track("beta-signup", { ...source, students, language: locale });
     setSubmitted(true);
     setEmail("");
     setStudents("");
   } catch (err) {
     console.error(err);
-    alert("Something went wrong. Please try again.");
+    alert(t("failed"));
   } finally {
     setLoading(false);
   }
@@ -91,7 +103,9 @@ const handleSubmit = async (e: React.FormEvent) => {
           >
             {/* Close */}
             <button
+              type="button"
               onClick={onClose}
+              aria-label={t("close")}
               className="absolute top-4 right-4 text-gray-600 hover:text-black text-xl"
             >
               ×
@@ -101,18 +115,16 @@ const handleSubmit = async (e: React.FormEvent) => {
               <>
                 {/* Header */}
                 <h2 className="text-2xl sm:text-3xl font-bold text-center bg-gradient-to-b from-black to-[#002499] bg-clip-text text-transparent">
-                  Join the closed beta
+                  {t("title")}
                 </h2>
 
                 {/* Copy */}
                 <p className="mt-3 sm:mt-4 text-center text-gray-700 sm:text-lg">
-                  Testing begins in <strong>{BETA_START}</strong>. Be one of the
-                  first music teachers to manage students, lessons, practice
-                  and payments with MusiOS.
+                  {t.rich("intro", { start: BETA_START, b: (chunks) => <strong>{chunks}</strong> })}
                 </p>
 
                 <p className="mt-3 text-center text-gray-700">
-                  Sign up and we’ll email you with the next steps before it starts.
+                  {t("next")}
                 </p>
 
                 {/* Form */}
@@ -120,8 +132,8 @@ const handleSubmit = async (e: React.FormEvent) => {
                   <input
                     type="email"
                     required
-                    placeholder="Enter your email"
-                    aria-label="Your email"
+                    placeholder={t("emailPlaceholder")}
+                    aria-label={t("emailLabel")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="
@@ -136,7 +148,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
                   <div>
                     <label htmlFor="beta-students" className="block mb-1.5 font-medium text-gray-700">
-                      How many students do you teach?
+                      {t("students")}
                     </label>
                     <select
                       id="beta-students"
@@ -154,9 +166,9 @@ const handleSubmit = async (e: React.FormEvent) => {
                         ${students ? "text-black" : "text-gray-500"}
                       `}
                     >
-                      <option value="" disabled>Choose one</option>
+                      <option value="" disabled>{t("choose")}</option>
                       {STUDENT_RANGES.map((r) => (
-                        <option key={r} value={r}>{r}</option>
+                        <option key={r.value} value={r.value}>{t(`ranges.${r.key}`)}</option>
                       ))}
                     </select>
                   </div>
@@ -177,15 +189,18 @@ const handleSubmit = async (e: React.FormEvent) => {
                       disabled:opacity-50
                     "
                   >
-                    {loading ? "Signing up…" : "Sign up for the closed beta"}
+                    {loading ? t("submitting") : t("submit")}
                   </button>
 
                   <p className="text-center text-sm text-gray-500">
-                    By signing up, you agree to our{" "}
-                    <Link href="/privacy" className="underline hover:text-gray-700">
-                      Privacy Policy
-                    </Link>
-                    .
+                    {t.rich("privacy", {
+                      link: (chunks) => (
+                        // English only, and English addresses have no prefix.
+                        <a href="/privacy" hrefLang={locale === "en" ? undefined : "en"} className="underline hover:text-gray-700">
+                          {chunks}
+                        </a>
+                      ),
+                    })}
                   </p>
                 </form>
               </>
@@ -193,10 +208,10 @@ const handleSubmit = async (e: React.FormEvent) => {
               /* Success */
               <div className="text-center py-10">
                 <h3 className="text-2xl font-bold mb-3">
-                  You’re signed up 🎉
+                  {t("doneTitle")}
                 </h3>
                 <p className="text-gray-700 text-lg">
-                  Closed beta testing begins in {BETA_START}. We’ll email you with the next steps before it starts.
+                  {t("done", { start: BETA_START })}
                 </p>
               </div>
             )}

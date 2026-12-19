@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/blog";
+import { routing } from "@/i18n/routing";
+import { localePath } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://musios.io";
@@ -17,37 +19,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
+  // Pages in every language: one entry per language, each listing the others.
+  const translated = (path: string, changeFrequency: "weekly" | "monthly", priority: number): MetadataRoute.Sitemap =>
+    routing.locales.map((locale) => ({
+      url: `${base}${localePath(locale, path)}`.replace(/\/$/, ""),
+      lastModified: new Date(),
+      changeFrequency,
+      priority,
+      alternates: {
+        languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}${localePath(l, path)}`.replace(/\/$/, "")])),
+      },
+    }));
+
   return [
-    {
-      url: base,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${base}/free-resources`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${base}/lesson-schedule-planner`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${base}/studio-policy-template`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${base}/support`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
+    ...translated("/", "weekly", 1),
+    ...translated("/free-resources", "monthly", 0.8),
+    ...translated("/lesson-schedule-planner", "monthly", 0.8),
+    ...translated("/studio-policy-template", "monthly", 0.8),
+    ...translated("/support", "monthly", 0.5),
+    // English only.
     {
       url: `${base}/privacy`,
       lastModified: new Date(),

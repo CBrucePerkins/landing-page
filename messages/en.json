@@ -1,0 +1,922 @@
+{
+  "Header": {
+    "mainNav": "Main",
+    "sections": {
+      "features": "Features",
+      "students": "For students",
+      "pricing": "Pricing",
+      "faq": "FAQ"
+    },
+    "pages": {
+      "blog": {
+        "label": "Blog",
+        "short": "Blog"
+      },
+      "resources": {
+        "label": "Free resources",
+        "short": "Resources"
+      }
+    },
+    "joinShort": "Join the beta",
+    "join": "Join the closed beta"
+  },
+  "MobileMenu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "nav": "Menu"
+  },
+  "Footer": {
+    "blog": "Blog",
+    "resources": "Free resources",
+    "planner": "Lesson schedule planner",
+    "policy": "Studio policy template",
+    "support": "Support",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "dpa": "Data processing",
+    "copyright": "© {year} Perkins Consult ApS. All rights reserved.",
+    "language": "Language",
+    "englishOnly": "The blog, the privacy policy, the terms and the data processing agreement are in English only. The English versions of the legal documents are the ones that apply."
+  },
+  "Hero": {
+    "eyebrow": "For music teachers · Closed beta starts {start, date, monthYear}",
+    "title": "Teach music, not admin.",
+    "lead": "Open it to today’s lessons and everything that needs you. Give every practice item its own videos, play-alongs and sheet music, and schedule, get paid and message students from your phone. Your students get the app too.",
+    "seeHow": "See how it works",
+    "trial": "Free trial with up to 5 students. No time limit.",
+    "student": "Student",
+    "teacher": "Teacher",
+    "studentShot": {
+      "label": "Student · This week’s practice",
+      "alt": "MusiOS signed in as a student: their next lesson, what’s due and this week’s practice with a tap to log it"
+    },
+    "teacherShot": {
+      "label": "Teacher · Home, Today",
+      "alt": "MusiOS signed in as a teacher: today’s lessons, then the requests, payments and practice that need attention"
+    }
+  },
+  "CTA": {
+    "title": "Spend your time on the music.",
+    "body": "Closed beta testing begins in {start, date, monthYear}. Sign up now and we’ll email you before it starts.",
+    "trial": "Free trial with up to 5 students. No time limit."
+  },
+  "SignupNudge": {
+    "starts": "The closed beta starts in {start, date, monthYear}.",
+    "join": "Join the closed beta"
+  },
+  "WaitlistButton": {
+    "join": "Join the closed beta"
+  },
+  "ResourceTrail": {
+    "label": "Breadcrumb",
+    "resources": "Free resources"
+  },
+  "Features": {
+    "eyebrow": "Features",
+    "title": "Your whole studio, in your pocket",
+    "lead": "The admin around your lessons, handled in a few taps.",
+    "items": {
+      "today": {
+        "label": "Today",
+        "title": "Open the app, see what needs you",
+        "body": "Home starts with today: who you’re teaching now, who’s next, and a short list of what’s waiting on you. Lesson requests to answer, payments over two weeks late, students falling behind on practice, emails that bounced. Each one is a tap away from sorting it out.",
+        "points": {
+          "one": "Every lesson and class today, marked Now and Next",
+          "two": "Only what needs doing shows, and it tells you when you’re all caught up",
+          "three": "On your computer, today sits beside your calendar and your students"
+        },
+        "shot": {
+          "label": "Teacher · Home, Today",
+          "alt": "The Today screen in MusiOS: three lessons, then lesson requests, late payments and students behind on practice"
+        }
+      },
+      "files": {
+        "label": "Videos, music & sheet music",
+        "title": "Everything they need, right where they practice",
+        "body": "Upload your demo videos, play-along tracks and sheet music, and attach them to the exact piece or scale you’ve assigned. Students open it straight from that practice item, so there’s nothing to search for in emails or chats.",
+        "points": {
+          "one": "Videos, recordings, PDFs and images, straight from your phone or computer",
+          "two": "Upload while you assign the material, or reuse files from your own library",
+          "three": "Share with one student or a whole class in a couple of taps"
+        },
+        "attach": {
+          "caption": "You attach it",
+          "label": "Teacher · Practice item with files",
+          "alt": "A teacher adding a demo video, a play-along and sheet music to a practice item in MusiOS"
+        },
+        "open": {
+          "caption": "They open it",
+          "label": "Student · Practice item, Files",
+          "alt": "A student opening the video, play-along and sheet music from that practice item"
+        }
+      },
+      "schedule": {
+        "label": "Schedule & students",
+        "title": "See your week at a glance",
+        "body": "Every lesson and class on one calendar, with weekly lessons that repeat on their own. Set the hours you teach and your free time shows up between lessons. Cancel or move one lesson and let the family know in the same step, without touching the other weeks.",
+        "points": {
+          "one": "My Week: all seven days on one timeline, wider when you turn your phone",
+          "two": "Change a lesson time from a date on, and earlier weeks stay as they were",
+          "three": "Syncs to your phone’s calendar"
+        },
+        "shot": {
+          "label": "Teacher · Calendar day",
+          "alt": "A day in the MusiOS calendar with lessons, free time, a cancelled lesson and a requested lesson"
+        },
+        "link": "Plan your term with the free schedule planner",
+        "wide": {
+          "label": "Teacher · My Week, landscape",
+          "alt": "My Week on a phone held sideways, with lessons and free time from Monday to Friday"
+        }
+      },
+      "requests": {
+        "label": "Lesson requests & make-ups",
+        "title": "Students ask, you approve",
+        "body": "Students, or their parents, pick a free time for an extra lesson, a new weekly time or a make-up, at a length you allow. Nothing is booked until you approve, and they get a message either way.",
+        "points": {
+          "one": "Only your free times are offered, and nobody sees anyone else’s lessons",
+          "two": "Make-ups follow your rules: notice needed, how many per term, used within the term",
+          "three": "Requests wait on your Today screen, and approving puts the lesson straight into your calendar"
+        },
+        "ask": {
+          "caption": "They ask",
+          "label": "Student · Ask for a lesson",
+          "alt": "A student choosing a 60-minute lesson in one of the teacher’s free times"
+        },
+        "approve": {
+          "caption": "You approve",
+          "label": "Teacher · Lesson requests",
+          "alt": "The teacher’s list of lesson requests, an extra lesson and a make-up, with Approve and Decline"
+        }
+      },
+      "family": {
+        "label": "Students & parents",
+        "title": "For grown-ups, teens and little ones",
+        "body": "Adults and teens manage their own lessons. For younger students, make a parent or guardian the main contact: they get the invitation, sign in with their own email, and handle payments and your studio policy.",
+        "points": {
+          "one": "Keep the student’s details and the parent’s apart",
+          "two": "Add more contacts, and choose what each one gets by email",
+          "three": "Children can sign in too, for practice, files and messages"
+        },
+        "shot": {
+          "label": "Teacher · Student profile with a main contact",
+          "alt": "A student’s profile in MusiOS, with their father as the main contact"
+        }
+      },
+      "practice": {
+        "label": "Practice",
+        "title": "Practice that actually happens",
+        "body": "Assign this week’s pieces and scales with a daily goal: a number of repetitions, some minutes, or simply done. Students log today’s practice with one tap on their phone, and you can see who’s on track before the lesson, not during it.",
+        "points": {
+          "one": "Goals in repetitions, minutes, or a tick when it’s done",
+          "two": "Set work for one student or a whole class",
+          "three": "Anyone falling behind shows up on your Today screen"
+        },
+        "goal": {
+          "caption": "You set the goal",
+          "label": "Teacher · Add practice item, Minutes",
+          "alt": "Adding a practice item with a daily goal of 15 minutes in MusiOS"
+        },
+        "week": {
+          "caption": "You see their week",
+          "label": "Teacher · One student’s practice this week",
+          "alt": "A student’s practice this week, item by item, with each day’s reps and whether they’re on track"
+        }
+      },
+      "payments": {
+        "label": "Payments",
+        "title": "Get paid without chasing",
+        "body": "Request a payment from one student or a whole class. They pay by card in a tap, you see who still owes you, and a reminder is one button away.",
+        "points": {
+          "one": "Card payments through Stripe, paid out to your bank",
+          "two": "Reminders, plus a pay link to send any way you like",
+          "three": "Record cash and bank transfers too"
+        },
+        "shot": {
+          "label": "Teacher · Payments, Unpaid",
+          "alt": "Outstanding payments and who still owes, in MusiOS"
+        }
+      },
+      "policy": {
+        "label": "Studio policy",
+        "title": "Your studio rules, agreed in writing",
+        "body": "Write down how lessons, payment, cancellations and make-ups work, starting from a template. Students, or their parents, read it and accept it before they carry on, and you keep a dated record of who agreed to what.",
+        "points": {
+          "one": "Accepted in the app or from an emailed link, no sign-in needed",
+          "two": "Change it any time, and choose whether everyone accepts again",
+          "three": "Every acceptance on record, with a copy emailed to both of you"
+        },
+        "shot": {
+          "label": "Teacher · Studio policy, Acceptance",
+          "alt": "Who has accepted the studio policy and who hasn’t yet, in MusiOS"
+        },
+        "link": "Get the free studio policy template"
+      },
+      "messages": {
+        "label": "Messages",
+        "title": "Reach everyone in seconds",
+        "body": "Message a student, their parents, a class or your whole studio, in the app and by email. Need to text? Send from your own phone, one student after another, without copying numbers.",
+        "points": {
+          "one": "See who got it, and resend any email that failed",
+          "two": "Texts come from your number, sent individually",
+          "three": "Everything you’ve sent, person by person"
+        },
+        "shot": {
+          "label": "Teacher · Messages, one student",
+          "alt": "Messages sent to one student and their parent in MusiOS, with who got each one"
+        }
+      }
+    }
+  },
+  "StudentApp": {
+    "eyebrow": "For your students",
+    "title": "Your students get the app too",
+    "lead": "No more lost practice notebooks or chasing payments by email. Students, or their parents, open it to their next lesson, anything to pay and this week’s practice, and can act on it.",
+    "screens": {
+      "practice": {
+        "title": "This week’s practice",
+        "body": "What to practice and the daily goal. One tap logs another rep, five more minutes, or done for today.",
+        "label": "Student · Practice",
+        "alt": "A student’s practice cards, with buttons to add five minutes or mark today’s listening as done"
+      },
+      "files": {
+        "title": "Videos, music & sheet music",
+        "body": "Everything you’ve shared, in one place, opened right on their phone.",
+        "label": "Student · Files",
+        "alt": "Videos, recordings and sheet music shared with a student"
+      },
+      "pay": {
+        "title": "Pay in a tap",
+        "body": "What’s due, and a button to pay it by card. Receipts included.",
+        "label": "Student · Payments, To pay",
+        "alt": "A student’s payment due, with a Pay button"
+      },
+      "policy": {
+        "title": "Your studio policy, agreed",
+        "body": "Read once and accepted with their name, as the student or a parent. A copy lands in their inbox.",
+        "label": "Student · Studio policy, Accept",
+        "alt": "A teacher’s studio policy with the form to accept it"
+      }
+    }
+  },
+  "GetStarted": {
+    "eyebrow": "Getting started",
+    "title": "Bring your studio over in minutes",
+    "lead": "No retyping your students one by one, and no guessing what to set up next.",
+    "steps": {
+      "paste": {
+        "title": "Paste your student list",
+        "body": "Copy names with an email or phone number, and instruments if you like, straight from a spreadsheet. MusiOS checks every line before anything is added."
+      },
+      "invite": {
+        "title": "Your students get an invitation",
+        "body": "Each one gets an email to join the app, and the sign-up page tells them it’s you inviting them. For anyone without an email, send their invite link by text or show them a QR code."
+      },
+      "checklist": {
+        "title": "Follow the checklist",
+        "body": "Your Home screen shows the next step, from teaching hours and lesson times to practice and your studio policy, with a button to do it."
+      }
+    },
+    "shots": {
+      "paste": {
+        "caption": "Paste your list",
+        "label": "Teacher · Add several students",
+        "alt": "Five students pasted from a spreadsheet into MusiOS, each checked and ready to add"
+      },
+      "next": {
+        "caption": "See what’s next",
+        "label": "Teacher · Home, setup checklist",
+        "alt": "The setup checklist on a new teacher’s Home screen, with all seven steps"
+      }
+    }
+  },
+  "Devices": {
+    "eyebrow": "Everywhere you work",
+    "title": "On your phone and your computer",
+    "lead": "Plan the week at your desk, then teach from your phone. It’s the same studio everywhere, always up to date.",
+    "platforms": {
+      "iphone": "iPhone",
+      "android": "Android",
+      "web": "Any web browser"
+    },
+    "shot": {
+      "label": "Web · Teacher Home",
+      "alt": "The MusiOS web app on a computer: today’s lessons and what needs attention, the week’s calendar and the student list side by side"
+    }
+  },
+  "Pricing": {
+    "eyebrow": "Pricing",
+    "title": "Try it free. Upgrade when you’re ready.",
+    "lead": "Start with up to 5 students, for as long as you like. When your studio moves in, one plan covers everything.",
+    "planned": "Planned after launch",
+    "plans": {
+      "trial": {
+        "name": "Free trial",
+        "price": "Free",
+        "note": "No time limit, no card needed",
+        "points": {
+          "students": "Up to 5 students",
+          "features": "Scheduling, practice and files",
+          "storage": "100 MB of file storage",
+          "logins": "Student logins included"
+        }
+      },
+      "standard": {
+        "name": "Standard",
+        "price": "Coming soon",
+        "note": "One plan with everything",
+        "badge": "Everything included",
+        "points": {
+          "students": "Up to 30 students, plus classes",
+          "scheduling": "Scheduling with calendar sync",
+          "practice": "Practice tracking and 1 GB of file storage",
+          "payments": "Card payments with reminders",
+          "policy": "A studio policy your students accept",
+          "messages": "App and email messages, plus texting from your phone",
+          "devices": "For you and your students, on iPhone, Android and web"
+        }
+      },
+      "school": {
+        "name": "School",
+        "price": "After launch",
+        "note": "For schools with several teachers",
+        "points": {
+          "teachers": "Multiple teachers in one school",
+          "billing": "Central billing and admin",
+          "overview": "A school-wide overview"
+        }
+      }
+    }
+  },
+  "FAQ": {
+    "items": {
+      "what": {
+        "question": "What is MusiOS?",
+        "answer": "MusiOS is an app for music teachers that brings scheduling, practice tracking, messaging and payments into one place, on your phone and on the web. Your students sign in to the same app to see what to practice, open the files you share and pay you."
+      },
+      "when": {
+        "question": "When can I start using it?",
+        "answer": "Closed beta testing begins in {start, date, monthYear}. Sign up for the closed beta and we’ll email you with the next steps before it starts."
+      },
+      "import": {
+        "question": "How do I get my students into MusiOS?",
+        "answer": "Paste them in. Copy each student’s name with an email or phone number, and their instrument if you like, straight from a spreadsheet, or use a CSV file. MusiOS checks every line, adds them all at once and emails each student an invitation to the app. For anyone without an email, you get their invite link to send by text, or a QR code to scan in person. After that, a checklist on your Home screen walks you through teaching hours, lesson times, practice and the rest."
+      },
+      "cost": {
+        "question": "How much does it cost?",
+        "answer": "You can try MusiOS for free with up to 5 students, with no time limit and no card needed. When you’re ready for more, a single Standard plan includes everything. We’ll announce its price at launch."
+      },
+      "mobile": {
+        "question": "Is there a mobile app?",
+        "answer": "Yes. MusiOS works on iPhone, Android and in any web browser, for teachers and students alike. It arrives in the App Store and Google Play at launch."
+      },
+      "payments": {
+        "question": "How do students pay me?",
+        "answer": "You connect your own Stripe account once. After that you send a payment request, your student pays by card from the app or an emailed link, and Stripe pays out to your bank. You can also mark a payment as paid when someone pays in cash or by bank transfer."
+      },
+      "booking": {
+        "question": "Can students book lessons themselves?",
+        "answer": "They can ask, and you decide. Set the hours you teach, and students or their parents can ask for an extra lesson, a new weekly time or a make-up in any of your free times, at a length you allow. They only see free times, never anyone else’s lessons, and nothing is booked until you approve. Make-ups follow your rules: how much notice a cancellation needs, how many per term, and that they’re used within the term."
+      },
+      "policy": {
+        "question": "Can students agree to my studio policy?",
+        "answer": "Yes, on the Standard plan. Write your policy in MusiOS, starting from a template that covers lessons, payment, cancellations and make-ups, and publish it. Students, or their parents, read and accept it before they carry on in the app, or from an emailed link without signing in. You see who has accepted which version and when, can export that record, and both of you get a copy by email. When you change something important, you can ask everyone to accept again."
+      },
+      "texts": {
+        "question": "Can I text my students?",
+        "answer": "Yes. Messages go out in the app and by email, and in the phone app you can also text students from your own number. MusiOS opens your Messages app for one student after another with the text ready, so nobody sees anyone else’s number."
+      },
+      "data": {
+        "question": "Is my students’ data safe?",
+        "answer": "MusiOS is built by a Europe-based company with GDPR as the baseline. You stay in control of the student information you enter, as described in our Privacy Policy."
+      }
+    }
+  },
+  "WaitlistModal": {
+    "close": "Close",
+    "title": "Join the closed beta",
+    "intro": "Testing begins in <b>{start, date, monthYear}</b>. Be one of the first music teachers to manage students, lessons, practice and payments with MusiOS.",
+    "next": "Sign up and we’ll email you with the next steps before it starts.",
+    "emailPlaceholder": "Enter your email",
+    "emailLabel": "Your email",
+    "students": "How many students do you teach?",
+    "choose": "Choose one",
+    "ranges": {
+      "under5": "Fewer than 5",
+      "5to9": "5 to 9",
+      "10to19": "10 to 19",
+      "20to39": "20 to 39",
+      "40plus": "40 or more"
+    },
+    "submitting": "Signing up…",
+    "submit": "Sign up for the closed beta",
+    "privacy": "By signing up, you agree to our <link>Privacy Policy</link>.",
+    "failed": "Something went wrong. Please try again.",
+    "doneTitle": "You’re signed up 🎉",
+    "done": "Closed beta testing begins in {start, date, monthYear}. We’ll email you with the next steps before it starts."
+  },
+  "Home": {
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Questions teachers ask"
+  },
+  "Metadata": {
+    "searchTitle": "MusiOS: The app for music teachers and their students",
+    "shareTitle": "MusiOS: Teach music, not admin",
+    "description": "Give every practice item its own videos, play-alongs and sheet music. Schedule lessons, get paid and message students from one app. Students get the app too.",
+    "shareDescription": "Videos, play-alongs and sheet music for every practice item, plus scheduling, payments and messages. Closed beta for music teachers from {start, date, monthYear}."
+  },
+  "LanguageSuggestion": {
+    "text": "This page is also in English.",
+    "go": "Read it in English",
+    "dismiss": "No thanks"
+  },
+  "FreeResources": {
+    "metadata": {
+      "title": "Free Resources for Music Teachers | MusiOS",
+      "description": "Free tools for running a music studio: a lesson schedule planner that fits your students into your week, and an editable studio policy template. No sign-up.",
+      "shareTitle": "Free resources for music teachers",
+      "shareDescription": "A lesson schedule planner and a studio policy template, free to use, with no sign-up."
+    },
+    "eyebrow": "Free to use · No sign-up",
+    "title": "Free resources for music teachers",
+    "lead": "Tools for the parts of running a studio that happen away from the instrument. Use them right here in your browser, whether or not you use MusiOS.",
+    "toolsLabel": "Tools",
+    "tools": {
+      "planner": {
+        "title": "Lesson schedule planner",
+        "body": "Mark when you teach and when each student is free. The planner fits as many students as possible into your week, private lessons and classes, with as few gaps as it can.",
+        "cta": "Plan your week"
+      },
+      "policy": {
+        "title": "Studio policy template",
+        "body": "A ready-to-use policy covering fees, cancellations, make-up lessons, holidays and notice. Fill in your details, then copy, download or print it.",
+        "cta": "Write your policy"
+      }
+    },
+    "blog": "From the blog",
+    "closingTitle": "The rest of your studio, in one app",
+    "closingBody": "MusiOS keeps your schedule, practice materials, payments, studio policy and messages together, for you and your students. Closed beta starts {start, date, monthYear}."
+  },
+  "Support": {
+    "metadata": {
+      "title": "Support — MusiOS",
+      "description": "Get help with MusiOS — browse the FAQ or contact support directly."
+    },
+    "back": "← Back to home",
+    "title": "MusiOS Support",
+    "lead": "Browse the FAQ below, or reach out directly and we’ll get back to you as soon as we can.",
+    "email": "Email {email}",
+    "faq": "Frequently asked questions"
+  },
+  "PlannerPage": {
+    "metadata": {
+      "title": "Music Lesson Schedule Planner: Free | MusiOS",
+      "description": "A free tool for music teachers: mark your teaching hours and when each student is free, and get a weekly schedule of private lessons and classes that fits as many students as possible.",
+      "shareTitle": "Free music lesson schedule planner",
+      "shareDescription": "Mark when you teach and when each student is free. Get a weekly schedule of private lessons and classes that fits as many students as possible. No sign-up.",
+      "twitterDescription": "Mark when you teach and when each student is free. Get a weekly schedule that fits as many students as possible. No sign-up."
+    },
+    "trail": "Lesson schedule planner",
+    "eyebrow": "Free for music teachers · No sign-up",
+    "title": "Music lesson schedule planner",
+    "lead": "Planning a new term? Mark when you teach and when each student is free. The planner fits as many students as possible into your week, private lessons and group classes, each at a time they said works.",
+    "privacy": "Your plan is saved in this browser only. Nothing you enter is sent to MusiOS or anyone else.",
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Three steps to a full week",
+      "lead": "The planner never books a student at a time they didn’t mark, and tells you who didn’t fit and why.",
+      "steps": {
+        "hours": {
+          "title": "Pick your teaching hours",
+          "body": "For each day, drag across a time bar to pick when you can teach, as many times as you need. Add breaks for a meal or a rest, and no lesson goes there."
+        },
+        "students": {
+          "title": "List your students",
+          "body": "One row per student. Choose private lessons, a class, or both, then pick every time they could come on each day. Copy times to other days in a click, or paste in a whole list of names."
+        },
+        "make": {
+          "title": "Make the schedule",
+          "body": "Each lesson and class gets one weekly time. The calendar shows who goes where, with as many students placed as possible, and a list of anyone who didn’t fit."
+        }
+      }
+    },
+    "tips": {
+      "eyebrow": "Planning a term",
+      "title": "Tips for a schedule that works",
+      "lead": "The planner does the puzzle. These make the puzzle easier to solve.",
+      "items": {
+        "every": {
+          "title": "Ask for every time that works",
+          "body": "A student who gives you one time is hard to place. Ask families for every time they could come, not just their favorite. The planner only needs one."
+        },
+        "free": {
+          "title": "Leave some time free on purpose",
+          "body": "A few open slots in your week make room for make-up lessons and new students. Mark those as teaching hours only if you’re happy to fill them."
+        },
+        "group": {
+          "title": "Group classes by level and age",
+          "body": "Put students of a similar level and age in a class, then check when they could meet. If one student can rarely make it, they may suit a different class."
+        },
+        "siblings": {
+          "title": "Siblings back to back",
+          "body": "Parents with two children in lessons will thank you for one trip instead of two. Give siblings the same free times, and the planner tends to put them together."
+        },
+        "again": {
+          "title": "Plan again when something changes",
+          "body": "A student moves to a new sports practice, or you take on a new class. Change their times and make the schedule again. Your plan stays in this browser."
+        },
+        "policy": {
+          "title": "Send it with your studio policy",
+          "body": "When families get their lesson time, send your studio policy with it, so they know how cancellations and make-ups work from the first week. Start from the <link>free studio policy template</link>."
+        }
+      }
+    },
+    "after": {
+      "eyebrow": "After the first week",
+      "title": "Then the cancellations and make-ups start",
+      "body1": "MusiOS keeps the term running. Your weekly lessons repeat on their own, and your free time shows between them. Cancel or move one lesson and let the family know in the same step.",
+      "body2": "Students, or their parents, ask for an extra lesson or a make-up in one of your free times, without seeing anyone else’s lessons. Nothing is booked until you approve.",
+      "starts": "Closed beta starts {start, date, monthYear}.",
+      "shots": {
+        "calendar": {
+          "label": "Teacher · Calendar day",
+          "alt": "A day in the MusiOS calendar with lessons, free time and a requested lesson"
+        },
+        "request": {
+          "label": "Student · Ask for a lesson",
+          "alt": "A student choosing one of the teacher’s free times for an extra lesson"
+        }
+      }
+    }
+  },
+  "PolicyPage": {
+    "metadata": {
+      "title": "Music Studio Policy Template: Free and Editable | MusiOS",
+      "description": "A free studio policy template for music teachers, covering fees, cancellations, make-ups, holidays and notice. Fill in your details, then copy or print it.",
+      "shareTitle": "Free music studio policy template",
+      "shareDescription": "A ready-to-use policy for private music lessons: fees, cancellations, make-ups, holidays and notice. Fill in your details, then copy, download or print it. No sign-up.",
+      "twitterDescription": "A ready-to-use policy for private music lessons. Fill in your details, then copy, download or print it. No sign-up."
+    },
+    "trail": "Studio policy template",
+    "eyebrow": "Free for music teachers · No sign-up",
+    "title": "Music studio policy template",
+    "lead": "A ready-to-use policy for private lessons, covering fees, cancellations, make-up lessons, holidays and leaving the studio. Fill in your details and the policy updates as you type. Then copy it into Word or Google Docs, download it, or print it.",
+    "readFirst": "Read the template first ↓",
+    "disclaimer": "This template is a starting point, not legal advice. Rules on consumer contracts, cancellations and notice periods differ from country to country, so check what applies where you teach.",
+    "advice": {
+      "eyebrow": "Making it yours",
+      "title": "How to decide each part",
+      "lead": "The numbers in the template are sensible defaults. Here’s what each part is for, so you can change them to suit your studio.",
+      "items": {
+        "time": {
+          "title": "Charge for the time, not the lesson",
+          "body": "Billing in advance, and saying that fees aren’t reduced for missed lessons, is what makes the rest of the policy work. Your week is built from fixed times, and one left empty at short notice can’t be sold to anyone else."
+        },
+        "notice": {
+          "title": "Pick a notice period you can act on",
+          "body": "Notice is only useful if it gives you time to do something: offer the time to another student or rearrange your day. If you can’t fill a gap in 24 hours, ask for longer."
+        },
+        "makeups": {
+          "title": "Limit make-ups, and give them an end date",
+          "body": "Unlimited make-ups pile up at the end of term and fill the free time you need for yourself. A limit per term, offered only in times you already have free, keeps them manageable."
+        },
+        "yourself": {
+          "title": "Hold yourself to the same standard",
+          "body": "Families accept firm rules more easily when yours are just as clear. Say what happens when you cancel: a make-up, or a credit on the next bill."
+        },
+        "late": {
+          "title": "Decide in advance what happens when payment is late",
+          "body": "When the policy already says when lessons pause, a late-payment conversation is about something you both agreed to, not about you."
+        },
+        "parent": {
+          "title": "Have a parent agree for children",
+          "body": "A child can’t agree to pay fees. For students under 18, a parent or guardian should read the policy and accept it, and be the one you contact about payments."
+        }
+      }
+    },
+    "agreed": {
+      "eyebrow": "Getting it agreed",
+      "title": "A policy only helps if families have agreed to it",
+      "body1": "Send it before the first lesson, ask for a name and a date, and keep the record. When you change something, send the new version and ask again.",
+      "body2": "MusiOS does this for you. Students or parents accept your policy in the app, or from an emailed link. You see who has accepted which version and when, both of you get a copy by email, and you can ask everyone to accept again after a change.",
+      "starts": "Closed beta starts {start, date, monthYear}.",
+      "shots": {
+        "teacher": {
+          "label": "Teacher · Studio policy, Acceptance",
+          "alt": "Who has accepted the studio policy in MusiOS, and who hasn’t yet"
+        },
+        "student": {
+          "label": "Student · Studio policy, Accept",
+          "alt": "A teacher’s studio policy with the form to accept it"
+        }
+      }
+    }
+  },
+  "Policy": {
+    "defaults": {
+      "payBy": "bank transfer or card",
+      "contactBy": "email"
+    },
+    "blanks": {
+      "studioName": "Studio name",
+      "payBy": "ways to pay",
+      "contactBy": "email, text or app",
+      "phone": "phone number",
+      "date": "date"
+    },
+    "title": "{endsWithStudio, select, yes {{studio} policy} other {{studio} studio policy}}",
+    "intro": "This policy explains how lessons, fees and cancellations work with {studio}. Please read it before your first lesson. It applies from {date}.",
+    "sections": {
+      "private": {
+        "heading": "Private lessons",
+        "body": "Private lessons are held weekly at the time we agree when you join. Please arrive on time: a lesson that starts late because of a late arrival still ends at the usual time.\n\nPlease bring your instrument, books and practice notes to every lesson."
+      },
+      "classes": {
+        "heading": "Classes and groups",
+        "body": "Classes run on a fixed schedule for the whole term. A missed class can’t be made up individually, but I’ll share the class materials so you can catch up."
+      },
+      "fees": {
+        "heading": "Fees and payment",
+        "billed": "Lesson fees are billed {billing, select, term {at the start of each term} other {monthly}} in advance and are due within {due, plural, =-1 {[number] days} one {# day} other {# days}}.",
+        "payBy": "You can pay by {payBy}.",
+        "reserve": "Fees reserve your weekly lesson time, so they’re not reduced for lessons you miss.",
+        "late": "If a payment is more than {late, plural, =-1 {[number] days} one {# day} other {# days}} late, lessons may be paused until it’s settled."
+      },
+      "cancel": {
+        "heading": "Cancellations and missed lessons",
+        "notice": "Please let me know at least {hours, plural, =-1 {[number] hours} one {# hour} other {# hours}} before a lesson if you can’t make it.",
+        "madeUp": "Lessons canceled with at least {hours, plural, =-1 {[number] hours’} one {# hour’s} other {# hours’}} notice can be made up (see Make-up lessons).",
+        "notMadeUp": "Lessons you cancel aren’t made up or refunded, because fees reserve your weekly time. Giving notice lets me offer the time to someone else.",
+        "noShow": "Lessons missed without notice are charged and not made up.",
+        "teacher": "If I have to cancel a lesson, I’ll offer a make-up or a credit on your next bill."
+      },
+      "makeups": {
+        "heading": "Make-up lessons",
+        "body": "Make-up lessons are offered when a time is free, up to {makeups, plural, =-1 {[number]} =1 {one} =2 {two} =3 {three} =4 {four} =5 {five} =6 {six} =7 {seven} =8 {eight} =9 {nine} =10 {ten} other {#}} per term, and must be used within the same term. They can’t be carried over or refunded."
+      },
+      "holidays": {
+        "heading": "Holidays and term breaks",
+        "body": "There are no lessons on public holidays or during the term breaks I share at the start of each term. Fees already take these into account."
+      },
+      "contact": {
+        "heading": "Communication",
+        "body": "Please send messages and lesson changes by {contactBy}. I aim to reply within {reply, plural, =-1 {[number] working days} one {# working day} other {# working days}}. For cancellations on the day of a lesson, please also call or text me on {phone}."
+      },
+      "minors": {
+        "heading": "Students under 18",
+        "body": "For students under 18, a parent or guardian agrees to this policy on their behalf and is responsible for fees and for getting them to and from lessons."
+      },
+      "recording": {
+        "heading": "Photos and video",
+        "body": "I may record parts of lessons to help with practice. Recordings are shared only with you and are never posted publicly without your written permission."
+      },
+      "leaving": {
+        "heading": "Leaving the studio",
+        "body": "{notice, select, endOfTerm {Please let me know before the end of a term if you’d like to stop lessons. Lessons and fees continue until the end of that term.} twoWeeks {Please give two weeks’ notice if you’d like to stop lessons. Fees for the notice period are still due.} other {Please give one month’s notice if you’d like to stop lessons. Fees for the notice period are still due.}}"
+      },
+      "changes": {
+        "heading": "Changes to this policy",
+        "body": "If I change this policy, I’ll send you the new version before it applies."
+      }
+    },
+    "signature": {
+      "heading": "Agreement",
+      "agree": "I have read and agree to this studio policy.",
+      "student": "Student name",
+      "guardian": "Parent or guardian (if under 18)",
+      "sign": "Signature",
+      "date": "Date"
+    }
+  },
+  "PolicyBuilder": {
+    "formLabel": "Your studio details",
+    "details": "Your details",
+    "detailsHint": "The policy updates as you type. Leave anything blank to fill in later.",
+    "fields": {
+      "studioName": "Studio or teacher name",
+      "studioNamePlaceholder": "e.g. Riverside Guitar Studio",
+      "effectiveDate": "Applies from",
+      "billing": "Fees are billed",
+      "billingMonthly": "Monthly, in advance",
+      "billingTerm": "Each term, in advance",
+      "dueDays": "Due within",
+      "days": "days",
+      "lateDays": "Pause lessons after",
+      "daysLate": "days late",
+      "payBy": "Ways to pay",
+      "noticeHours": "Cancellation notice",
+      "hours": "hours",
+      "makeups": "Make-ups per term",
+      "makeupsHint": "0 for none",
+      "contactBy": "Contact me by",
+      "replyDays": "Reply within",
+      "workingDays": "working days",
+      "phone": "Phone for same-day cancellations",
+      "leaveNotice": "Notice to stop lessons",
+      "twoWeeks": "Two weeks",
+      "oneMonth": "One month",
+      "endOfTerm": "Until the end of the term"
+    },
+    "sectionsLegend": "Sections to include",
+    "include": "Include sections for",
+    "toggles": {
+      "classes": "Group classes",
+      "minors": "Students under 18",
+      "recording": "Photos and video",
+      "signature": "Signature lines"
+    },
+    "reset": "Reset to the defaults",
+    "copy": "Copy policy",
+    "download": "Download",
+    "print": "Print or save as PDF",
+    "copied": "Copied. Paste it into Word, Google Docs or an email.",
+    "copyBlocked": "Your browser blocked copying. Use Download instead.",
+    "downloaded": "Downloaded.",
+    "fileName": "studio-policy",
+    "blanksLeft": "{count, plural, one {# blank left to fill in, highlighted below.} other {# blanks left to fill in, highlighted below.}}",
+    "noBlanks": "Every blank is filled in.",
+    "nudge": {
+      "title": "Skip the printing and the signatures",
+      "body": "In MusiOS, every student gets your policy when they join and accepts it in the app. You see who has accepted the latest version, and a copy is emailed to you both."
+    }
+  },
+  "DayTimes": {
+    "cell": "{label}: {times}. Choose times",
+    "noTimes": "no times",
+    "parseError": "Couldn’t read that. Try something like {example}.",
+    "dialog": "Times for {title}",
+    "done": "Done",
+    "clickToRemove": "{time}: click to remove",
+    "barHint": "Drag across the bar to add a time. Tap or click a time to remove it.{teaching, select, yes { White is when you teach.} other {}}",
+    "chosen": "Chosen times",
+    "remove": "Remove {time}",
+    "clear": "Clear",
+    "copyTo": "Copy these times to",
+    "copiedTo": "Copied to {day}.",
+    "copiedAll": "Copied to every day.",
+    "all": "All",
+    "orType": "Or type them",
+    "placeholder": "e.g. {example}",
+    "keys": "Enter saves and goes down, Tab goes to the next day."
+  },
+  "Planner": {
+    "unnamedStudent": "Unnamed student",
+    "untitledClass": "Untitled class",
+    "break": "Break",
+    "cellLabel": "{row}, {day}",
+    "pickerTitle": "{row} · {day}",
+    "length": {
+      "minutes": "{m} min",
+      "hours": "{h} h",
+      "hoursMinutes": "{h} h {m} min"
+    },
+    "lessons": {
+      "private": "Private",
+      "class": "Class",
+      "both": "Both"
+    },
+    "example": {
+      "beginners": "Beginner guitar group",
+      "band": "Saturday band"
+    },
+    "tools": {
+      "example": "Try an example studio",
+      "startOver": "Start over",
+      "clock24": "24-hour clock",
+      "confirmExample": "Replace your plan with the example studio?",
+      "confirmStartOver": "Clear your teaching hours, students and classes?"
+    },
+    "hours": {
+      "title": "Your teaching hours",
+      "lead": "Click a day and drag across its time bar to add the times you can teach. Drag again to add another time on the same day. Breaks are time inside them that stays free.",
+      "row": "Row",
+      "teaching": "Teaching hours",
+      "breaks": "Breaks",
+      "none": "No teaching hours yet."
+    },
+    "students": {
+      "title": "{count, plural, =0 {Students} other {Students (#)}}",
+      "addSeveral": "Add several at once",
+      "add": "Add a student",
+      "lead": "Add every time each student could come, not just their favorite. More options means more students fit.{teaching, select, yes { There’s a column for each day you teach.} other {}}",
+      "added": "{count, plural, one {Added # student.} other {Added # students.}} Type each one’s free times into their row."
+    },
+    "bulk": {
+      "label": "Student names, one per line",
+      "hint": "Paste them from a spreadsheet or a list. Then type each student’s free times into their row.",
+      "placeholder": "Emma Carter\nLiam Jones\nOlivia Brown",
+      "lessons": "Lessons for these students",
+      "privateLesson": "Private lesson",
+      "class": "Class",
+      "chooseLater": "Choose later",
+      "submit": "{count, plural, =0 {Add students} one {Add # student} other {Add # students}}",
+      "cancel": "Cancel"
+    },
+    "find": {
+      "label": "Find a student",
+      "showingMissing": "Showing students without free times",
+      "missing": "{count} without free times",
+      "showing": "Showing {shown} of {total}.",
+      "showAll": "Show all",
+      "none": "No students match."
+    },
+    "table": {
+      "student": "Student",
+      "lessons": "Lessons",
+      "lengthClass": "Length · class",
+      "remove": "Remove",
+      "newStudent": "New student",
+      "name": "Student name",
+      "namePlaceholder": "Name",
+      "noTimes": "No free times yet",
+      "lessonsFor": "Lessons for {name}",
+      "lengthFor": "Private lesson length for {name}",
+      "classFor": "Class for {name}",
+      "chooseClass": "Choose a class…",
+      "newClass": "New class…",
+      "alsoIn": "Also in {names}",
+      "freeOn": "{name}, free on {day}",
+      "whenever": "Whenever I teach",
+      "removeStudent": "Remove {name}",
+      "newName": "New student name",
+      "newHint": "Type a name and press Enter, then the next name.",
+      "scroll": "Scroll the table sideways to see every day.",
+      "keys": "Click a day to pick times, or move with the arrow keys and just start typing, like {example}. Enter saves and goes down, Tab goes to the next day."
+    },
+    "classes": {
+      "title": "{count, plural, =0 {Classes} other {Classes (#)}}",
+      "add": "Add a class",
+      "lead": "Optional. Group students who learn together, and the class gets the time most of them can make. Set a student to {class} or {both} in the table and choose their class there, or add them here.",
+      "new": "New class",
+      "name": "Class name",
+      "remove": "{named, select, yes {Remove {name}} other {Remove class}}",
+      "length": "Length",
+      "members": "Students in this class",
+      "takeOut": "Take {student} out of {class}",
+      "addTo": "Add a student to {class}",
+      "addStudent": "Add a student…",
+      "addFirst": "Add students first, then pick who’s in the class.",
+      "everyoneFree": "Everyone’s free: {times}",
+      "noCommon": "There’s no time when everyone in this class is free during your teaching hours. The planner will pick the time most of them can make."
+    },
+    "make": {
+      "count": "{count, plural, one {# lesson to fit into your week} other {# lessons to fit into your week}}",
+      "empty": "Add students or classes to plan",
+      "noHours": "Add your teaching hours first.",
+      "noClass": "{count, plural, one {# student is} other {# students are}} set to {class} or {both} but not in a class yet: {names}.",
+      "noTimes": "{count, plural, one {# student has} other {# students have}} no free times yet: {names}.",
+      "ready": "Each lesson and class gets one weekly time. The planner fits in as many students as possible, then keeps your days free of gaps.",
+      "working": "Working it out…",
+      "again": "Make the schedule again",
+      "button": "Make the schedule"
+    },
+    "reasons": {
+      "noTimes": "{kind, select, class {No one in this class has any free times added yet.} other {They haven’t any free times added yet.}}",
+      "noTeaching": "Add your teaching hours first.",
+      "tooShort": "{kind, select, class {No one in this class is free for a whole {length} minutes during your teaching hours.} other {Their free times don’t include a whole {length} minutes during your teaching hours.}}",
+      "taken": "{kind, select, class {Every time the class could meet is taken by another lesson.} other {Every time they’re free is taken by another lesson.}}",
+      "blockers": "Those times went to {names}."
+    },
+    "misses": {
+      "classNotScheduled": "Class not scheduled",
+      "noLesson": "No {length} lesson",
+      "cantMake": "Can’t make {name}",
+      "classMeets": "The class meets {day} {time}, the time most of its students can make.",
+      "notInClass": "Not in a class",
+      "noClassWhy": "They’re set to {choice}, but no class has them yet. Choose one in the table’s class column."
+    },
+    "result": {
+      "stale": "You’ve changed the plan since this schedule was made. Make it again to include the changes.",
+      "title": "Your weekly schedule",
+      "score": "<b>{got} of {wanted}</b> {wanted, plural, one {lesson is} other {lessons are}} at a time the student is free.",
+      "twoEach": "A student who takes private lessons and a class counts once for each.",
+      "everyone": "Everyone fits, and your days have as few gaps as possible.",
+      "proven": "That’s the most possible with these times: no other schedule fits more. To fit everyone, ask the students below for more times, or add teaching hours.",
+      "notProven": "That’s the best schedule found in the time available. With this many overlapping times, there may be one that fits more.",
+      "copy": "Copy schedule",
+      "print": "Print or save as PDF",
+      "copied": "Copied. Paste it into a document, an email or your notes.",
+      "copyBlocked": "Your browser blocked copying. Use Print instead.",
+      "scroll": "Scroll sideways to see the whole week.",
+      "breakTitle": "Break, {time}",
+      "legend": {
+        "private": "Private lesson",
+        "class": "Class",
+        "free": "Free teaching time"
+      },
+      "missesTitle": "{count, plural, =0 {Didn’t fit} other {Didn’t fit (#)}}",
+      "free": "Free: {times}",
+      "nobody": "Nobody. Everyone has a lesson at a time they said works."
+    },
+    "export": {
+      "title": "Weekly lesson schedule",
+      "notScheduled": "Not scheduled yet",
+      "madeWith": "Made with the free lesson schedule planner at {url}",
+      "classLine": "{name} (class: {present}){hasAbsent, select, yes {. Can’t make it: {absent}} other {}}"
+    },
+    "nudge": {
+      "title": "Want this week to run itself?",
+      "body": "In MusiOS, these lessons sync to your phone’s calendar and appear in each student’s own app. Students can ask for a make-up or a new time in your free slots, within your rules, and nothing is booked until you approve it."
+    }
+  }
+}

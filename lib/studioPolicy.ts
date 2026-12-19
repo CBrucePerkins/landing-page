@@ -24,158 +24,114 @@ export type PolicyOptions = {
   signature: boolean;
 };
 
-export const DEFAULT_OPTIONS: PolicyOptions = {
+/** A translator for the Policy messages (next-intl's t for "Policy"). */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Translate = (key: any, values?: any) => string;
+
+/** The starting values, with the free-text ones in the page's language. */
+export const defaultOptions = (t: Translate): PolicyOptions => ({
   studioName: "",
   effectiveDate: "",
   billing: "monthly",
   dueDays: "14",
-  payBy: "bank transfer or card",
+  payBy: t("defaults.payBy"),
   lateDays: "30",
   noticeHours: "24",
   makeups: "2",
   replyDays: "2",
-  contactBy: "email",
+  contactBy: t("defaults.contactBy"),
   phone: "",
   leaveNotice: "one-month",
   classes: false,
   minors: true,
   recording: true,
   signature: true,
-};
+});
 
 export type PolicySection = { heading: string; body: string };
-export type Policy = { title: string; intro: string; sections: PolicySection[]; signature: string[] | null };
+export type Policy = {
+  title: string;
+  intro: string;
+  sections: PolicySection[];
+  /** The agreement at the end: a sentence, then labelled lines to sign on. */
+  signature: { heading: string; agree: string; fields: string[] } | null;
+};
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+/** A count typed into a field; -1 when it's blank, which messages show as "[number]". */
 const count = (raw: string) => {
   const n = parseInt(raw, 10);
-  return Number.isFinite(n) && n >= 0 ? n : null;
-};
-const asWord = (n: number) => WORDS[n] ?? String(n);
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-const fill = (raw: string, blank: string) => raw.trim() || `[${blank}]`;
-
-const formatDate = (iso: string) => {
-  if (!iso) return "[date]";
-  const d = new Date(`${iso}T12:00:00`);
-  return Number.isNaN(d.getTime())
-    ? "[date]"
-    : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  return Number.isFinite(n) && n >= 0 ? n : -1;
 };
 
-export function buildPolicy(o: PolicyOptions): Policy {
-  const studio = fill(o.studioName, "Studio name");
+// Message select keys can't have hyphens.
+const LEAVE_NOTICE = { "two-weeks": "twoWeeks", "one-month": "oneMonth", "end-of-term": "endOfTerm" } as const;
+
+// The words for "studio" a name may already end with, so the title reads
+// "Riverside Guitar Studio policy", not "... Studio studio policy".
+const ENDS_WITH_STUDIO = /(studio|estudio|estúdio)$/i;
+
+export function buildPolicy(o: PolicyOptions, t: Translate, locale: string): Policy {
+  const fill = (raw: string, blank: string) => raw.trim() || `[${t(`blanks.${blank}`)}]`;
+  const studio = fill(o.studioName, "studioName");
   const due = count(o.dueDays);
   const late = count(o.lateDays);
   const hours = count(o.noticeHours);
   const makeups = count(o.makeups);
   const reply = count(o.replyDays);
+  const offersMakeups = makeups !== 0;
+  const date = (() => {
+    const d = new Date(`${o.effectiveDate}T12:00:00`);
+    if (!o.effectiveDate || Number.isNaN(d.getTime())) return `[${t("blanks.date")}]`;
+    // English as in Britain: "1 September 2027".
+    return d.toLocaleDateString(locale === "en" ? "en-GB" : locale, { day: "numeric", month: "long", year: "numeric" });
+  })();
+  const section = (key: string, values?: Record<string, string | number>) => ({ heading: t(`sections.${key}.heading`), body: t(`sections.${key}.body`, values) });
 
-  const dueText = due === null ? "[number] days" : plural(due, "day", "days");
-  const lateText = late === null ? "[number] days" : plural(late, "day", "days");
-  const noticeText = hours === null ? "[number] hours" : plural(hours, "hour", "hours");
-  const noticePossessive = hours === 1 ? "1 hour's" : `${hours ?? "[number]"} hours'`;
-  const replyText = reply === null ? "[number] working days" : plural(reply, "working day", "working days");
-  const offersMakeups = makeups === null || makeups > 0;
-
-  const sections: PolicySection[] = [
-    {
-      heading: "Private lessons",
-      body:
-        "Private lessons are held weekly at the time we agree when you join. Please arrive on time: a lesson that starts late because of a late arrival still ends at the usual time.\n\n" +
-        "Please bring your instrument, books and practice notes to every lesson.",
-    },
-  ];
-
-  if (o.classes) {
-    sections.push({
-      heading: "Classes and groups",
-      body: "Classes run on a fixed schedule for the whole term. A missed class can't be made up individually, but I'll share the class materials so you can catch up.",
-    });
-  }
-
+  const sections: PolicySection[] = [section("private")];
+  if (o.classes) sections.push(section("classes"));
   sections.push(
     {
-      heading: "Fees and payment",
-      body:
-        `Lesson fees are billed ${o.billing === "term" ? "at the start of each term" : "monthly"} in advance and are due within ${dueText}.\n\n` +
-        `- You can pay by ${fill(o.payBy, "ways to pay")}.\n` +
-        "- Fees reserve your weekly lesson time, so they're not reduced for lessons you miss.\n" +
-        `- If a payment is more than ${lateText} late, lessons may be paused until it's settled.`,
+      heading: t("sections.fees.heading"),
+      body: [
+        t("sections.fees.billed", { billing: o.billing, due }),
+        [
+          `- ${t("sections.fees.payBy", { payBy: fill(o.payBy, "payBy") })}`,
+          `- ${t("sections.fees.reserve")}`,
+          `- ${t("sections.fees.late", { late })}`,
+        ].join("\n"),
+      ].join("\n\n"),
     },
     {
-      heading: "Cancellations and missed lessons",
-      body:
-        `Please let me know at least ${noticeText} before a lesson if you can't make it.\n\n` +
-        (offersMakeups
-          ? `- Lessons canceled with at least ${noticePossessive} notice can be made up (see Make-up lessons).\n`
-          : "- Lessons you cancel aren't made up or refunded, because fees reserve your weekly time. Giving notice lets me offer the time to someone else.\n") +
-        "- Lessons missed without notice are charged and not made up.\n" +
-        "- If I have to cancel a lesson, I'll offer a make-up or a credit on your next bill.",
+      heading: t("sections.cancel.heading"),
+      body: [
+        t("sections.cancel.notice", { hours }),
+        [
+          `- ${offersMakeups ? t("sections.cancel.madeUp", { hours }) : t("sections.cancel.notMadeUp")}`,
+          `- ${t("sections.cancel.noShow")}`,
+          `- ${t("sections.cancel.teacher")}`,
+        ].join("\n"),
+      ].join("\n\n"),
     }
   );
-
-  if (offersMakeups) {
-    sections.push({
-      heading: "Make-up lessons",
-      body: `Make-up lessons are offered when a time is free, up to ${makeups === null ? "[number]" : asWord(makeups)} per term, and must be used within the same term. They can't be carried over or refunded.`,
-    });
-  }
-
+  if (offersMakeups) sections.push(section("makeups", { makeups }));
   sections.push(
-    {
-      heading: "Holidays and term breaks",
-      body: "There are no lessons on public holidays or during the term breaks I share at the start of each term. Fees already take these into account.",
-    },
-    {
-      heading: "Communication",
-      body:
-        `Please send messages and lesson changes by ${fill(o.contactBy, "email, text or app")}. I aim to reply within ${replyText}. ` +
-        `For cancellations on the day of a lesson, please also call or text me on ${fill(o.phone, "phone number")}.`,
-    }
+    section("holidays"),
+    section("contact", { contactBy: fill(o.contactBy, "contactBy"), reply, phone: fill(o.phone, "phone") })
   );
-
-  if (o.minors) {
-    sections.push({
-      heading: "Students under 18",
-      body: "For students under 18, a parent or guardian agrees to this policy on their behalf and is responsible for fees and for getting them to and from lessons.",
-    });
-  }
-
-  if (o.recording) {
-    sections.push({
-      heading: "Photos and video",
-      body: "I may record parts of lessons to help with practice. Recordings are shared only with you and are never posted publicly without your written permission.",
-    });
-  }
-
-  sections.push(
-    {
-      heading: "Leaving the studio",
-      body:
-        o.leaveNotice === "end-of-term"
-          ? "Please let me know before the end of a term if you'd like to stop lessons. Lessons and fees continue until the end of that term."
-          : `Please give ${o.leaveNotice === "two-weeks" ? "two weeks'" : "one month's"} notice if you'd like to stop lessons. Fees for the notice period are still due.`,
-    },
-    {
-      heading: "Changes to this policy",
-      body: "If I change this policy, I'll send you the new version before it applies.",
-    }
-  );
+  if (o.minors) sections.push(section("minors"));
+  if (o.recording) sections.push(section("recording"));
+  sections.push(section("leaving", { notice: LEAVE_NOTICE[o.leaveNotice] }), section("changes"));
 
   return {
-    // "Riverside Guitar Studio policy", not "... Studio studio policy".
-    title: /studio$/i.test(studio) ? `${studio} policy` : `${studio} studio policy`,
-    // "with", so it reads well with a studio name or a teacher's own name.
-    intro: `This policy explains how lessons, fees and cancellations work with ${studio}. Please read it before your first lesson. It applies from ${formatDate(o.effectiveDate)}.`,
+    title: t("title", { studio, endsWithStudio: ENDS_WITH_STUDIO.test(studio.trim()) ? "yes" : "no" }),
+    intro: t("intro", { studio, date }),
     sections,
     signature: o.signature
-      ? [
-          "I have read and agree to this studio policy.",
-          "Student name: ______________________________",
-          "Parent or guardian (if under 18): ______________________________",
-          "Signature: ______________________________   Date: ______________",
-        ]
+      ? {
+          heading: t("signature.heading"),
+          agree: t("signature.agree"),
+          fields: [t("signature.student"), t("signature.guardian"), t("signature.sign"), t("signature.date")],
+        }
       : null,
   };
 }
@@ -191,10 +147,16 @@ export function blocks(body: string): Block[] {
   });
 }
 
+// The signature fields as lines to write on: "Student name: ______".
+const signatureLines = (sig: NonNullable<Policy["signature"]>) => [
+  sig.agree,
+  ...sig.fields.map((label, i) => `${label}: ${"_".repeat(i === sig.fields.length - 1 ? 14 : 30)}`),
+];
+
 export function policyToText(p: Policy): string {
   const parts = [p.title.toUpperCase(), p.intro];
   for (const s of p.sections) parts.push(`${s.heading.toUpperCase()}\n\n${s.body}`);
-  if (p.signature) parts.push(`AGREEMENT\n\n${p.signature.join("\n\n")}`);
+  if (p.signature) parts.push(`${p.signature.heading.toUpperCase()}\n\n${signatureLines(p.signature).join("\n\n")}`);
   return parts.join("\n\n") + "\n";
 }
 
@@ -210,6 +172,6 @@ export function policyToHtml(p: Policy): string {
       out.push(b.kind === "p" ? `<p>${esc(b.text)}</p>` : `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`);
     }
   }
-  if (p.signature) out.push(`<h2>Agreement</h2>`, ...p.signature.map((l) => `<p>${esc(l)}</p>`));
+  if (p.signature) out.push(`<h2>${esc(p.signature.heading)}</h2>`, ...signatureLines(p.signature).map((l) => `<p>${esc(l)}</p>`));
   return out.join("\n");
 }
