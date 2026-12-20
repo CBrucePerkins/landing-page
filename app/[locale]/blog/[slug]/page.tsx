@@ -8,8 +8,12 @@ import { englishOnly } from "@/lib/englishOnly";
 // Posts are in English only, so /de/blog/... is a 404 too.
 export const dynamicParams = false;
 
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return params.locale === "en" ? getPosts().map((p) => ({ slug: p.slug })) : [];
+// Every post under every language. Next 16 builds none at all if this
+// returns posts for English only and nothing for the others, so the
+// English-only rule is applied when the page renders instead (englishOnly():
+// /de/blog/... is a 404).
+export function generateStaticParams() {
+  return getPosts().map((p) => ({ slug: p.slug }));
 }
 
 type Props = { params: Promise<{ locale: string; slug: string }> };

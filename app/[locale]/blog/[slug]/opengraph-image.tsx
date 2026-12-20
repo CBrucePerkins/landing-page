@@ -10,8 +10,12 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "A post from the MusiOS blog";
 
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return params.locale === "en" ? getPosts().map((p) => ({ slug: p.slug })) : [];
+// Every post under every language. Next 16 builds none at all if this
+// returns posts for English only and nothing for the others, so the
+// English-only rule is applied when the page renders instead (englishOnly():
+// /de/blog/... is a 404).
+export function generateStaticParams() {
+  return getPosts().map((p) => ({ slug: p.slug }));
 }
 
 // The image renderer takes .woff or .ttf, not the .woff2 the site itself uses.
